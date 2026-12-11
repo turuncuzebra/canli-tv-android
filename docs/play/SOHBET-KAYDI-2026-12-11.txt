@@ -241,3 +241,32 @@ yapılıyor. Telefonda 10.39 (148) kurulu. Radyo tarafı denetlendi ve düzeltil
 taraması). Tablet en sona bırakıldı. AdMob hesabı 31 Aralık 2026'ya kadar
 askıda. Play Console işlemleri kullanıcıda."
 ================================================================================
+
+
+=== 11 ARALIK 2026 — v10.41 (150) YAYIN GÜVENLİĞİ TURU ===
+Karar: yayından kaldırılma riski olan maddeler bu gece düzeltildi, gerisi sonraki sürümlere bırakıldı.
+
+Yapılanlar:
+1) Ülke listeleri temizlendi (tools/good-temizle.py). 3.489 kanal → 1.003; çıplak IP 379 → 0,
+   http 568 → 0, harici logo 3.333 → 0 (Türkiye hariç). 55 ülke → 54 hazır ülke.
+   Türkiye listesi (124 kanal) bilerek dokunulmadı.
+2) Ads.CLOSED_TEST = true: kapalı test AAB'si resmî test birimlerini kullanır (gerçek reklam yok).
+3) CrashLog.deviceId: Android ID yerine uygulamanın ürettiği rastgele kimlik.
+4) Prefs: kanal anahtarı hashCode → SHA-256 + eski kayıt göçü.
+5) AudioService: radyo veri sayacı ayrı usageUrl ile yazılıyor.
+6) HlsRecorder: interrupt korunuyor. tools/verify-aab.py eklendi.
+7) README, site ana sayfası, gizlilik politikası gerçek davranışla eşitlendi; site production'a
+   yayınlandı (good/*.json + metinler).
+
+Doğrulama:
+- verify-apk: 10.41 (150), sınıf +0, dosya +0, imza f3996c67…b8d5 — temiz.
+- verify-aab: kurulum izni/FileProvider/akış yok — temiz.
+- Telefon 2506BPN68G: kuruldu, liste açıldı, ATV oynadı (ilk kare 10 sn, 720p), geri tuşu sesi
+  durdurdu (medya oturumu PAUSED). Banner ve geçiş reklamı "Test Reklamı".
+- Tablet 25040RP0AG: şarjda (%5), kuruldu, yatay liste açıldı.
+- Play Console: kapalı test (alpha) sürümü 150 (10.41) yüklendi, sürüm notu girildi,
+  "1 değişikliği incelemeye gönder" yapıldı → "İncelenmekte olan değişiklikler".
+- GitHub: 75850e5 commit'i main'e gönderildi (repo turuncuzebra/canli-tv-android'e taşınmış).
+
+Yapılmayanlar (bilerek): canlı gecikme ayarı, logo kapatma, günlük liste cron'u, ayarlar 5 grup,
+Android 16 geri tuşu (cihazda test edilemedi; mevcut kod goHome + onDestroy ile korumalı).
