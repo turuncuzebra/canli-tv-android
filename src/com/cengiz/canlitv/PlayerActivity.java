@@ -619,8 +619,18 @@ public class PlayerActivity extends android.app.Activity {
                 long s2 = kalan / 1000;
                 s = saat + "   ⏰ " + String.format(java.util.Locale.getDefault(), "%d:%02d", s2 / 60, s2 % 60);
             }
-            clockBar.setText(s + "\n📶 " + Net.mb(Prefs.todayBytes(PlayerActivity.this)
-                    + sessionBytes.get()) + " bugün");
+            // v10.52: oynatıcıda da TV + radyo ayrımı ve kota yüzdesi.
+            long usedNow = Prefs.todayBytes(PlayerActivity.this) + sessionBytes.get();
+            int limNow = Prefs.limitMb(PlayerActivity.this);
+            String dataLine = "\n📺" + Net.mb(Prefs.todayTvBytes(PlayerActivity.this) + sessionBytes.get())
+                    .replace(" MB", "")
+                    + "  📻" + Net.mb(Prefs.todayRadioBytes(PlayerActivity.this)).replace(" MB", "")
+                    + "  = " + Net.mb(usedNow);
+            if (limNow > 0) {
+                int pctNow = (int) Math.min(999, Math.round(usedNow * 100.0 / (limNow * 1048576L)));
+                dataLine += "/" + limNow + " MB · %" + pctNow;
+            }
+            clockBar.setText(s + dataLine);
             if (sessionBytes.get() > 2097152L) flushUsage();
             checkLimit();
             if (AdManager.isShowingFullScreen()) {
