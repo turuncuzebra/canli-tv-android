@@ -15,6 +15,19 @@ Site production güncellendi: gizlilik/kullanım metinleri yeni abonelik bölüm
 Kaynak yedeği: `YEDEK/UMAY-MULTI-TV-9.88-2026-11-25/` ve aynı adlı `.tar.gz`
 (imza anahtarı `upload-keystore.jks` + `keystore.properties` dahil).
 
+## v10.43 — radyo ekranı düzeni
+
+- Radyo üst çubuğu ana ekranla aynı ölçülerde: 56dp kart, 38dp logo, 18sp başlık, tek satır alt başlık.
+- "‹ Geri" eklendi (radyo çalmaya devam eder), "⏹ Durdur" ayrı düğme; uygulamayı kapatan ⏻ kaldırıldı.
+- Düğmeler 44dp, kategori çipleri ikon + kısa yazı, satır oynat dairesi 44dp.
+- Alttaki iki satırlık ipucu kaldırıldı; ilk açılışta bir kez bilgi penceresi.
+- Boş liste mesajı duruma göre (arama / favori / gizlenenler / kategori / ülke).
+- Detay: `releases/v10.43/SURUM-NOTLARI.md`.
+
+## v10.42 — üretim ayarları
+
+- `Ads.CLOSED_TEST = false`: üretimde gerçek AdMob birimleri. Play'e yüklenmedi (10.43 onun yerine geçti).
+
 ## v10.41 — yayın güvenliği turu (Play/AdMob riski)
 
 - Ülke listeleri temizlendi: lisanslı marka, çıplak IP, http, çocuk kanalı ve harici logo atıldı.

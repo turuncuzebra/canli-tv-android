@@ -156,6 +156,15 @@ public class Prefs {
         sp(c).edit().remove("rfail:" + k).remove("rfailAt:" + k).apply();
     }
 
+    // --- radyo ipucu: ilk açılışta bir kez gösterilir (v10.43) ---
+    public static boolean radioTipSeen(Context c) {
+        return sp(c).getBoolean("radioTip", false);
+    }
+
+    public static void setRadioTipSeen(Context c) {
+        sp(c).edit().putBoolean("radioTip", true).apply();
+    }
+
     // --- AdMob test cihazı (kendi telefonunda test reklamı görmek için) ---
     public static boolean adTestMode(Context c) {
         return sp(c).getBoolean("adTestMode", false);

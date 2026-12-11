@@ -3,7 +3,6 @@ package com.cengiz.canlitv;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -14,18 +13,25 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-/** İnternet radyosu: kilit ekranında da çalar, istenmeyen istasyonlar gizlenip geri eklenebilir. */
+/**
+ * İnternet radyosu: kilit ekranında da çalar, istenmeyen istasyonlar gizlenip geri eklenebilir.
+ *
+ * v10.43 — üst çubuk ana ekranla aynı ölçülere getirildi:
+ *  - 56dp marka kartı (logo 38dp, başlık 18sp, tek satır alt başlık)
+ *  - "‹ Geri" (radyo çalmaya devam eder) + "⏹ Durdur" (yalnız çalarken görünür)
+ *  - uygulamayı kapatan ⏻ düğmesi kaldırıldı; alttaki 2 satırlık ipucu yerine
+ *    ilk açılışta bir kez bilgi penceresi gösterilir.
+ */
 public class RadioActivity extends Activity {
 
     private static final int BG = Color.parseColor("#11151C");
@@ -49,6 +55,8 @@ public class RadioActivity extends Activity {
     private String cat = "Tümü";
     private LinearLayout chipsRow;
     private RadioAdapter adapter;
+    private TextView stopBtn;
+    private TextView emptyRadio;
 
     /** Radyo turu: isimden cikarilir (haber / spor / dini / muzik). */
     static String category(String name) {
@@ -85,90 +93,79 @@ public class RadioActivity extends Activity {
         root.setBackgroundColor(BG);
         // 9.78: setFitsSystemWindows(true) bu kökün 12dp sağ/sol iç boşluğunu SIFIRLIYORDU;
         // içerik sola kaymış görünüyordu ("kayma"). Üst/alt inset zaten AdManager.wrap ekliyor.
-        root.setPadding(dp(12), dp(12), dp(12), dp(6));
+        root.setPadding(dp(12), dp(8), dp(12), dp(6));
 
-        LinearLayout head = new LinearLayout(this);
-        head.setOrientation(LinearLayout.HORIZONTAL);
-        head.setGravity(Gravity.CENTER_VERTICAL);
+        // --- üst kart: ana ekranın marka kartıyla aynı (56dp, logo 38dp, başlık 18sp) ---
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(8), dp(6), dp(8), dp(6));
+        card.setBackground(rounded(CARD, 18));
+        card.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
 
+        FrameLayout logoBox = new FrameLayout(this);
+        LinearLayout.LayoutParams lbp = new LinearLayout.LayoutParams(dp(48), dp(48));
+        lbp.setMargins(0, 0, dp(10), 0);
+        logoBox.setLayoutParams(lbp);
         ImageView logo = new ImageView(this);
-        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(dp(38), dp(38));
-        llp.setMargins(0, 0, dp(10), 0);
-        logo.setLayoutParams(llp);
+        logo.setLayoutParams(new FrameLayout.LayoutParams(dp(38), dp(38), Gravity.CENTER));
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         try { logo.setImageDrawable(getPackageManager().getApplicationIcon(getPackageName())); }
         catch (Exception ignored) { }
-        head.addView(logo);
+        logoBox.addView(logo);
+        card.addView(logoBox);
 
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
         TextView t = new TextView(this);
         t.setText(I18n.t(this, "Radyo"));
         t.setTextColor(TEXT);
-        t.setTextSize(21);
+        t.setTextSize(18);
+        t.setSingleLine(true);
         t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
         subView = new TextView(this);
-        subView.setText(NAMES.size() + I18n.t(this, " istasyon · kilit ekranında da çalar"));
+        // "kilit ekranında da çalar" yazısı alta taşındı: tek satır kalsın, üst boşluk büyümesin.
+        subView.setText(NAMES.size() + I18n.t(this, " istasyon"));
         subView.setTextColor(MUTED);
         subView.setTextSize(11);
+        subView.setSingleLine(true);
+        subView.setEllipsize(android.text.TextUtils.TruncateAt.END);
         titles.addView(t);
         titles.addView(subView);
-        head.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        card.addView(titles, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        // v10.15: odullu reklam kisayolu — kullanici isterse 15 dk reklamsiz dinler.
-        // Zorlama yok, reklama tiklamaya tesyik yok: yalnizca "reklamsiz dinle" secenegi.
-        try {
-            if (Ads.SDK_READY && !Prefs.adsOff(this) && !Prefs.subActive(this)
-                    && !AdManager.isAdFree(this)) {
-                TextView gift = pill("🎁 15 dk");
-                gift.setContentDescription(I18n.t(this, "Ödüllü reklam: 15 dakika reklamsız"));
-                gift.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        AdManager.showRewarded(RadioActivity.this, new Runnable() {
-                            @Override public void run() {
-                                recreate();
-                            }
-                        }, new Runnable() {
-                            @Override public void run() {
-                                android.widget.Toast.makeText(RadioActivity.this,
-                                        I18n.t(RadioActivity.this, "Reklam şu an hazır değil"),
-                                        android.widget.Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    }
-                });
-                LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                glp.setMargins(0, 0, dp(6), 0);
-                gift.setLayoutParams(glp);
-                head.addView(gift);
-            }
-        } catch (Throwable ignored) { }
-
-        // Kapat: calan radyoyu durdurur ve ana sayfaya doner
-        TextView close = pill(I18n.t(this, "Kapat"));
-        close.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                AudioService.stop(RadioActivity.this);
-                finish();
-            }
-        });
-        head.addView(close);
-
-        // Uygulamadan tamamen cik
-        TextView quit = pill("⏻");
-        quit.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                AudioService.stop(RadioActivity.this);
-                finishAffinity();
-            }
-        });
-        LinearLayout.LayoutParams qlp = new LinearLayout.LayoutParams(
+        // Sıra sabit: [Durdur] [‹ Geri]. "Durdur" gizlenince "Geri" yerinden oynamaz
+        // (önce Geri eklenirse çalan radyoda Geri sola kayıyordu, yanlış düğmeye basılıyordu).
+        stopBtn = pill(I18n.t(this, "⏹ Durdur"));
+        stopBtn.setContentDescription(I18n.t(this, "Radyoyu durdur"));
+        LinearLayout.LayoutParams slp0 = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        qlp.setMargins(dp(6), 0, 0, 0);
-        quit.setLayoutParams(qlp);
-        head.addView(quit);
-        root.addView(head);
+        slp0.setMargins(dp(6), 0, 0, 0);
+        stopBtn.setLayoutParams(slp0);
+        stopBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                AudioService.stop(RadioActivity.this);
+                if (stopBtn != null) stopBtn.setVisibility(View.GONE);
+                Toast.makeText(RadioActivity.this,
+                        I18n.t(RadioActivity.this, "Radyo durduruldu"), Toast.LENGTH_SHORT).show();
+            }
+        });
+        card.addView(stopBtn);
+
+        // Geri: radyo çalmaya devam eder (arka planda). Durdurmak ayrı düğme.
+        TextView back = pill(I18n.t(this, "‹ Geri"));
+        back.setContentDescription(I18n.t(this, "Geri · radyo çalmaya devam eder"));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.setMargins(dp(6), 0, 0, 0);
+        back.setLayoutParams(blp);
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { finish(); }
+        });
+        card.addView(back);
+        root.addView(card);
 
         EditText search = new EditText(this);
         search.setHint(I18n.t(this, "Radyo ara..."));
@@ -181,7 +178,7 @@ public class RadioActivity extends Activity {
         search.setPadding(dp(12), dp(8), dp(12), dp(8));
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.setMargins(0, dp(10), 0, dp(6));
+        slp.setMargins(0, dp(8), 0, dp(6));
         root.addView(search, slp);
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
@@ -192,14 +189,16 @@ public class RadioActivity extends Activity {
             public void afterTextChanged(Editable s) { }
         });
 
-        // --- tur siniflari (TV tarafindaki gibi): favoriler, haber, spor, muzik, dini ---
+        // --- tur siniflari: ana ekrandaki sekmelerle ayni kutu (ikon + kisa yazi, 44dp) ---
         android.widget.HorizontalScrollView chipScroll = new android.widget.HorizontalScrollView(this);
         chipScroll.setHorizontalScrollBarEnabled(false);
         chipsRow = new LinearLayout(this);
         chipsRow.setOrientation(LinearLayout.HORIZONTAL);
-        chipScroll.addView(chipsRow);
+        chipsRow.setGravity(Gravity.CENTER_VERTICAL);
+        chipScroll.addView(chipsRow, new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)));
         LinearLayout.LayoutParams chipsLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(44));
         chipsLp.setMargins(0, 0, 0, dp(6));
         root.addView(chipScroll, chipsLp);
         buildChips();
@@ -207,7 +206,7 @@ public class RadioActivity extends Activity {
         ListView list = new ListView(this);
         list.setDivider(null);
         list.setDividerHeight(dp(6));
-        list.setPadding(0, dp(4), 0, dp(8));
+        list.setPadding(0, dp(4), 0, dp(4));
         list.setClipToPadding(false);
         adapter = new RadioAdapter();
         list.setAdapter(adapter);
@@ -227,9 +226,8 @@ public class RadioActivity extends Activity {
 
         // v10.11: radyo listesi boşsa (ör. Türkiye dışı bir ülkede indirme başarısız)
         // ekran tamamen boş kalıyordu. Artık sebep + ne yapılacağı yazıyor.
-        TextView emptyRadio = new TextView(this);
-        emptyRadio.setText(I18n.t(this, "Radyo bulunamadı.\n\nAramanı temizlemeyi ya da "
-                + "Ayarlar → Ülke bölümünden başka bir ülke seçmeyi deneyebilirsin."));
+        // v10.43: mesaj duruma göre değişir (boş kategori için "aramanı temizle" yanlıştı).
+        emptyRadio = new TextView(this);
         emptyRadio.setTextColor(MUTED);
         emptyRadio.setTextSize(13);
         emptyRadio.setGravity(android.view.Gravity.CENTER);
@@ -239,19 +237,13 @@ public class RadioActivity extends Activity {
         root.addView(emptyRadio, erlp);
         list.setEmptyView(emptyRadio);
 
-        TextView foot = new TextView(this);
-        foot.setText(I18n.t(this, "İpucu: bir radyoya uzun bas → listeden gizle. Gizlediklerini "
-                + "\"🗑 Gizlenenler\" sekmesinden geri ekleyebilirsin."));
-        foot.setTextColor(MUTED);
-        foot.setTextSize(10);
-        foot.setPadding(0, dp(4), 0, 0);
-        root.addView(foot);
-
         // reklam: AdManager.wrapRadio ekliyor (burada ikinci kez eklenirse ust uste iki bar olur).
         // v10.18: radyonun KENDI banner birimi (Ads.RADIO_BANNER_UNITS) — ayrı talep havuzu.
         AdManager.wrapRadio(this, root);
         AdManager.init(this);
         refresh();
+        freshState();
+        tipOnce();
 
         // secilen ulke icin radyo listesi yoksa indir (radio-browser.info)
         if (RadioRepo.needsDownload(this)) {
@@ -263,7 +255,7 @@ public class RadioActivity extends Activity {
                             load(RadioActivity.this);
                             if (subView != null) {
                                 subView.setText(NAMES.size()
-                                        + I18n.t(RadioActivity.this, " istasyon · kilit ekranında da çalar"));
+                                        + I18n.t(RadioActivity.this, " istasyon"));
                             }
                             if (chipsRow != null) buildChips();
                             refresh();
@@ -276,30 +268,63 @@ public class RadioActivity extends Activity {
         }
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        freshState();
+    }
+
+    /** "Durdur" yalnizca radyo calarken gorunur. */
+    private void freshState() {
+        if (stopBtn == null) return;
+        boolean playing = AudioService.isPlayingStatic() || AudioService.nowPlayingName() != null;
+        stopBtn.setVisibility(playing ? View.VISIBLE : View.GONE);
+    }
+
+    /** İpucu bir kez: alttaki iki satır her açılışta yeri kaplamasın. */
+    private void tipOnce() {
+        try {
+            if (Prefs.radioTipSeen(this)) return;
+            Prefs.setRadioTipSeen(this);
+            new AlertDialog.Builder(this)
+                    .setTitle(I18n.t(this, "Radyo ipuçları"))
+                    .setMessage(I18n.t(this, "Bir radyoya uzun bas → listenden gizle, favorilere ekle "
+                            + "veya kendi listene ekle.\n\nGizlediklerini \"🗑 Gizlenenler\" sekmesinden "
+                            + "geri ekleyebilirsin.\n\nEkran kapalıyken de çalar; durdurmak için "
+                            + "üstteki \"⏹ Durdur\"."))
+                    .setPositiveButton(I18n.t(this, "Anladım"), null)
+                    .show();
+        } catch (Throwable ignored) { }
+    }
+
     private void play(final int i) {
         // Radyo secimi reklamsiz acilir: gecis reklami sesi kesiyordu (kullanici sikayeti).
         // Gelir, liste banner'i + izlerken cikan reklamlar + 40 dk sonraki odullu teklifle surer.
         RadioPlayerActivity.open(this, i);
     }
 
-    /** Tur cipleri: Tümü, ★ Favoriler, haber/spor/müzik/dini, Gizlenenler. */
+    /** Tur cipleri: ana ekrandaki sekmeler gibi ikon + kisa yazi. */
     private void buildChips() {
         chipsRow.removeAllViews();
         final String[] cats = new String[]{"Tümü", "★ Favoriler", "📰 Haber", "⚽ Spor",
                 "🎵 Müzik", "🕌 Dini", "🗑 Gizlenenler"};
-        for (final String c : cats) {
-            TextView chip = pill(I18n.t(this, c));
-            if (c.equals(cat)) {
-                GradientDrawable on = rounded(ACCENT, 16);
-                chip.setBackground(on);
-                chip.setTextColor(Color.parseColor("#111111"));
-                chip.setTypeface(chip.getTypeface(), android.graphics.Typeface.BOLD);
+        final String[] icons = new String[]{"🗂", "★", "📰", "⚽", "🎵", "🕌", "🗑"};
+        final String[] labels = new String[]{I18n.t(this, "Tümü"), I18n.t(this, "Favori"),
+                I18n.t(this, "Haber"), I18n.t(this, "Spor"), I18n.t(this, "Müzik"),
+                I18n.t(this, "Dini"), I18n.t(this, "Gizli")};
+        MainUi ui = new MainUi(this);
+        for (int k = 0; k < cats.length; k++) {
+            final String c = cats[k];
+            LinearLayout box = ui.tabBox(icons[k], labels[k], null);
+            boolean sel = c.equals(cat);
+            box.setBackground(rounded(sel ? ACCENT : CARD, 16));
+            for (int j = 0; j < box.getChildCount(); j++) {
+                ((TextView) box.getChildAt(j)).setTextColor(sel ? Color.WHITE : MUTED);
             }
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(0, 0, dp(8), 0);
-            chip.setLayoutParams(lp);
-            chip.setOnClickListener(new View.OnClickListener() {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(74), dp(44));
+            lp.setMargins(0, 0, dp(6), 0);
+            box.setLayoutParams(lp);
+            box.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     cat = c;
                     showHidden = "🗑 Gizlenenler".equals(c);
@@ -307,7 +332,7 @@ public class RadioActivity extends Activity {
                     refresh();
                 }
             });
-            chipsRow.addView(chip);
+            chipsRow.addView(box);
         }
     }
 
@@ -385,6 +410,7 @@ public class RadioActivity extends Activity {
             shown.add(i);
         }
         adapter.notifyDataSetChanged();
+        updateEmptyText();
         // listede yok: internette ara (en az 3 harf), ayni sorgu icin bir kez
         if (shown.isEmpty() && query.length() >= 3 && !query.equals(onlineQuery) && !onlineBusy) {
             searchOnline(query);
@@ -493,6 +519,30 @@ public class RadioActivity extends Activity {
         }).start();
     }
 
+    /** Boş liste mesajı duruma göre: arama, gizlenenler, favoriler, kategori, ülke. */
+    private void updateEmptyText() {
+        if (emptyRadio == null) return;
+        String msg;
+        if (query.length() > 0) {
+            msg = I18n.t(this, "Aradığın istasyona uygun sonuç yok.\n\nAramayı kısaltmayı ya da "
+                    + "harfleri kontrol etmeyi dene.");
+        } else if (showHidden) {
+            msg = I18n.t(this, "Gizlenen istasyon yok.\n\nListeden gizlediklerin burada görünür.");
+        } else if ("★ Favoriler".equals(cat)) {
+            msg = I18n.t(this, "Favori istasyon yok.\n\nBir radyoya uzun bas → ★ Favorilere ekle.");
+        } else if (!"Tümü".equals(cat)) {
+            msg = I18n.t(this, "Bu kategoride istasyon yok.\n\n\"Tümü\" sekmesini dene ya da "
+                    + "arama kutusuna istasyon adını yaz.");
+        } else if (NAMES.isEmpty()) {
+            msg = I18n.t(this, "Radyo listesi boş.\n\nAyarlar → Ülke bölümünden başka bir ülke "
+                    + "seçmeyi dene.");
+        } else {
+            msg = I18n.t(this, "Radyo bulunamadı.\n\nAramanı temizlemeyi ya da "
+                    + "Ayarlar → Ülke bölümünden başka bir ülke seçmeyi deneyebilirsin.");
+        }
+        emptyRadio.setText(msg);
+    }
+
     private class RadioAdapter extends BaseAdapter {
         @Override public int getCount() { return shown.size(); }
         @Override public Object getItem(int i) { return NAMES.get(shown.get(i)); }
@@ -503,7 +553,7 @@ public class RadioActivity extends Activity {
             LinearLayout row = new LinearLayout(RadioActivity.this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(12), dp(10), dp(10), dp(10));
+            row.setPadding(dp(12), dp(9), dp(10), dp(9));
             GradientDrawable d = rounded(CARD, 14);
             row.setBackground(d);
 
@@ -515,12 +565,12 @@ public class RadioActivity extends Activity {
             n.setText((Prefs.favs(RadioActivity.this).contains(URLS.get(i)) ? "★ " : "📻  ")
                     + NAMES.get(i));
             n.setTextColor(TEXT);
-            n.setTextSize(14);
+            n.setTextSize(15);
             n.setTypeface(n.getTypeface(), android.graphics.Typeface.BOLD);
             TextView m = new TextView(RadioActivity.this);
             m.setText(META.get(i));
             m.setTextColor(MUTED);
-            m.setTextSize(11);
+            m.setTextSize(12);
             texts.addView(n);
             texts.addView(m);
             row.addView(texts);
@@ -528,10 +578,10 @@ public class RadioActivity extends Activity {
             TextView play = new TextView(RadioActivity.this);
             play.setText("▶");
             play.setTextColor(Color.WHITE);
-            play.setTextSize(13);
+            play.setTextSize(15);
             play.setGravity(Gravity.CENTER);
-            play.setBackground(rounded(ACCENT, 18));
-            play.setLayoutParams(new LinearLayout.LayoutParams(dp(34), dp(34)));
+            play.setBackground(rounded(ACCENT, 22));
+            play.setLayoutParams(new LinearLayout.LayoutParams(dp(44), dp(44)));
             row.addView(play);
             return row;
         }
@@ -544,17 +594,17 @@ public class RadioActivity extends Activity {
         return d;
     }
 
+    /** Ana ekranla aynı düğme ölçüsü: 44dp yükseklik, tek karakter 28sp, yazı 13sp. */
     private TextView pill(String s) {
         TextView t = new TextView(this);
         t.setText(s);
         t.setTextColor(Color.WHITE);
-        t.setTextSize(12);
+        t.setTextSize(s.codePointCount(0, s.length()) <= 1 ? 28 : 13);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(12), dp(8), dp(12), dp(8));
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(Color.parseColor("#2A3444"));
-        d.setCornerRadius(dp(16));
-        t.setBackground(d);
+        t.setIncludeFontPadding(false);
+        t.setPadding(dp(12), 0, dp(12), 0);
+        t.setMinHeight(dp(44));
+        t.setBackground(rounded(Color.parseColor("#2A3444"), 16));
         return t;
     }
 

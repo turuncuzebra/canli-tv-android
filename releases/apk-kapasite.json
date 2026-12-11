@@ -768,5 +768,27 @@
   "unpackedBytes": 8649422,
   "dexFiles": 1,
   "classes": 7364
+ },
+ {
+  "versionName": "10.42",
+  "versionCode": "151",
+  "apkBytes": 4418862,
+  "sha256": "f10a5ddde51ba7f6a2aaf23691827795a51d08c584378497eec6f92f47dc72ef",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 427,
+  "unpackedBytes": 8649913,
+  "dexFiles": 1,
+  "classes": 7364
+ },
+ {
+  "versionName": "10.43",
+  "versionCode": "152",
+  "apkBytes": 4419882,
+  "sha256": "ef2b3d6e92a8eafcc46af587e3f05531aee01d0deae0f2bb922ec6c8c913f917",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 427,
+  "unpackedBytes": 8651170,
+  "dexFiles": 1,
+  "classes": 7363
  }
 ]
