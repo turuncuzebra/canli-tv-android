@@ -126,6 +126,12 @@
                 android:resource="@xml/widget_info" />
         </receiver>
 
+        <!-- v10.55: widget içindeki kaydırılabilir radyo listesi -->
+        <service
+            android:name=".UmayWidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS"
+            android:exported="false" />
+
         <!-- v10.31: güncelleme APK'sını kurulum ekranına vermek için içerik sağlayıcı. -->
         <provider
             android:name="androidx.core.content.FileProvider"

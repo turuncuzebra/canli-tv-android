@@ -6,17 +6,17 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.widget.RemoteViews;
 
 /**
- * v10.47: ana ekran widget'ı.
+ * v10.55: ana ekran widget'ı.
  *
- * <p>Widget'ta gerçek video oynatılamaz (Android widget'ı video desteklemez).
- * Bu yüzden widget üç iş yapar:
  * <ul>
- *   <li>Radyo: listeden istasyon seçilir, uygulama açılmadan arka planda çalar.</li>
- *   <li>TV: uygulama açılır, kanal seçilir (video orada oynar).</li>
+ *   <li>Kaydırılabilir radyo listesi: satıra dokun, uygulama açılmadan çalar.</li>
  *   <li>⏯ / ⏹: çalan yayını duraklatır, durdurur.</li>
+ *   <li>📺 TV aç: uygulamayı açar (video orada oynar).</li>
+ *   <li>Alt satır: TV + radyo verisi ve kota yüzdesi.</li>
  * </ul>
  */
 public class UmayWidget extends AppWidgetProvider {
@@ -38,7 +38,6 @@ public class UmayWidget extends AppWidgetProvider {
                 String name = in.getStringExtra("name");
                 if (url != null) {
                     AudioService.start(c, url, name == null ? "Radyo" : name);
-                    // Kural: her işlemden sonra kısa bilgi mesajı.
                     android.widget.Toast.makeText(c, "▶ " + (name == null ? "Radyo" : name) + " çalıyor",
                             android.widget.Toast.LENGTH_SHORT).show();
                 }
@@ -68,44 +67,47 @@ public class UmayWidget extends AppWidgetProvider {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_umay);
             v.setImageViewResource(R.id.w_logo, c.getApplicationInfo().icon);
 
-            // Radyo listesi: ilk üç istasyon (uygulamadaki sırayla).
-            RadioRepo.ensure(c);
-            int[] ids = new int[]{R.id.w_r1, R.id.w_r2, R.id.w_r3};
-            for (int i = 0; i < ids.length; i++) {
-                if (i < RadioRepo.NAMES.size()) {
-                    String nm = RadioRepo.NAMES.get(i);
-                    String url = RadioRepo.URLS.get(i);
-                    v.setTextViewText(ids[i], nm);
-                    v.setOnClickPendingIntent(ids[i], playIntent(c, url, nm, 100 + i));
-                } else {
-                    v.setTextViewText(ids[i], "—");
-                }
-            }
+            // Kaydırılabilir radyo listesi
+            Intent svc = new Intent(c, UmayWidgetService.class);
+            svc.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+            svc.setData(Uri.parse(svc.toUri(Intent.URI_INTENT_SCHEME)));
+            v.setRemoteAdapter(R.id.w_list, svc);
+            v.setEmptyView(R.id.w_list, R.id.w_now);
+
+            // Liste satırına dokununca çalacak yayın (şablon)
+            Intent play = new Intent(c, UmayWidget.class);
+            play.setAction(A_PLAY);
+            v.setPendingIntentTemplate(R.id.w_list, PendingIntent.getBroadcast(c, 90, play,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
 
             String now = AudioService.nowPlayingName();
             v.setTextViewText(R.id.w_now, now == null
                     ? "Radyo seç · uygulamayı açmadan çalar"
                     : "🎧 " + now + " çalıyor");
 
+            // Veri satırı: TV + radyo + kota yüzdesi
+            long tv = Prefs.todayTvBytes(c), rd = Prefs.todayRadioBytes(c);
+            long used = Prefs.todayBytes(c);
+            int lim = Prefs.limitMb(c);
+            String data = "📺" + Net.mb(tv).replace(" MB", "")
+                    + "  📻" + Net.mb(rd).replace(" MB", "")
+                    + "  = " + Net.mb(used);
+            if (lim > 0) {
+                int pct = (int) Math.min(999, Math.round(used * 100.0 / (lim * 1048576L)));
+                data += "/" + lim + " MB · %" + pct;
+            }
+            v.setTextViewText(R.id.w_data, data);
+
             v.setOnClickPendingIntent(R.id.w_toggle, simple(c, A_TOGGLE, 1));
             v.setOnClickPendingIntent(R.id.w_stop, simple(c, A_STOP, 2));
 
-            Intent tv = new Intent(c, MainActivity.class);
-            tv.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            v.setOnClickPendingIntent(R.id.w_tv, PendingIntent.getActivity(c, 3, tv,
+            Intent tvIntent = new Intent(c, MainActivity.class);
+            tvIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            v.setOnClickPendingIntent(R.id.w_tv, PendingIntent.getActivity(c, 3, tvIntent,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
 
             m.updateAppWidget(id, v);
         } catch (Throwable ignored) { }
-    }
-
-    private static PendingIntent playIntent(Context c, String url, String name, int code) {
-        Intent i = new Intent(c, UmayWidget.class);
-        i.setAction(A_PLAY);
-        i.putExtra("url", url);
-        i.putExtra("name", name);
-        return PendingIntent.getBroadcast(c, code, i,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private static PendingIntent simple(Context c, String action, int code) {
