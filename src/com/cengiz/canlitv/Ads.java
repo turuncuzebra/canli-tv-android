@@ -38,9 +38,11 @@ public class Ads {
      * hesap KALICI kapanir. Bu bayrak acikken release/AAB de Google'in resmi TEST
      * birimlerini kullanir: para yazmaz, gecersiz trafik sayilmaz.
      *
-     * URETIM yayinina gecerken bu degeri false yap ve yeni surum cikar.
+     * URETIM yayini icin false. 10.42'den itibaren URETIM yayininda gercek birimler
+     * kullanilir; AdMob askisi surerken bu birimler dolmaz (bos kalir), gecersiz trafik
+     * yazilmaz. Yeni bir kapali test turu acilirsa bu degeri tekrar true yap.
      */
-    public static final boolean CLOSED_TEST = true;
+    public static final boolean CLOSED_TEST = false;
 
     /** Debug derlemede veya kapali testte test reklamlari gosterilir. */
     public static final boolean TEST_MODE = BuildConfig.DEBUG || CLOSED_TEST;
