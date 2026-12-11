@@ -35,6 +35,8 @@ public class RadioPlayerActivity extends Activity {
 
     private int index = 0;
     private TextView nameView, metaView, statusView, sleepLabel, numView;
+    private TextView dataView;   // v10.53: TV + radyo verisi ve kota yüzdesi
+    private int tickCount = 0;
     private RingGauge ringGauge;
     private SpectrumView eqView;
     private EqFader[] faders = new EqFader[5];
@@ -263,6 +265,17 @@ public class RadioPlayerActivity extends Activity {
         statusView.setGravity(Gravity.CENTER);
         statusView.setPadding(0, dp(8), 0, dp(2));
         glass.addView(statusView);
+
+        // v10.53: veri göstergesi radyo oynatıcıda da görünür.
+        dataView = new TextView(this);
+        dataView.setTextColor(Color.parseColor("#8FA0B5"));
+        dataView.setTextSize(9.5f);
+        dataView.setGravity(Gravity.CENTER);
+        dataView.setSingleLine(true);
+        dataView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        dataView.setPadding(0, 0, 0, dp(2));
+        glass.addView(dataView);
+        updateDataLine();
         root.addView(glass);
 
         // v10.44: "Tekrar dene / Sonraki kanal" satırı kaldırıldı (ekran tek sayfaya sığsın).
@@ -457,6 +470,24 @@ public class RadioPlayerActivity extends Activity {
                 .show();
     }
 
+    /** v10.53: 📺 TV + 📻 Radyo = toplam · kota yüzdesi. */
+    private void updateDataLine() {
+        try {
+            if (dataView == null) return;
+            long tv = Prefs.todayTvBytes(this), rd = Prefs.todayRadioBytes(this);
+            long used = Prefs.todayBytes(this);
+            int lim = Prefs.limitMb(this);
+            String s = "📺" + Net.mb(tv).replace(" MB", "")
+                    + "  📻" + Net.mb(rd).replace(" MB", "")
+                    + "  = " + Net.mb(used);
+            if (lim > 0) {
+                int pct = (int) Math.min(999, Math.round(used * 100.0 / (lim * 1048576L)));
+                s += "/" + lim + " MB · %" + pct;
+            }
+            dataView.setText(s);
+        } catch (Throwable ignored) { }
+    }
+
     private void applyPreset(EqFader[] bars, String kind) {
         int[] range = AudioService.eqRange();
         short[] target;
@@ -570,6 +601,7 @@ public class RadioPlayerActivity extends Activity {
                     statusView.setText(I18n.t(RadioPlayerActivity.this, "⏳ Bağlanıyor…"));
                 }
             }
+            if (++tickCount % 20 == 0) updateDataLine();   // ~3 sn'de bir
             ui.postDelayed(this, 150);
         }
     };
