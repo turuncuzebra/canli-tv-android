@@ -36,11 +36,18 @@ public class UmayWidget extends AppWidgetProvider {
             if (A_PLAY.equals(a)) {
                 String url = in.getStringExtra("url");
                 String name = in.getStringExtra("name");
-                if (url != null) AudioService.start(c, url, name == null ? "Radyo" : name);
+                if (url != null) {
+                    AudioService.start(c, url, name == null ? "Radyo" : name);
+                    // Kural: her işlemden sonra kısa bilgi mesajı.
+                    android.widget.Toast.makeText(c, "▶ " + (name == null ? "Radyo" : name) + " çalıyor",
+                            android.widget.Toast.LENGTH_SHORT).show();
+                }
             } else if (A_TOGGLE.equals(a)) {
                 AudioService.toggleStatic();
             } else if (A_STOP.equals(a)) {
                 AudioService.stop(c);
+                android.widget.Toast.makeText(c, "⏹ Radyo durduruldu",
+                        android.widget.Toast.LENGTH_SHORT).show();
             }
         } catch (Throwable ignored) { }
         refreshAll(c);

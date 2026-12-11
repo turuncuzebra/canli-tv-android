@@ -365,6 +365,7 @@ public class MainActivity extends android.app.Activity
         dataBar.setTextColor(MUTED);
         dataBar.setPadding(dp(12), dp(6), dp(12), dp(6));
         dataBar.setSingleLine(true);
+        dataBar.setTextSize(10);
         dataBar.setEllipsize(android.text.TextUtils.TruncateAt.END);
         root.addView(dataBar);
 
@@ -941,11 +942,14 @@ public class MainActivity extends android.app.Activity
         // Eski sürümlerde harcama tek havuzda tutulduğu için TV/radyo payı 0 olabilir.
         // O durumda yalnız toplam yazılır; "0 KB + 0 KB = 97,8 MB" görüntüsü yanıltıyordu.
         boolean split = (tv + radio) > 0;
-        String tvPart = "📺 " + Net.mb(tv);
-        String radioPart = "📻 " + Net.mb(radio);
+        // v10.55: tek satır — "MB" yalnız toplamda, yanında kota çubuğu.
+        String mbTv = Net.mb(tv).replace(" MB", "");
+        String mbRd = Net.mb(radio).replace(" MB", "");
+        String tvPart = "📺 " + mbTv + "  ";
+        String radioPart = "📻 " + mbRd + "   ";
         String totalPart = (split ? " = " : "📶 ") + Net.mb(used);
         if (lim > 0) {
-            totalPart += " / " + lim + " MB";
+            totalPart = totalPart.replace(" MB", "") + "/" + lim + " MB";
             if (used > lim * 1048576L) totalPart += "  " + Lang.t(this, "limit_over");
         }
 
@@ -971,10 +975,12 @@ public class MainActivity extends android.app.Activity
                     : pct < 85 ? Color.parseColor("#FACC15")
                     : pct < 100 ? Color.parseColor("#FB923C")
                     : Color.parseColor("#FF5252");
-            sb.append("  ");
+            // v10.54: çubuk ikinci satıra geçer; tek satırda yazı kenarda kesiliyordu.
+            sb.append("   ");
             int barStart = sb.length();
-            int filled = Math.max(0, Math.min(10, pct / 10));
-            for (int i = 0; i < 10; i++) sb.append("▰");
+            // v10.54: 6 blok — 10 blok satıra sığmıyordu, yazı kenarda kesiliyordu.
+            int filled = Math.max(0, Math.min(6, Math.round(pct / 100f * 6)));
+            for (int i = 0; i < 6; i++) sb.append("▰");
             int barEnd = sb.length();
             sb.setSpan(new android.text.style.ForegroundColorSpan(color),
                     barStart, barStart + filled, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -983,7 +989,7 @@ public class MainActivity extends android.app.Activity
             long left = Math.max(0, cap - used) / 1048576L;
             sb.append(" %" + pct + (pct >= 100
                     ? "  " + Lang.t(this, "limit_over")
-                    : " · " + left + " MB " + I18n.t(this, "kaldı")));
+                    : " · " + left + " MB"));
             int tail = sb.length();
             sb.setSpan(new android.text.style.ForegroundColorSpan(color),
                     barEnd, tail, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

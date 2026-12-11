@@ -23,8 +23,8 @@ android {
         applicationId 'com.cengiz.canlitv'
         minSdk 26
         targetSdk 36
-        versionCode 158
-        versionName '10.49'
+        versionCode 160
+        versionName '10.51'
     }
 
     signingConfigs {

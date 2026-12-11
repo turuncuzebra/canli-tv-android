@@ -271,8 +271,26 @@ public class PlayerActivity extends android.app.Activity {
         });
         barRow.addView(favButton);
 
-        // Çoklu ekran (ız gara/3'lü) — en çok kullanılan özellik, barın başında dursun
-        TextView multiBtn = barButton("▦", "Çoklu");
+        // Çoklu ekran — v10.54: eski "▦" ızgara simgesi yerine ana ekrandaki
+        // telefon + 3 pencere ikonu (MultiPaneIcon) çizilip düğmeye konur.
+        TextView multiBtn = barButton("", "Çoklu");
+        try {
+            // v10.55: emoji ikonlar 19dp yüksekliğinde; çizim de 19dp kutuya
+            // 2dp üst boşlukla konur ki aynı hizada dursun.
+            int box = dp(19);
+            int sz = dp(15);
+            MultiPaneIcon ic = new MultiPaneIcon(this);
+            ic.measure(android.view.View.MeasureSpec.makeMeasureSpec(sz, android.view.View.MeasureSpec.EXACTLY),
+                    android.view.View.MeasureSpec.makeMeasureSpec(sz, android.view.View.MeasureSpec.EXACTLY));
+            ic.layout(0, 0, sz, sz);
+            android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(
+                    box, box, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(bmp);
+            cv.translate((box - sz) / 2f, dp(2));
+            ic.draw(cv);
+            multiBtn.setCompoundDrawablesWithIntrinsicBounds(null,
+                    new android.graphics.drawable.BitmapDrawable(getResources(), bmp), null, null);
+        } catch (Throwable ignored) { }
         hint(multiBtn, "Çoklu ekran: 2-4 kanalı aynı anda izle");
         multiBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -285,7 +303,8 @@ public class PlayerActivity extends android.app.Activity {
         });
         barRow.addView(multiBtn);
 
-        qualityBtn = barButton("🎚", QualityDialog.label(this));
+        // v10.55: 🎚 bu cihazda boş çiziliyordu; her cihazda görünen dişli ikonu.
+        qualityBtn = barButton("⚙", QualityDialog.label(this));
         hint(qualityBtn, "Yayın kalitesi: 360p / 480p / 720p · veri tasarrufu");
         qualityBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { chooseQuality(); }

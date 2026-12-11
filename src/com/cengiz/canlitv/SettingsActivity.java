@@ -453,6 +453,9 @@ public class SettingsActivity extends Activity {
                     });
         }
 
+        // v10.51: kendi yayın adresi ekleme YALNIZ sahibin telefonunda görünür.
+        // İndiren kullanıcı kendi listesini ekleyemez; ülke listeleri kullanılır.
+        if (Prefs.ownerMode(this)) {
         // #102: kullanıcının kendi kanalları (M3U adresi veya dosyadan)
         row("➕", "Kendi yayın adresimi ekle",
                 "M3U adresi veya kanal linki · listenin en başına gelir",
@@ -469,6 +472,7 @@ public class SettingsActivity extends Activity {
                 "Yönet ›", new View.OnClickListener() {
                     @Override public void onClick(View v) { manageCustom(); }
                 });
+        }
 
         // --- kayit ---
         section("Kayıt ve Yayın");

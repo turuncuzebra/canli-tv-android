@@ -1,6 +1,6 @@
 {
-  "versionCode": 158,
-  "versionName": "10.49",
-  "url": "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.49/CanliTV.apk",
-  "notes": "Kayan yazı yalnız radyo çalarken kayar. Geliştirici modu ve reklam kapatma yalnız sahibin telefonunda görünür."
+  "versionCode": 160,
+  "versionName": "10.51",
+  "url": "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.51/CanliTV.apk",
+  "notes": "Kendi yayın adresi ekleme yalnız sahibin telefonunda görünür. Reklamsız teklif 60 dakikada bir. Widget bilgi mesajları. Kota çubuğu düzenlendi."
 }

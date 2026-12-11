@@ -157,7 +157,7 @@ public class Ads {
     /** Odullu reklam karsiligi reklamsiz sure (uygulama geneli, kanal bazli değil). */
     public static final int REWARD_MINUTES = 15;
     /** Radyoda kac dakika sonra "reklamsiz devam?" teklifi gosterilir (zorlamasiz). */
-    public static final int ADFREE_OFFER_MINUTES = 40;
+    public static final int ADFREE_OFFER_MINUTES = 60;   // v10.51: 60 dakikada bir teklif
 
     /** Hata kaydı / destek e-postası (gizlilik politikasındaki adres). */
     public static final String SUPPORT_EMAIL = "cengizkilic1980@gmail.com";

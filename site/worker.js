@@ -111,7 +111,7 @@ async function listLogs(env, url) {
 
 // ---------------------------------------------------------------- indirme sayfasi
 const APK_URL =
-  "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.49/CanliTV.apk";
+  "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.51/CanliTV.apk";
 
 function downloadPage() {
   return html(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
@@ -147,7 +147,7 @@ function downloadPage() {
 <p class="lead">120 canlı Türk kanalı, 31 radyo, 55 ülke listesi ve aynı anda 1–4 ekran.
 Hesap yok, abonelik yok.</p>
 <a class="cta" href="${APK_URL}">⬇ APK indir (Android 8+)</a>
-<p class="meta">Sürüm 10.49 · yaklaşık 4,4 MB · imzalı APK</p>
+<p class="meta">Sürüm 10.51 · yaklaşık 4,4 MB · imzalı APK</p>
 
 <h2>Nasıl kurulur?</h2>
 <ol>
