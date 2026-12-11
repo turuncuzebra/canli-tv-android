@@ -513,11 +513,16 @@ public class SettingsActivity extends Activity {
                     @Override public void onClick(View v) { copyrightDialog(); }
                 });
         // v10.31: uygulama içi güncelleme — yeni sürüm varsa indirir, kurulum ekranını açar.
-        row("🔄", de("Güncelleme denetle"),
-                de("Yeni sürüm varsa indirir ve kurar"),
-                "Denetle ›", new View.OnClickListener() {
-                    @Override public void onClick(View v) { checkUpdate(); }
-                });
+        // v10.36: Play'den kurulduysa satır GİZLENIR (güncellemeyi Play yapar). Böylece
+        // REQUEST_INSTALL_PACKAGES izni Play sürümünde işlevsiz kalır ve incelemede
+        // "kendi kendine kurulum" sorusu doğmaz. Yalnız APK olarak kurulan sürümde görünür.
+        if (!Guard.fromPlay(this)) {
+            row("🔄", de("Güncelleme denetle"),
+                    de("Yeni sürüm varsa indirir ve kurar"),
+                    "Denetle ›", new View.OnClickListener() {
+                        @Override public void onClick(View v) { checkUpdate(); }
+                    });
+        }
         TextView verRow = row("📱", de("Sürüm ") + version(), "UMAY Multi TV", "Ayrıntı ›",
                 new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -1173,32 +1178,23 @@ public class SettingsActivity extends Activity {
         scan.setMessage(de("Kanallar test ediliyor..."));
         scan.setCancelable(false);
         scan.show();
-        new Thread(new Runnable() {
-            @Override public void run() {
-                int ok = 0, bad = 0;
-                // M-33: tarama arka planda; canlı liste yerine kopya.
-                for (Channel c : ChannelRepo.snapshot(SettingsActivity.this)) {
-                    if (Repair.alive(c.url)) {
-                        Prefs.clearFails(SettingsActivity.this, c.url);
-                        ok++;
-                    } else {
-                        Prefs.addFail(SettingsActivity.this, c.url);
-                        Prefs.addFail(SettingsActivity.this, c.url);
-                        Prefs.addFail(SettingsActivity.this, c.url);
-                        bad++;
-                    }
-                }
-                final int fok = ok, fbad = bad;
+        // v10.40: tarama mantığı ChannelScan'de. Elle testte de 1 hata yazılır:
+        // bir yayının o anki ağ kesintisi kanalı hemen gizlemesin. İki taramada da
+        // açılmayan yayın gizlenir (TV ve radyo aynı kural).
+        ChannelScan.run(this, 1, new ChannelScan.Done() {
+            @Override public void done(final int ok, final int bad, final int rOk, final int rBad) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         if (scan != null && scan.isShowing()) scan.dismiss();
                         render();
+                        // v10.40: TV ve radyo ayrı ayrı yazılır (kullanıcı ikisini de test ediyor).
                         Toast.makeText(SettingsActivity.this, String.format(java.util.Locale.ROOT,
-                                de("Tarama bitti: %d çalışıyor, %d ölü"), fok, fbad), Toast.LENGTH_LONG).show();
+                                de("Tarama bitti · TV: %d çalışıyor, %d ölü · Radyo: %d çalışıyor, %d ölü"),
+                                ok, bad, rOk, rBad), Toast.LENGTH_LONG).show();
                     }
                 });
             }
-        }).start();
+        });
     }
 
     private void openMain(String key, Object value) {

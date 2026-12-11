@@ -3,7 +3,7 @@ https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-country="tr" group-title="Genel",TRT 2
 https://tv-trt2.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-country="tr" group-title="Genel",TV8 (Turkiye)
-https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_720p.m3u8
+https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
 #EXTINF:-1 tvg-country="tr" group-title="Genel",ATV (Turkiye)
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_720p.m3u8
 #EXTINF:-1 tvg-country="tr" group-title="Genel",Star TV
@@ -11,9 +11,9 @@ https://dogus.daioncdn.net/startv/startv_720p.m3u8?ce=3&app=a20ac41e-bdc3-4aa1-9
 #EXTINF:-1 tvg-country="tr" group-title="Genel",Teve2
 https://live.duhnet.tv/S2/HLS_LIVE/teve2np/track_4_1000/playlist.m3u8
 #EXTINF:-1 tvg-country="tr" group-title="Belgesel",DMAX
-https://dygvideo.dygdigital.com/live/hls/dmaxdai?m3u8
+https://dogus.daioncdn.net/dmax/dmax.m3u8?ce=3&app=5a02c599-d17e-4982-9b04-090934d51af7
 #EXTINF:-1 tvg-country="tr" group-title="Belgesel",TLC
-https://dygvideo.dygdigital.com/live/hls/tlctvdai?m3u8
+https://dogus.daioncdn.net/tlc/tlc.m3u8?ce=3&app=1aca0aa1-06e3-41ff-a8e5-38d7df475469
 #EXTINF:-1 tvg-country="tr" group-title="Genel",Kanal D (Turkiye)
 https://ackaxsqacw.turknet.ercdn.net/ozfkfbbjba/kanald/kanald.m3u8
 #EXTINF:-1 tvg-country="tr" group-title="Genel",Show TV (Turkiye)

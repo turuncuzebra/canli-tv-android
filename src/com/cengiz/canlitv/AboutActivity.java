@@ -173,10 +173,10 @@ public class AboutActivity extends Activity {
                 + "kişiselleştirilmiş reklam gösterilmez. Uygulama 13 yaş altına yönelik değildir.", TEXT, 13);
         p(body, "Hata günlüğü: uygulama hangi kanalın açılmadığını, bağlantının ne zaman koptuğunu "
                 + "kendi telefonunda tutar. İstersen Ayarlar → Hata günlüğü ekranından bu kaydı bana "
-                + "e-postayla gönderebilir ya da \"günlük gönderimi\" seçeneğini AÇABİLİRSİN. Bu seçenek "
-                + "varsayılan olarak KAPALIDIR; açtığında günde en fazla bir kez, yalnızca teknik hata "
-                + "kayıtları (kanal adı, hata kodu, telefon modeli) sunucuya gönderilir. Ad, e-posta, "
-                + "konum veya izleme geçmişi gönderilmez; istediğin an kapatabilirsin.", TEXT, 13);
+                + "e-postayla gönderebilir ya da gönderimi Ayarlar → Hata günlüğü ekranından kapatabilirsin. "
+                + "Gönderim VARSAYILAN OLARAK AÇIKTIR ve günde en fazla bir kez yapılır: yalnızca teknik "
+                + "hata kayıtları (kanal adı, hata kodu, telefon modeli, rastgele cihaz kimliği) sunucuya "
+                + "gönderilir. Ad, e-posta, konum, reklam kimliği veya izleme geçmişi gönderilmez.", TEXT, 13);
 
         h(body, "Telif ve yayın kaynakları");
         p(body, "Kanal yayınları ilgili yayıncı kuruluşlara aittir. Uygulama yayınları yeniden yayınlamaz; "

@@ -45,6 +45,25 @@ public class Prefs {
         sp(c).edit().putString("recent", b.toString()).apply();
     }
 
+    // --- adres anahtari (v10.41) ---
+    /**
+     * Tercih anahtari: eskiden `url.hashCode()` kullaniliyordu. Java hashCode benzersiz
+     * degil; iki farkli adres ayni degere dusunce kanallarin sayaç/kalite kaydi karisiyordu.
+     * Artik adresin SHA-256 ozeti kullanilir. Eski kayitlar ilk okumada yeni anahtara tasinir.
+     */
+    public static String key(String url) {
+        if (url == null) return "null";
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] d = md.digest(url.getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder(64);
+            for (byte b : d) sb.append(String.format(java.util.Locale.US, "%02x", b));
+            return sb.toString();
+        } catch (Throwable t) {
+            return String.valueOf(url.hashCode());
+        }
+    }
+
     // --- olu kanal sayaci ---
     /** Ölü sayacı bu süreden sonra geçersiz sayılır (9.88 / K-07: 24 saat). */
     private static final long FAIL_TTL_MS = 24L * 60 * 60 * 1000;
@@ -56,21 +75,34 @@ public class Prefs {
      */
     public static int fails(Context c, String url) {
         SharedPreferences p = sp(c);
-        long at = p.getLong("failAt:" + url.hashCode(), 0L);
+        String k = key(url);
+        long at = p.getLong("failAt:" + k, 0L);
+        if (at <= 0) {
+            // v10.41 gocu: eski hashCode anahtarindaki kayit yeni anahtara tasinir.
+            String old = String.valueOf(url.hashCode());
+            long oat = p.getLong("failAt:" + old, 0L);
+            int oc = p.getInt("fail:" + old, 0);
+            if (oat > 0 && oc > 0) {
+                p.edit().putInt("fail:" + k, oc).putLong("failAt:" + k, oat)
+                        .remove("fail:" + old).remove("failAt:" + old).apply();
+                at = oat;
+            }
+        }
         if (at <= 0 || System.currentTimeMillis() - at > FAIL_TTL_MS) return 0;
-        return p.getInt("fail:" + url.hashCode(), 0);
+        return p.getInt("fail:" + k, 0);
     }
 
     public static void addFail(Context c, String url) {
         SharedPreferences.Editor e = sp(c).edit();
-        e.putInt("fail:" + url.hashCode(), fails(c, url) + 1);
-        e.putLong("failAt:" + url.hashCode(), System.currentTimeMillis());
+        String k = key(url);
+        e.putInt("fail:" + k, fails(c, url) + 1);
+        e.putLong("failAt:" + k, System.currentTimeMillis());
         e.apply();
     }
 
     public static void clearFails(Context c, String url) {
-        sp(c).edit().remove("fail:" + url.hashCode())
-                .remove("failAt:" + url.hashCode()).apply();
+        String k = key(url);
+        sp(c).edit().remove("fail:" + k).remove("failAt:" + k).apply();
     }
 
     /**
@@ -86,6 +118,42 @@ public class Prefs {
             if (k.startsWith("fail:") || k.startsWith("failAt:")) { e.remove(k); any = true; }
         }
         if (any) e.apply();
+    }
+
+    // --- radyo istasyonu hata sayacı (v10.40) ---
+    /** TV ile aynı 24 saat kuralı: eski hata kayıtları yok sayılır. */
+    public static int radioFails(Context c, String url) {
+        if (url == null) return 0;
+        SharedPreferences p = sp(c);
+        String k = key(url);
+        long at = p.getLong("rfailAt:" + k, 0L);
+        if (at <= 0) {
+            String old = String.valueOf(url.hashCode());
+            long oat = p.getLong("rfailAt:" + old, 0L);
+            int oc = p.getInt("rfail:" + old, 0);
+            if (oat > 0 && oc > 0) {
+                p.edit().putInt("rfail:" + k, oc).putLong("rfailAt:" + k, oat)
+                        .remove("rfail:" + old).remove("rfailAt:" + old).apply();
+                at = oat;
+            }
+        }
+        if (at <= 0 || System.currentTimeMillis() - at > FAIL_TTL_MS) return 0;
+        return p.getInt("rfail:" + k, 0);
+    }
+
+    public static void addRadioFail(Context c, String url) {
+        if (url == null) return;
+        SharedPreferences.Editor e = sp(c).edit();
+        String k = key(url);
+        e.putInt("rfail:" + k, radioFails(c, url) + 1);
+        e.putLong("rfailAt:" + k, System.currentTimeMillis());
+        e.apply();
+    }
+
+    public static void clearRadioFails(Context c, String url) {
+        if (url == null) return;
+        String k = key(url);
+        sp(c).edit().remove("rfail:" + k).remove("rfailAt:" + k).apply();
     }
 
     // --- AdMob test cihazı (kendi telefonunda test reklamı görmek için) ---
@@ -143,9 +211,33 @@ public class Prefs {
         sp(c).edit().putLong("subChecked", v).apply();
     }
 
-    /** Hata günlüğünü günde bir kez sunucuya gönder (varsayılan KAPALI, kullanıcı açar). */
+    /**
+     * Hata günlüğünü günde bir kez sunucuya gönder.
+     * v10.35: varsayılan AÇIK — sahibin isteği: kullanıcı bir şey yapmasa da hata
+     * verisi gelsin. Gönderilen veri: sürüm, cihaz modeli, Android sürümü, olay
+     * satırları ve çökme metni. Kişisel içerik (izleme listesi, hesap) yok.
+     * Kullanıcı Ayarlar → Hata günlüğü'nden kapatabilir.
+     */
     public static boolean autoLogSend(Context c) {
-        return sp(c).getBoolean("autoLogSend", false);
+        return sp(c).getBoolean("autoLogSend", true);
+    }
+
+    /** v10.39: arka plan kanal taraması en son ne zaman çalıştı? */
+    public static long scanAt(Context c) {
+        return sp(c).getLong("scanAt", 0L);
+    }
+
+    public static void setScanAt(Context c, long v) {
+        sp(c).edit().putLong("scanAt", v).apply();
+    }
+
+    /** Arka plan ölü kanal onarımı en son ne zaman çalıştı? */
+    public static long repairAt(Context c) {
+        return sp(c).getLong("repairAt", 0L);
+    }
+
+    public static void setRepairAt(Context c, long v) {
+        sp(c).edit().putLong("repairAt", v).apply();
     }
 
     public static void setAutoLogSend(Context c, boolean v) {
@@ -170,12 +262,20 @@ public class Prefs {
 
     // --- kalite secimi (kanal url -> variant url) ---
     public static String quality(Context c, String url) {
-        return sp(c).getString("q:" + url.hashCode(), null);
+        String k = key(url);
+        String v = sp(c).getString("q:" + k, null);
+        if (v != null) return v;
+        // v10.41 gocu: eski hashCode anahtarindaki secim korunur.
+        String old = sp(c).getString("q:" + url.hashCode(), null);
+        if (old != null) sp(c).edit().putString("q:" + k, old)
+                .remove("q:" + url.hashCode()).apply();
+        return old;
     }
 
     public static void setQuality(Context c, String url, String variant) {
-        if (variant == null) sp(c).edit().remove("q:" + url.hashCode()).apply();
-        else sp(c).edit().putString("q:" + url.hashCode(), variant).apply();
+        String k = key(url);
+        if (variant == null) sp(c).edit().remove("q:" + k).remove("q:" + url.hashCode()).apply();
+        else sp(c).edit().putString("q:" + k, variant).remove("q:" + url.hashCode()).apply();
     }
 
     // --- coklu ekran ---
@@ -483,12 +583,19 @@ public class Prefs {
     }
 
     public static int noOverride(Context c, String url) {
-        return sp(c).getInt("no:" + url.hashCode(), 0);
+        String k = key(url);
+        int v = sp(c).getInt("no:" + k, 0);
+        if (v > 0) return v;
+        int old = sp(c).getInt("no:" + url.hashCode(), 0);
+        if (old > 0) sp(c).edit().putInt("no:" + k, old)
+                .remove("no:" + url.hashCode()).apply();
+        return old;
     }
 
     public static void setNoOverride(Context c, String url, int no) {
-        if (no <= 0) sp(c).edit().remove("no:" + url.hashCode()).apply();
-        else sp(c).edit().putInt("no:" + url.hashCode(), no).apply();
+        String k = key(url);
+        if (no <= 0) sp(c).edit().remove("no:" + k).remove("no:" + url.hashCode()).apply();
+        else sp(c).edit().putInt("no:" + k, no).remove("no:" + url.hashCode()).apply();
     }
 
     public static void clearNumbers(Context c) {

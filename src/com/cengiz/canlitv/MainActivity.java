@@ -105,6 +105,8 @@ public class MainActivity extends android.app.Activity
         Prefs.migrateOrderPerCountry(this);   // v10.11: ülke ayrımı olmayan eski liste sırası silinir
         setupFirstRun();              // v10.04: ilk açılışta cihaz dili + cihaz ülkesi
         Good.refreshIfNeeded(this);   // #101: doğrulanmış kanal listesi günde 1 kez tazelenir
+        Repair.maybeAuto(this);       // v10.35: ölü kanallar arka planda sessizce onarılır
+        ChannelScan.maybeAuto(this);  // v10.39: gün içinde (6 saatte bir, Wi-Fi'de) tüm kanallar test edilir
         all = ChannelRepo.all(this);
         // v10.20: abonelik kaldırıldı — Play faturalandırma hiç çağrılmıyor.
         subState = false;

@@ -38,6 +38,12 @@ public class AudioService extends Service {
     private MediaSession session;
     private String name = "Umay Multi TV";
     private String currentUrl;
+    /**
+     * v10.41: baytlarin yazilacagi istasyon. `currentUrl` istasyon degisince hemen
+     * degisiyordu; flushUsage() o anda yeni adrese yazdigi icin onceki istasyonun
+     * baytlari yeni istasyona sayiliyordu. Bu alan yalniz playUrl() icinde degisir.
+     */
+    private String usageUrl;
     private List<Channel> channels;
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
@@ -452,6 +458,9 @@ public class AudioService extends Service {
     private long lastRx = -1;
     private int stallTicks = 0;
     // --- M-25: radyo/arka plan veri sayacı ---
+    // v10.39 DUZELTME: eskiden TrafficStats ile uygulamanın TÜM trafiği sayılıyordu
+    // (TV izlerken, reklam yüklenirken de radyoya yazıyordu). Artık yalnız radyo
+    // oynatıcısının ağdan okuduğu baytlar ekleniyor (CountingDataSource).
     private long pendingBytes = 0;
     private long usageStartedAt = 0;
     private boolean limitWarned = false;
@@ -511,18 +520,26 @@ public class AudioService extends Service {
         }
     };
 
+    /** Oynatıcı iş parçacığından gelen baytları toplar. */
+    private synchronized void addRadioBytes(long b) {
+        if (b > 0) pendingBytes += b;
+    }
+
     /** Biriken radyo baytlarını/saniyelerini kaydet ve günlük limiti uygula (M-25). */
     private void flushUsage() {
-        long bytes = pendingBytes;
-        pendingBytes = 0;
+        long bytes;
+        synchronized (this) {
+            bytes = pendingBytes;
+            pendingBytes = 0;
+        }
         int sec = 0;
         if (usageStartedAt > 0) {
             sec = (int) ((System.currentTimeMillis() - usageStartedAt) / 1000);
             usageStartedAt = System.currentTimeMillis();
         }
         try {
-            if ((bytes > 0 || sec > 2) && currentUrl != null)
-                Prefs.addUsage(this, currentUrl, bytes, sec);
+            if ((bytes > 0 || sec > 2) && usageUrl != null)
+                Prefs.addUsage(this, usageUrl, bytes, sec);
         } catch (Throwable ignored) { }
         checkLimit();
     }
@@ -572,11 +589,17 @@ public class AudioService extends Service {
         if (retryPending) return;
         attempt++;
         if (attempt > MAX_SILENT_RETRIES) {
-            // ~10 dakika sonunda hâlâ yok: kullanıcıya söyle, ama hata sayacına yazma
-            // (istasyon listeden gizlenmesin, tek dokunuşla yeniden denensin).
+            // v10.39 DUZELTME: ~10 dakika sonunda eskiden tamamen vazgeçiliyordu
+            // ("şu an yok" deyip duruyordu, kullanıcı elle dokunmadan yayın geri
+            // gelmiyordu). Artık 30 sn'de bir sessizce denenmeye devam eder;
+            // yayın geri gelince kendiliğinden çalar. Hata sayacına yazılmaz.
             if (tryFallback()) return;
             state = S_ERROR;
-            notifyText("Yayın şu an yok · ⏭ ile başka istasyon");
+            notifyText("Yayın şu an yok · 30 sn'de bir yeniden deniyorum");
+            retryPending = true;
+            ui.postDelayed(new Runnable() {
+                @Override public void run() { retryPending = false; attemptPlay(currentUrl); }
+            }, 30000L);
             return;
         }
         if (attempt % 6 == 0) {
@@ -636,7 +659,14 @@ public class AudioService extends Service {
                     };
             final androidx.media3.exoplayer.ExoPlayer ex =
                     new androidx.media3.exoplayer.ExoPlayer.Builder(this, rf)
-                            .setMediaSourceFactory(Tune.source(Tune.http()))
+                            // v10.39: sayaç yalnız radyonun okuduğu baytları saysın.
+                            .setMediaSourceFactory(Tune.source(
+                                    new CountingDataSource.Factory(Tune.http(),
+                                            new CountingDataSource.Sink() {
+                                                @Override public void add(long bytes) {
+                                                    addRadioBytes(bytes);
+                                                }
+                                            })))
                             .setLoadControl(Tune.liveAudio())
                             .build();
             player = ex;
@@ -659,19 +689,12 @@ public class AudioService extends Service {
                     CrashLog.event(AudioService.this, "radio",
                             "hata " + e.errorCode + " " + candidate);
                     // 9.90: yayın sonu / zaman aşımı = Icecast reklam kuşağı kesintisi.
-                    // Hata ekranı göstermeden hemen yeniden bağlan.
+                    // Hata ekranı göstermeden yeniden bağlan.
                     // Media3: 2xxx = giriş/çıkış (ağ, akış sonu, zaman aşımı) hataları.
-                    boolean kesinti = (e.errorCode >= 2000 && e.errorCode <= 2999)
-                            || e.errorCode == androidx.media3.common.PlaybackException.ERROR_CODE_UNSPECIFIED;
-                    if (kesinti && attempt < MAX_SILENT_RETRIES) {
-                        state = S_BUFFERING;
-                        ui.postDelayed(new Runnable() {
-                            @Override public void run() {
-                                if (player == ex) attemptPlay(candidate);
-                            }
-                        }, 900L);
-                        return;
-                    }
+                    // v10.37 DUZELTME: eskiden her hatada 900 ms sonra attemptPlay çağrılıyor
+                    // ve `attempt` artmadığı için bu döngü SONSUZA kadar 0,9 saniyede bir
+                    // dönüyordu (pil + veri + günlük şişmesi). Artık artan gecikmeli
+                    // scheduleRetry kullanılıyor: 1,2-3,6 sn → 4 sn → 8 sn, 6 denemede bir yedek adres.
                     scheduleRetry("Yayın kesildi");
                 }
             });
@@ -705,18 +728,12 @@ public class AudioService extends Service {
     }
 
     // --- M-25: radyo veri sayaci. Durumdan bagimsiz calisir; arka planda da artar (9.87).
-    private long lastUsageRx = -1;
+    // v10.39: baytlar artik CountingDataSource'tan gelir; burada yalnız biriken miktar
+    // her 5 saniyede bir günlük sayaca yazılır (TrafficStats okunmaz).
     private final Runnable usageTick = new Runnable() {
         @Override public void run() {
             try {
-                long rx = android.net.TrafficStats.getUidRxBytes(android.os.Process.myUid());
-                if (lastUsageRx < 0 || rx < lastUsageRx) lastUsageRx = rx;
-                long delta = rx - lastUsageRx;
-                if (delta > 0) {
-                    lastUsageRx = rx;
-                    pendingBytes += delta;
-                    if (pendingBytes > 262144L) flushUsage();
-                }
+                if (pendingBytes > 0) flushUsage();
             } catch (Throwable ignored) { }
             ui.postDelayed(this, 5000L);
         }
@@ -762,6 +779,9 @@ public class AudioService extends Service {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    /** Bildirimdeki durum satırı (yeniden bağlanma mesajları buraya yazılır). */
+    private String statusText = "Ekran kapalıyken de çalıyor · ⏮ ⏭ ile kanal değiştir";
+
     private Notification notification() {
         Intent open = new Intent(this, MainActivity.class);
         PendingIntent pi = PendingIntent.getActivity(this, 0, open,
@@ -794,7 +814,7 @@ public class AudioService extends Service {
         b.setStyle(style);
 
         b.setContentTitle(name)
-                .setContentText("Ekran kapalıyken de çalıyor · ⏮ ⏭ ile kanal değiştir")
+                .setContentText(statusText)
                 .setSmallIcon(R.mipmap.ic_launcher)
                 .setContentIntent(pi)
                 .setOngoing(true)
@@ -802,16 +822,35 @@ public class AudioService extends Service {
         return b.build();
     }
 
+    /**
+     * Bildirim metnini günceller.
+     * v10.37 DUZELTME: eskiden burada düğmesiz (⏮ ⏸ ⏭ ⏹) yeni bir bildirim kuruluyordu.
+     * Yayın her koptuğunda kilit ekranındaki kumanda düğmeleri KAYBOLUYOR, bildirim
+     * kaydırılıp kapatılabiliyordu. Artık tam bildirim (düğmeler + MediaStyle + sabit)
+     * yeniden kurulup metin değiştiriliyor.
+     */
     private void notifyText(String text) {
+        statusText = text;
         try {
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            Notification.Builder b = Build.VERSION.SDK_INT >= 26
-                    ? new Notification.Builder(AudioService.this, CHANNEL_ID)
-                    : new Notification.Builder(AudioService.this);
-            nm.notify(NOTIF_ID, b.setContentTitle(name)
-                    .setContentText(text)
-                    .setSmallIcon(R.mipmap.ic_launcher).build());
-        } catch (Exception ignored) { }
+            Notification n = notification();
+            if (state == S_PLAYING || state == S_BUFFERING) {
+                // Ön plan servisi bildirimi aynı kimlikle tazelenir (servis düşmez).
+                startForeground(NOTIF_ID, n);
+            } else {
+                nm.notify(NOTIF_ID, n);
+            }
+        } catch (Throwable t) {
+            try {
+                NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+                Notification.Builder b = Build.VERSION.SDK_INT >= 26
+                        ? new Notification.Builder(AudioService.this, CHANNEL_ID)
+                        : new Notification.Builder(AudioService.this);
+                nm.notify(NOTIF_ID, b.setContentTitle(name)
+                        .setContentText(text)
+                        .setSmallIcon(R.mipmap.ic_launcher).build());
+            } catch (Throwable ignored) { }
+        }
     }
 
     private void attachEq() {

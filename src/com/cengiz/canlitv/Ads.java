@@ -20,19 +20,45 @@ package com.cengiz.canlitv;
  *     AdMob dosyayi Play Console'da yazili gelistirici sitesinin KOKUNDE arar;
  *     alan adi turuncuzebra.com ise www'lu ve www'suz adres ayni dosyayi vermeli.
  *
- * TEST_MODE: debug derlemede true -> Google'in resmi TEST birimleri kullanilir.
- * Kendi gercek reklamina tiklamak AdMob hesabini kapatir, bu yuzden test sart.
+ * TEST_MODE: derleme duzeyinde anahtar. TEST_MODE true ise (debug) Google'in resmi
+ * TEST birimleri kullanilir. v10.32: RELEASE APK'da da, ayarlardan test modu acilmissa
+ * (Prefs.adTestHashed) AdMob'a "test cihazi" bildirilir; o cihaza gercek birimler test
+ * reklami dondurur. Kendi gercek reklamina tiklamak AdMob hesabini kapatir.
  */
 public class Ads {
 
     /** Reklam SDK'si bagli mi? (Gradle + play-services-ads) */
     public static final boolean SDK_READY = true;
 
-    /** Debug derlemede test reklamlari gosterilir (release'de false). */
-    public static final boolean TEST_MODE = BuildConfig.DEBUG;
+    /**
+     * v10.41 — KAPALI TEST kilidi.
+     *
+     * AdMob hesabi "gecersiz trafik" yuzunden askida. Kapali testte 12 kisi gercek
+     * birimleri goruyordu; test kullanicisinin merakla tiklamasi ikinci ihlal olur ve
+     * hesap KALICI kapanir. Bu bayrak acikken release/AAB de Google'in resmi TEST
+     * birimlerini kullanir: para yazmaz, gecersiz trafik sayilmaz.
+     *
+     * URETIM yayinina gecerken bu degeri false yap ve yeni surum cikar.
+     */
+    public static final boolean CLOSED_TEST = true;
 
-    /** Test cihazi kimligi (logcat'te "Test Device Id" olarak cikar). */
-    public static final String TEST_DEVICE = "Z5R87DU8V4LBSOVG";
+    /** Debug derlemede veya kapali testte test reklamlari gosterilir. */
+    public static final boolean TEST_MODE = BuildConfig.DEBUG || CLOSED_TEST;
+
+    /**
+     * Sahibin telefonu: AdMob "test cihazi" kimligi (GAID ozetinin MD5'i).
+     * Logcat'te "Use RequestConfiguration...setTestDeviceIds" satirindan alindi.
+     * Bu cihazda gercek birimler TEST reklami dondurur: para yazmaz, gecersiz trafik
+     * sayilmaz. v10.33: kodda sabit — uygulama silinip yeniden kurulsa da gecerli.
+     * Baska cihaz eklenecekse kimlikleri virgulle ayirip listeye ekle.
+     */
+    public static final String[] OWNER_TEST_DEVICES = {
+            "4573C246C53ADC55412468761018A6FF"   // Cengiz'in telefonu (2506BPN68G)
+    };
+
+    /** Ilk sahip test cihazi kimligi (eski tek-deger kullanimlari icin). */
+    public static final String TEST_DEVICE =
+            OWNER_TEST_DEVICES.length > 0 ? OWNER_TEST_DEVICES[0] : "";
 
     /** AdMob uygulama kimligi (manifest meta-data APPLICATION_ID). */
     public static final String APP_ID = "ca-app-pub-7629051535337276~5042287034";

@@ -735,5 +735,38 @@
   "unpackedBytes": 8643198,
   "dexFiles": 1,
   "classes": 7360
+ },
+ {
+  "versionName": "10.39",
+  "versionCode": "148",
+  "apkBytes": 4416902,
+  "sha256": "1c44bd1cc0f951066eee46c1d7c40eba826c5ece1a5ba202ebd44a87563d5385",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 427,
+  "unpackedBytes": 8646308,
+  "dexFiles": 1,
+  "classes": 7363
+ },
+ {
+  "versionName": "10.40",
+  "versionCode": "149",
+  "apkBytes": 4418218,
+  "sha256": "2fca758fc7b416642ad9f5dc673022d574549aab799f552bf9906b14b93ffac7",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 427,
+  "unpackedBytes": 8648440,
+  "dexFiles": 1,
+  "classes": 7364
+ },
+ {
+  "versionName": "10.41",
+  "versionCode": "150",
+  "apkBytes": 4418454,
+  "sha256": "f325d38f86b786c10f347ffa7fe49002424861e8f3f987f1576b795c091b2004",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 427,
+  "unpackedBytes": 8649422,
+  "dexFiles": 1,
+  "classes": 7364
  }
 ]

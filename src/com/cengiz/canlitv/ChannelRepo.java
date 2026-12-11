@@ -28,10 +28,16 @@ public class ChannelRepo {
         FALLBACK.put(atv480, new String[]{atv720, atvMain});
         FALLBACK.put(atvMain, new String[]{atv720, atv480});
 
-        // TV8: daioncdn adresi başka bir uygulamanın `app=` anahtarını taşıyordu; listeden de
-        // yedeklerden de kaldırıldı. Yayın TürkNet/ERC yansısından, yedek olarak 480p yansısı.
-        mirror("https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_720p.m3u8",
-                "https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_480p.m3u8");
+        // 10.32: TV8'nin TürkNet/ERC yansısı (ercdn) aralıklı olarak 15 sn+ cevapsız kalıyor;
+        // oynatıcı "yedek kaynağa geçiliyor" döngüsüne giriyordu (kullanıcı: yayın sürekli
+        // kesiliyor). Yayıncının kendi daioncdn master'ı üç denemede de sağlam cevap verdi ve
+        // segment indirmesi doğrulandı; bu yüzden birincil adres o, yedekler eski yansılar.
+        String tv8Ok = "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3";
+        String tv8Erc720 = "https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_720p.m3u8";
+        String tv8Erc480 = "https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_480p.m3u8";
+        FALLBACK.put(tv8Ok, new String[]{tv8Erc720, tv8Erc480});
+        FALLBACK.put(tv8Erc720, new String[]{tv8Ok, tv8Erc480});
+        FALLBACK.put(tv8Erc480, new String[]{tv8Ok, tv8Erc720});
         // 9.88 (K-04): Show TV artık yayıncının `app=` kimliğini taşımayan TürkNet/ERC
         // yansısından açılıyor. 720p varyantı bazen boş döndüğü için yedek 1080p varyant.
         String showMain = "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8";

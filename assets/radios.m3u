@@ -11,7 +11,7 @@ https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM_SC?
 https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_ITUNES.mp3
 #EXTINF:-1,JOY TÜRK TURKEY | MP3 · 64 kbps | Türkiye
 https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/
-#EXTINF:-1,Radyo 7 | MP3 · 128 kbps | Türkiye
+#EXTINF:-1,Radyo 7 | AAC+ · 128 kbps | Türkiye
 http://46.20.3.250/;stream
 #EXTINF:-1,RADYO 75 | MP3 · 128 kbps | Türkiye
 https://anadolu.liderhost.com.tr/8126/stream
@@ -35,7 +35,7 @@ https://radyodinle.cansuyufm.com/17175/stream;
 https://trt.radyotvonline.net/trtfm
 #EXTINF:-1,TRT Radyo 1 | AAC+ · 129 kbps | Türkiye
 https://trt.radyotvonline.net/trt1
-#EXTINF:-1,POWERTÜRK SLOW | AAC+ · 250 kbps | Türkiye
+#EXTINF:-1,POWERTÜRK SLOW | AAC · 250 kbps | Türkiye
 https://listen.powerapp.com.tr/powerturkslow/mpeg/icecast.audio
 #EXTINF:-1,Süper FM | AAC+ · 64 kbps | Türkiye
 https://22343.live.streamtheworld.com/SUPER_FMAAC_SC
@@ -55,9 +55,9 @@ https://live.radyofenomen.com/fenomen/128/icecast.audio
 https://live.radyofenomen.com/fenomenclubbin/128/icecast.audio
 #EXTINF:-1,Show Radyo | AAC · 128 kbps | Türkiye
 https://showradyo.radyotvonline.net/showradyoaac/
-#EXTINF:-1,NTV Radyo | AAC+ · 139 kbps | Türkiye
-http://46.20.3.207/listen.pls
+#EXTINF:-1,NTV Radyo | AAC+ · 131 kbps | Türkiye
+http://46.20.3.207/;
 #EXTINF:-1,Alem Fm | AAC · 128 kbps | Türkiye
 https://turkmedya.radyotvonline.net/alemfmaac
-#EXTINF:-1,Kalp FM | AAC+ · 128 kbps | Istanbul
+#EXTINF:-1,Kalp FM | AAC · 128 kbps | Istanbul
 https://yayin.kalpfm.com:8080/

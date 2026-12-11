@@ -47,6 +47,16 @@ public final class Guard {
         return cached;
     }
 
+    /**
+     * v10.36: uygulama Google Play'den mi kuruldu?
+     * Play'den kurulan sürümde uygulama içi APK indirme/kurma düğmesi gizlenir:
+     * güncellemeyi Play yapar. Böylece REQUEST_INSTALL_PACKAGES izni Play sürümünde
+     * işlevsiz kalır ve incelemede "kendi kendine kurulum" sorusu doğmaz.
+     */
+    public static boolean fromPlay(Context c) {
+        return "com.android.vending".equals(installer(c));
+    }
+
     private static boolean check(Context c) {
         try {
             // Play'den gelen kurulum: Google imzalı, güvenilir.

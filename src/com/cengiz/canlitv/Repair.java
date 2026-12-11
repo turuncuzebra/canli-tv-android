@@ -24,6 +24,32 @@ public class Repair {
 
     public static boolean isRunning() { return running; }
 
+    /** v10.35: arka plan onarımı arası en az süre (pil/veri dostu). */
+    private static final long AUTO_GAP_MS = 6L * 60L * 60L * 1000L;
+
+    /**
+     * v10.35: kullanıcı hiçbir şey yapmasa da ölü kanalları kendiliğinden onarır.
+     * Açılışta çağrılır; 6 saatte birden sık çalışmaz, internet yoksa hiç çalışmaz.
+     * Yanlış işaretlenmiş ("ölü" sayılmış) ama aslında açılan kanallar listeye döner.
+     * Kullanıcıya mesaj gösterilmez; iş sessizce arka planda biter.
+     */
+    public static void maybeAuto(final Context ctx) {
+        try {
+            if (ctx == null || running) return;
+            if (!Net.online(ctx)) return;
+            long now = System.currentTimeMillis();
+            if (now - Prefs.repairAt(ctx) < AUTO_GAP_MS) return;
+            Prefs.setRepairAt(ctx, now);
+            run(ctx, new Callback() {
+                @Override public void done(int tested, int revived) {
+                    if (tested == 0) return;
+                    CrashLog.event(ctx, "repair",
+                            "arka plan onarımı: " + tested + " denendi, " + revived + " geri geldi");
+                }
+            });
+        } catch (Throwable ignored) { }
+    }
+
     public static void run(final Context ctx, final Callback cb) {
         if (running) return;
         running = true;
@@ -42,6 +68,19 @@ public class Repair {
                             revived++;
                         }
                     }
+                    // v10.40: onarım radyoyu da kapsar. Ölü işaretli istasyonlar
+                    // yeniden denenir, yayını dönen listede geri görünür.
+                    try {
+                        RadioRepo.ensure(ctx);
+                        for (String u : new java.util.ArrayList<String>(RadioRepo.URLS)) {
+                            if (Prefs.radioFails(ctx, u) < 2) continue;
+                            tested++;
+                            if (RadioRepo.alive(u)) {
+                                Prefs.clearRadioFails(ctx, u);
+                                revived++;
+                            }
+                        }
+                    } catch (Throwable ignored) { }
                 } catch (Throwable ignored) { }
                 running = false;
                 if (cb != null) cb.done(tested, revived);

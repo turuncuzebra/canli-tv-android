@@ -208,13 +208,23 @@ public final class CrashLog {
         } catch (Throwable ignored) { }
     }
 
-    /** Cihaz başına sabit, kişisel bilgi içermeyen kimlik (günlükleri ayırmak için). */
+    /**
+     * v10.41: kimlik artık Android ID DEĞİL. Uygulama ilk çalıştığında rastgele bir
+     * değer üretir ve yalnız bu uygulamanın verisinde saklar. Uygulama silinince değer
+     * de gider; başka uygulama veya reklam kimliğiyle eşleştirilemez. Günlükleri
+     * ayırmaya yeter, kişisel veri sayılmaz.
+     */
     public static String deviceId(Context c) {
         try {
-            String s = android.provider.Settings.Secure.getString(
-                    c.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
-            if (s == null || s.length() == 0) s = "unknown";
-            return s.length() > 16 ? s.substring(0, 16) : s;
+            android.content.SharedPreferences sp = c.getSharedPreferences(
+                    "canlitv", Context.MODE_PRIVATE);
+            String s = sp.getString("installId", null);
+            if (s == null || s.length() < 8) {
+                s = java.util.UUID.randomUUID().toString().replace("-", "");
+                s = s.substring(0, 16);
+                sp.edit().putString("installId", s).apply();
+            }
+            return s;
         } catch (Throwable t) {
             return "unknown";
         }

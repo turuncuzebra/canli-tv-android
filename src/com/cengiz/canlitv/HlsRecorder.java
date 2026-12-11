@@ -286,7 +286,15 @@ public class HlsRecorder {
         } catch (Exception e) { return null; }
     }
 
+    /**
+     * v10.41: interrupt yutulmuyor. Kayit iptalinde bekleme kesilir ve bayrak korunur;
+     * aksi halde iş parcacigi beklemede kalip dosya/bağlantı gec kapaniyordu.
+     */
     private void sleep(long ms) {
-        try { Thread.sleep(ms); } catch (InterruptedException ignored) { }
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

@@ -312,7 +312,10 @@ public class RadioActivity extends Activity {
     }
 
     private void menu(final int i) {
-        final boolean hidden = Prefs.hiddenRadios(this).contains(URLS.get(i));
+        // v10.40: tarama "ölü" bulduysa istasyon gizli görünür; menüden geri açılabilir.
+        final boolean dead = Prefs.radioFails(this, URLS.get(i)) >= 2;
+        final boolean userHidden = Prefs.hiddenRadios(this).contains(URLS.get(i));
+        final boolean hidden = dead || userHidden;
         final boolean fav = Prefs.favs(this).contains(URLS.get(i));
         final boolean mine = Prefs.hasCustomRadio(this, URLS.get(i));
         String[] items = new String[]{
@@ -346,8 +349,9 @@ public class RadioActivity extends Activity {
                                             : I18n.t(RadioActivity.this, "★ Favorilere eklendi"),
                                     Toast.LENGTH_SHORT).show();
                         } else {
-                            if (hidden) Prefs.unhideRadio(RadioActivity.this, URLS.get(i));
-                            else Prefs.hideRadio(RadioActivity.this, URLS.get(i));
+                            if (dead) Prefs.clearRadioFails(RadioActivity.this, URLS.get(i));
+                            if (userHidden) Prefs.unhideRadio(RadioActivity.this, URLS.get(i));
+                            else if (!dead) Prefs.hideRadio(RadioActivity.this, URLS.get(i));
                         }
                         refresh();
                     }
@@ -359,7 +363,9 @@ public class RadioActivity extends Activity {
         java.util.Set<String> hid = Prefs.hiddenRadios(this);
         java.util.Set<String> favs = Prefs.favs(this);
         for (int i = 0; i < NAMES.size(); i++) {
-            boolean isHidden = hid.contains(URLS.get(i));
+            // v10.40: taramada 2 kez açılmayan istasyon da gizli sayılır.
+            boolean isHidden = hid.contains(URLS.get(i))
+                    || Prefs.radioFails(this, URLS.get(i)) >= 2;
             // Arama yapılırken gizli istasyonlar da sonuçta görünsün (kullanıcı arıyorsa bulmalı).
             if (showHidden != isHidden && query.length() == 0) continue;
             // internetten gelen sonuclar: isim eslesmese de gosterilir

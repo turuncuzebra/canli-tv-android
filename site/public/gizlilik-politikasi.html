@@ -39,7 +39,7 @@
   <div class="mark"><div class="dot"><span></span></div><strong>UMAY Multi TV</strong></div>
   <h1>Gizlilik Politikası</h1>
 </header>
-<p class="meta">Yürürlük tarihi: 24 Kasım 2026 · Sürüm 2.0 · Uygulama: <code>com.cengiz.canlitv</code></p>
+<p class="meta">Yürürlük tarihi: 11 Aralık 2026 · Sürüm 2.1 · Uygulama: <code>com.cengiz.canlitv</code></p>
 
 <p>Bu politika, <strong>UMAY Multi TV</strong> Android uygulamasında (bundan sonra “Uygulama”) kişisel verilerin nasıl işlendiğini açıklar. Uygulama, bireysel geliştirici <strong>Cengiz Kılıç</strong> tarafından geliştirilmiştir.</p>
 
@@ -52,7 +52,7 @@
   <li><strong>IP adresi:</strong> yayın izlerken üçüncü taraf yayıncının sunucusuna, listeleri indirirken Cloudflare'e iletilir. Bunlar internet üzerinden yayın izlemenin doğal parçasıdır.</li>
   <li><strong>Ülke bilgisi:</strong> ilk açılışta yalnızca cihazın SIM/ağ ülke kodu ve dil ayarından okunur; bu bilgi için ağ isteği yapılmaz ve saklanmaz.</li>
   <li><strong>Uygulama içi tercihler</strong> (favoriler, kalite, sayaçlar, reklamsız süre): yalnızca cihazda saklanır, sunucuya gönderilmez.</li>
-  <li><strong>Teknik hata günlüğü (isteğe bağlı):</strong> uygulama, açılmayan kanalın adını, hata kodunu, bağlantı kopmasını ve telefon modelini <u>yalnızca cihazda</u> tutar. <em>Ayarlar → Hata günlüğü</em> ekranındaki <strong>“günlük gönderimi”</strong> seçeneği <strong>varsayılan olarak KAPALIDIR</strong>. Kullanıcı açarsa günde en fazla bir kez, yalnızca bu teknik kayıtlar (kanal adı, hata kodu, telefon modeli/Android sürümü, rastgele cihaz kimliği) sunucumuza gönderilir. Ad, e-posta, konum, reklam kimliği veya izleme geçmişi gönderilmez; seçenek her an kapatılabilir.</li>
+  <li><strong>Teknik hata günlüğü (varsayılan AÇIK, kapatılabilir):</strong> uygulama, açılmayan kanalın adını, hata kodunu, bağlantı kopmasını ve telefon modelini cihazda tutar. Bu kayıtlar günde en fazla bir kez, uygulamanın ilk açılışta kendisi için ürettiği rastgele bir kimlikle (Android ID veya reklam kimliği değildir; uygulama silinince silinir) sunucumuza gönderilir. Amaç yalnızca hatayı bulup düzeltmektir. <em>Ayarlar → Hata günlüğü</em> ekranından gönderim her an kapatılabilir; kapatıldığında yeni kayıt gönderilmez. Ad, e-posta, konum, reklam kimliği veya izleme geçmişi gönderilmez.</li>
 </ul>
 
 <h2>2. Yalnızca cihazınızda saklanan bilgiler</h2>
@@ -89,11 +89,22 @@
 <p>Uygulamada reklamlar <strong>Google AdMob</strong> aracılığıyla gösterilir. AdMob; reklamı sunmak ve ölçmek için reklam kimliğini (AD_ID), IP adresini ve cihaz bilgilerini işleyebilir. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de ilk açılışta <strong>Google UMP rıza ekranı</strong> gösterilir; <strong>rıza verilmeden reklam isteği gönderilmez</strong>. Tercihlerinizi istediğiniz zaman <em>Ayarlar → Reklam gizlilik tercihleri</em> ile değiştirebilirsiniz. Kanal ve radyo listeleri <strong>Cloudflare</strong> üzerindeki sunucumuzdan indirilir. Video ve radyo yayınları üçüncü taraf yayıncı sunucularından akıtılır; bu sunucular IP adresinizi görür. Uygulama kendi analiz/izleme yazılımını çalıştırmaz; favoriler ve ayarlar cihazda kalır.</p>
 
 <h2>6b. Teknik hata günlüğü</h2>
-<p>Uygulama, sorunları çözebilmek için cihazda teknik bir günlük tutar: uygulama sürümü, telefon modeli ve Android sürümü, kanal adı, oynatıcı hata kodu, yeniden bağlanma sayısı, reklam yüklenememe nedeni. Bu günlük <strong>varsayılan olarak yalnızca cihazda kalır</strong> ve <em>Ayarlar → Hata günlüğü</em> ekranından okunabilir, e-postayla gönderilebilir veya temizlenebilir.</p>
-<p>Kullanıcı isterse aynı ekrandan <strong>“günlük gönderimi”</strong> seçeneğini açabilir. Bu durumda günde en fazla bir kez, yalnızca yukarıdaki teknik kayıtlar ve rastgele bir cihaz kimliği (Android ID'nin ilk 16 karakteri; reklam kimliği değildir) Cloudflare üzerindeki sunucumuza gönderilir. Amaç yalnızca hatayı teşhis etmektir; kayıtlar pazarlama veya profilleme için kullanılmaz, üçüncü taraflarla paylaşılmaz ve en geç 90 gün içinde silinir. Seçenek kapatıldığında yeni kayıt gönderilmez.</p>
+<p>Uygulama, sorunları çözebilmek için cihazda teknik bir günlük tutar: uygulama sürümü, telefon
+modeli ve Android sürümü, kanal adı, oynatıcı hata kodu, yeniden bağlanma sayısı, reklam
+yüklenememe nedeni. Bu günlük <em>Ayarlar → Hata günlüğü</em> ekranından okunabilir, e-postayla
+gönderilebilir veya temizlenebilir.</p>
+<p><strong>Gönderim varsayılan olarak açıktır.</strong> Günde en fazla bir kez, yalnızca
+yukarıdaki teknik kayıtlar ve uygulamanın ürettiği rastgele bir kimlik (Android ID veya reklam
+kimliği değildir; uygulama silinince silinir) Cloudflare üzerindeki sunucumuza gönderilir. Kayıtlar pazarlama veya profilleme
+için kullanılmaz, reklam kimliğiyle eşleştirilmez, üçüncü taraflarla paylaşılmaz ve en geç 90 gün
+içinde silinir. Gönderimi <em>Ayarlar → Hata günlüğü</em> ekranından kapatabilirsiniz; kapatınca
+yeni kayıt gönderilmez.</p>
 
-<h2>6c. Reklamsız abonelik (isteğe bağlı)</h2>
-<p>İsterseniz aylık <strong>reklamsız abonelik</strong> satın alabilirsiniz. Ödeme <strong>Google Play</strong> üzerinden yapılır; <strong>kart bilgisi uygulamaya hiçbir zaman girmez ve uygulama tarafından saklanmaz</strong>. Aboneliğin etkin olup olmadığı Google Play'den okunur ve cihazda yalnızca “etkin/etkin değil” bilgisi tutulur. Abonelik otomatik yenilenir; iptal etmek için <em>Play Store → Profil → Ödemeler ve abonelikler</em> yolunu kullanabilirsiniz. İptalden sonra dönem sonuna kadar reklamsız devam eder, ardından reklamlar geri gelir. Abonelik kapsamı: banner, geçiş ve ödüllü reklamlar gösterilmez.</p>
+<h2>6c. Abonelik ve ödeme yok</h2>
+<p>Uygulamada <strong>ücretli abonelik, uygulama içi satın alma veya hesap yoktur</strong>.
+Hiçbir ekran kredi kartı ya da ödeme bilgisi istemez; uygulama Play faturalandırma kullanmaz.
+Tek gelir kaynağı reklamlardır. İsterseniz kısa bir ödüllü reklam izleyerek 15 dakika boyunca
+geçiş reklamlarını kapatabilirsiniz.</p>
 
 <h2>7. Verilerin paylaşılması</h2>
 <p>Uygulama verilerinizi <strong>satmaz, kiralamaz</strong> ve kendi sunucusunda kişisel veri biriktirmez. Veriler yalnızca hizmeti sağlayan altyapı sağlayıcılarında işlenir: <strong>Cloudflare</strong> (site ve liste dağıtımı) ve <strong>Google AdMob</strong> (reklam sunumu ve ölçümü). Yasal bir zorunluluk doğması hâlinde yalnızca ilgili mevzuatın gerektirdiği ölçüde hareket edilir.</p>

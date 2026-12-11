@@ -15,6 +15,32 @@ Site production güncellendi: gizlilik/kullanım metinleri yeni abonelik bölüm
 Kaynak yedeği: `YEDEK/UMAY-MULTI-TV-9.88-2026-11-25/` ve aynı adlı `.tar.gz`
 (imza anahtarı `upload-keystore.jks` + `keystore.properties` dahil).
 
+## v10.41 — yayın güvenliği turu (Play/AdMob riski)
+
+- Ülke listeleri temizlendi: lisanslı marka, çıplak IP, http, çocuk kanalı ve harici logo atıldı.
+  3.489 → 1.003 kanal, 54 hazır ülke. Araç: `tools/good-temizle.py` (Türkiye listesi dokunulmadı).
+- Kapalı testte gerçek reklam yok: `Ads.CLOSED_TEST = true` → resmî test birimleri.
+- Gizlilik: günlük kimliği Android ID değil, uygulamanın ürettiği rastgele değer; metinler eşitlendi.
+- Kanal anahtarı `hashCode` → SHA-256 (eski kayıtlar taşınıyor; veri kaybı yok).
+- Radyo sayaç atfı ve kayıt iptali düzeltildi. Yeni: `tools/verify-aab.py`.
+- Detay: `releases/v10.41/SURUM-NOTLARI.md`.
+
+## v10.40 — TV + radyo birlikte tarama
+
+- "Tüm kanalları test et" ve otomatik tarama artık radyoyu da dener; sonuç TV ve radyo olarak ayrı yazılır.
+- Radyo için ayrı hata sayacı eklendi; 2 hatadan sonra istasyon gizlenir, "geri ekle" ile döner.
+- "Ölü kanalları onar" radyoyu da kapsar.
+- Eşik: elle testte de 1 hata yazılır (ağ kesintisi yayını hemen gizlemesin). Detay: `releases/v10.40/SURUM-NOTLARI.md`.
+
+## v10.39 — radyo sayaç/etiket düzeltmeleri + otomatik kanal taraması
+
+- Radyo etiketleri gerçek codec'e göre düzeltildi (Radyo 7, POWERTÜRK SLOW, Kalp FM).
+- NTV Radyo `.pls` yerine doğrudan akış adresi.
+- Radyo veri sayacı artık yalnız radyonun okuduğu baytları sayıyor (eskiden tüm uygulama trafiği).
+- Yayın 10 dakika gelmezse vazgeçme kaldırıldı: 30 sn'de bir denenmeye devam ediyor.
+- `ChannelScan`: açılışta 6 saatte bir, Wi-Fi'de tüm kanallar test edilir; ölü kanallar gizlenir, dönenler geri gelir.
+- Telefonda doğrulandı (124 kanal → 105 çalışıyor, 19 ölü; radyo sayacı ayrı). Detay: `releases/v10.39/SURUM-NOTLARI.md`.
+
 ## v9.96 — Gizlenenler düzeltmesi
 
 - 🗑 Gizlenenler sekmesi boş geliyordu; listeden silinen kanal geri eklenemiyordu.

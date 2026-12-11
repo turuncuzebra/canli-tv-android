@@ -1,0 +1,243 @@
+================================================================================
+UMAY MULTI TV — SOHBET VE ÇALIŞMA KAYDI
+Tarih: 11 Aralık 2026
+Uygulama: com.cengiz.canlitv · UMAY Multi TV
+Bu dosyanın amacı: yeni bir sohbet penceresi açıldığında yapılanları, alınan
+kararları ve açık işleri tek yerden okumak.
+================================================================================
+
+1. GENEL HEDEF
+--------------------------------------------------------------------------------
+Uygulamayı Google Play'de yayına hazır hale getirmek:
+- teknik hataları bulup düzeltmek,
+- reklam / test cihazı ayarlarını doğrulamak,
+- dokümantasyon ve veri güvenliği uyumunu tamamlamak,
+- radyo tarafını derinlemesine denetlemek,
+- telefonda ve tablette sorunsuz çalıştığını doğrulamak.
+
+2. ALINAN KARARLAR
+--------------------------------------------------------------------------------
+- AdMob test cihazı koda sabitlendi: Ads.OWNER_TEST_DEVICES =
+  {"4573C246C53ADC55412468761018A6FF"} (telefonun gerçek GAID özeti).
+  Eski TEST_DEVICE değeri yanlıştı (ADB seri numarası yazılmıştı), düzeltildi.
+  AdManager her derlemede setTestDeviceIds gönderiyor.
+- Hata günlüğü varsayılanı KAPALI -> AÇIK yapıldı (Prefs.autoLogSend).
+  Gizlilik politikası buna göre güncellendi.
+- Gizlilik politikası ve kullanım koşullarındaki var olmayan "reklamsız
+  abonelik" bölümü kaldırıldı (abonelik v10.20'de uygulamadan çıkarılmıştı).
+  Yanlış beyan riskini önlemek için.
+- Play'den kurulan sürümde "Güncelleme denetle" satırı gizleniyor
+  (Guard.fromPlay). REQUEST_INSTALL_PACKAGES inceleme riski azaltıldı.
+  APK ile kurulumda satır görünür.
+- Radyo marka bazlı tekrar filtresi kaldırıldı; yerine "aynı isim + aynı yayın
+  adresi" karşılaştırması geldi. Liste 24 -> 30 istasyona çıktı.
+- Radyo hata döngüsü scheduleRetry ile artan gecikmeye çevrildi (eskiden
+  0,9 sn'lik sonsuz döngü vardı).
+- Canlı yayın "deja vu" (15-20 sn geri sarma) nedeni: ExoPlayer canlı HLS'te
+  varsayılan hedef gecikme ~3 parça (~36 sn). Düzeltme (LiveConfiguration.
+  targetOffsetMs) teklif edildi, kullanıcı istemedi; uygulanmadı.
+
+3. YAPILAN İŞLER (SÜRÜM SIRASIYLA)
+--------------------------------------------------------------------------------
+TV8 kaynağı
+- tv8.daioncdn.net master birincil yapıldı. Telefonda "hazır 1904 ms",
+  ilk kare doğrulandı, oynuyor. Yedekler eski ERC yansıları.
+
+DMAX / TLC
+- dygvideo (varyant 404) -> dogus.daioncdn.net birincil yapıldı.
+
+Otomatik günlük gönderimi
+- Prefs.autoLogSend varsayılan true.
+- Telefonda kurulumdan sonra "log · günlük sunucuya gönderildi" görüldü;
+  POST /api/log -> HTTP 200.
+
+Arka plan ölü kanal onarımı (v10.35)
+- Repair.maybeAuto() + Prefs.repairAt. MainActivity açılışta çağırıyor.
+- 6 saatte bir, internet yoksa çalışmıyor, sessiz.
+
+Gizlilik politikası / kullanım koşulları 2.1 (11 Aralık 2026)
+- Site production'a yayınlandı (deploy succeeded).
+- Canlı doğrulama: "Yürürlük tarihi: 11 Aralık 2026 · Sürüm 2.1",
+  "Reklamsız abonelik" sayısı 0, kullanım koşullarında "2b. Abonelik ve
+  ödeme yok".
+
+Play veri güvenliği cevap tablosu
+- docs/play/VERI-GUVENLIGI-2026-12-11.md
+
+İş listesi
+- docs/play/IS-LISTESI-2026-12-11.md
+
+Radyo denetimi (3 hata düzeltildi, v10.37)
+1) Liste 31 -> ekranda 24 istasyon görünüyordu; marka filtresi 7 gerçek
+   istasyonu siliyordu. Artık 30 istasyon.
+2) Hata gelince attempt artmadığı için sonsuz 0,9 sn yeniden bağlanma döngüsü
+   vardı -> scheduleRetry.
+3) notifyText düğmesiz bildirim kurup kilit ekranı kumandalarını siliyordu ->
+   tam bildirim yeniden kuruluyor.
+
+Radyo doğrulamaları
+- 48 adresin hepsi 200 + ses.
+- TRT Radyo 1 0,8 sn'de hazır, ekolayzır 5 bant.
+- AudioService isForeground=true, bildirim actions=4, ONGOING|NO_CLEAR.
+- Wi-Fi iki kez kesilip açıldı; yayın ve düğmeler ayakta kaldı.
+
+v10.38 (147)
+- Telefona kuruldu ve doğrulandı.
+
+v10.39 (148) — 11 Aralık 2026, bu turda yapılanlar
+a) Radyo etiketleri gerçek codec'e göre düzeltildi (ölçüldü):
+   - Radyo 7: MP3 -> AAC+
+   - POWERTÜRK SLOW: AAC+ -> AAC
+   - Kalp FM: AAC+ -> AAC
+   - NTV Radyo: yayın adresi .pls yerine doğrudan akış: http://46.20.3.207/;
+     (ölçüm: HTTP 200, audio/aacp, icy-br:131) — etiket 131 kbps.
+b) Radyo veri sayacı artık yalnız radyonun okuduğu baytları sayıyor.
+   Eskiden TrafficStats ile uygulamanın tüm trafiği (TV, reklam) radyoya
+   yazılıyordu. Artık CountingDataSource radyo oynatıcısına bağlı.
+c) "10 dakika sonra yayın yok deyip durma" kaldırıldı. 80 denemeden sonra
+   tamamen vazgeçiyordu; şimdi 30 saniyede bir sessizce denemeye devam ediyor
+   ve yayın geri gelince kendiliğinden çalıyor.
+d) Otomatik kanal taraması eklendi (ChannelScan.java):
+   - Uygulama açılışında, 6 saatte en fazla bir kez, yalnız Wi-Fi'de.
+   - Tüm kanalları 5 paralel denemeyle test eder.
+   - Açılan kanalın hata sayacı sıfırlanır.
+   - Açılmayana 1 hata yazılır; ikinci taramada da açılmazsa gizlenir.
+   - Elle "Tüm kanalları test et" 3 hata yazar (hemen gizler).
+   - Sonuç hata günlüğüne "scan" olayı olarak yazılır.
+   - Mobil veride çalışmaz (kota yakmasın).
+
+4. DOĞRULANMIŞ CİHAZ DURUMU
+--------------------------------------------------------------------------------
+- Telefon: Z5R87DU8V4LBSOVG (2506BPN68G) — 10.38 (147) kurulu, Wi-Fi açık.
+- Tablet: can7irbyrcztp7pb (25040RP0AG) — 10.32 (141), şarjı bitmiş.
+  Kullanıcı kararı: tablet en sona bırakıldı.
+
+5. TEKNİK NOTLAR (yeni sohbet için)
+--------------------------------------------------------------------------------
+- ADB: C:/Users/isitm/AppData/Local/Android/Sdk/platform-tools/adb.exe
+  Her çağrıda: export MSYS2_ARG_CONV_EXCL='*'
+- Derleme: CANLI-TV-APP içinde `bash build.sh` -> CanliTV.apk
+  İmza: CN=UMAY Multi TV, SHA-256 f3996c67…b8d5
+- Site kimliği: 3f9c1a72-8b4d-4e21-9f60-5c7d2a1b8e34
+  Manifest: CANLI-TV-APP/site/manifest.json
+- Ana ekran düğmeleri (telefon 1280x2619): Ayarlar ~(943,450),
+  Radyo ~(335,450), Ülke ~(537,450); kanal listesi ilk satır ~y=898.
+- Geliştirici modu: Ayarlar başlığına 3 sn içinde 5 dokunuş.
+- Radyo: 30 istasyon; TRT Radyo 1 = https://trt.radyotvonline.net/trt1
+- Test dosyaları: _tmp/kanal_test.py, _tmp/radyo_test.py
+- Play'den kurulan sürümde installerPackageName null döndüğü için
+  "Güncelleme denetle" gizlemesi cihazda denenemedi.
+
+6. AÇIK İŞLER
+--------------------------------------------------------------------------------
+- Play Console: veri güvenliği formu ve "Üretime başvur" kullanıcı tarafında
+  (Console'a asistanın erişimi yok, Google hesabı gerekiyor).
+- Tablet: bağlanınca 10.39 kurulacak, radyo + TV8 tablette doğrulanacak.
+- AdMob hesabı 29 gün askıda (~31 Aralık 2026'ya kadar): tüm birimler
+  "NO_FILL · Publisher data not found". Reklam gösterimi ve kapatma düğmesi
+  canlı test edilemedi. 31 Aralık sonrası tekrar bakılacak.
+- ATV: birincil atv_720p aralıklı timeout, cihaz yedeğe düşüyor.
+  TRT 3 / TRT EBA kaynakta ölü (master varyantları/segmentleri 404).
+- Canlı yayın hedef gecikmesi (deja vu) düzeltmesi yazılmadı; kullanıcı
+  isterse LiveConfiguration.targetOffsetMs ~36 sn -> ~8 sn yapılacak.
+- Ayarlar ekranı 31 satır / 6 bölüm; 5 gruplu yeniden yerleşim önerisi
+  sunuldu, onay bekliyor (silme yok, yalnız gruplama).
+
+7. YAYIN ÖNCESİ DURUM (ÖZET)
+--------------------------------------------------------------------------------
+Tamamlanan:
+- Teknik: TV8, DMAX/TLC, radyo düzeltmeleri, otomatik günlük, otomatik onarım,
+  otomatik kanal taraması, test cihazı, Play'de güncelleme satırı gizleme.
+- Hukuki metinler: gizlilik politikası 2.1 + kullanım koşulları canlı.
+- Play veri güvenliği cevap tablosu hazır.
+- Kayıt özelliği yalnız TRT/TBMM/Diyanet gibi kamu yayıncılarında açık;
+  özel kanallarda kapalı (telif riski).
+
+Kullanıcı tarafında kalan:
+- Play Console veri güvenliği formunun doldurulması.
+- Üretime başvuru ve inceleme süreci.
+- İmzalı AAB yükleme (CanliTV.aab).
+
+8. TELİF / YAYINDAN KALDIRILMA RİSKİNE KARŞI TEDBİRLER
+--------------------------------------------------------------------------------
+Play, hak sahibi şikâyet ederse uygulamayı kaldırır. Tamamen sıfır risk yoktur;
+riski düşüren somut tedbirler:
+1) Yalnız yayıncının KENDİ resmî canlı akışını göster (kopya/kaçak yayın yok).
+   Uygulama hiçbir yayını yeniden yayınlamıyor, sunucuda barındırmıyor.
+2) İçerik indirme/kayıt kapalı (özel kanallarda zaten kapalı). Kaydedilen
+   dosyanın paylaşılması en büyük riskti; bu yüzden kapatıldı.
+3) Uygulamada ve sitede "Tüm kanalların yayın hakları yayıncı kuruluşlara
+   aittir. Uygulama yalnızca herkese açık resmî canlı yayın adreslerini
+   gösterir." açıklaması + iletişim adresi bulunsun.
+4) Hak sahibi e-postasına 48 saat içinde yanıt ver ve itiraz edilen kanalı
+   hemen çıkar (tek kanalı çıkarmak uygulamayı kurtarır).
+5) Kanal logolarını doğrudan kopyalamak yerine ad + renk kullan ya da yayıncının
+   izin verdiği görselleri kullan (logo = marka hakkı).
+6) Reklamla para kazanılan içerikte "lisanssız yayın" izlenimi vermemek için
+   yalnız resmî akışlar; ücretli/şifreli içerik yok.
+7) Play "Fikri Mülkiyet" politikasına uygun davran: şikâyet gelirse kanalı
+   kaldır, tekrar eden ihlal sayılmasın.
+
+8b. 10.39 TELEFON DOĞRULAMASI (ölçülen)
+--------------------------------------------------------------------------------
+- Elle "Tüm kanalları test et": 124 kanal, 105 çalışıyor, 19 açılmadı (23 sn).
+  (İlk sürümde yedek adres denenmiyordu: 103/21. Yedek kontrolü eklenince 2 kanal
+  geri geldi.) Ölü bulunanlara 3 hata yazıldı, listede gizlendi.
+- NTV Radyo yeni adres http://46.20.3.207/; ile 1,8 sn'de hazır.
+- TRT Radyo 1: hazır ~1,2 sn, ön plan servisi açık, bildirim actions=4.
+- Veri sayacı: radyo ~45 sn'de ~1,5 MB yazdı (32,7 MB); ekran boşta 75 sn
+  beklerken sayaç 31,2 MB'da sabit kaldı. Yani TV/reklam trafiği artık radyoya
+  yazılmıyor, radyo hâlâ sayılıyor.
+- Kapasite denetimi temiz: sınıf +3, dosya +0, imza f3996c67...b8d5.
+- AAB üretildi: CanliTV.aab 7.493.370 bayt (releases/v10.39/app-release.aab).
+- Telefondaki sürüm: 10.39 (148).
+
+8c. 10.40 (149) — TV + RADYO BİRLİKTE TARAMA (11 Aralık, öğleden sonra)
+--------------------------------------------------------------------------------
+- Kullanıcı sorusu: "Kanalları test et" TV ve radyoyu birlikte kontrol ediyor mu?
+  Cevap (öncesi): HAYIR. ChannelScan yalnız TV listesini (ChannelRepo) tarıyordu;
+  radyonun ölü sayacı yoktu.
+- Düzeltme: ChannelScan artık TV + radyo tarıyor.
+  * Prefs.radioFails / addRadioFail / clearRadioFails (24 saat TTL).
+  * RadioRepo.alive() public oldu; radyo yedek adresleri de denenir.
+  * RadioActivity: 2 hatadan sonra istasyon gizlenir; "Gizlenenler" sekmesinde
+    görünür, menüden "geri ekle" hata sayacını da temizler.
+  * Repair.run: "Ölü kanalları onar" radyoyu da kapsar.
+  * Ayarlar bildirimi iki sayı yazar: TV ... · Radyo ...
+  * Eşik: elle test de 1 hata yazar (ağ kesintisi yayını hemen gizlemesin).
+    İki taramada da açılmayan gizlenir. (İlk denemede 3 hata vardı; 105/19 ile
+    103/21 arasındaki oynama yüzünden yumuşatıldı.)
+- Telefon ölçümü (10.40): TV 124 adres → 103 çalışıyor / 21 ölü;
+  Radyo 30 adres → 29 çalışıyor / 1 ölü (36 sn).
+- Kapasite: sınıf +1, dosya +0, imza aynı. AAB 7.495.115 bayt.
+- releases/v10.40/ (APK + AAB + SURUM-NOTLARI.md) oluşturuldu.
+
+8d. PLAY CONSOLE (preview'dan gerçek hesapla kontrol edildi, 11 Aralık 2026)
+--------------------------------------------------------------------------------
+- Hesap: Cengiz Kılıç (cengizkilic1980@gmail.com), uygulama 4972706969921180568.
+- Uygulama içeriği: "Tamamlanmayı bekleyen beyan yok" — 12/12 beyan TAMAM.
+- Veri güvenliği beyanı 26 Kasım 2026'da tamamlanmış. CSV çıktısı:
+  * Kişisel veri toplanıyor: Evet; aktarımda şifreli: Evet.
+  * Hesap oluşturma: yok. Veri silme: var, gizlilik sayfası URL'si.
+  * Veri türleri: Kilitlenme günlükleri (toplanır; işlevsellik+analiz),
+    Cihaz kimliği (toplanır + paylaşılır; işlevsellik, analiz, reklam).
+  * CSV: ~/Downloads/data_safety_export.csv
+- Üretime başvuru düğmesi PASİF: 12 test kullanıcısı kesintisiz 13 gündür
+  kayıtlı; 14 gün dolunca açılır (yaklaşık 1 gün).
+- Yani "veri güvenliği formu eksik" bilgisi YANLIŞTI; form zaten dolu.
+
+8e. CLAUDE İNCELEME PAKETİ
+--------------------------------------------------------------------------------
+- Masaüstü: C:\Users\isitm\Desktop\11122026.zip (947.749 bayt, 218 dosya).
+- İçinde: src, res, assets, docs, site/public, tools, app/build.gradle,
+  AndroidManifest.xml, README-CLAUDE.md, releases/v10.40 notları.
+- Bilerek yok: imza anahtarları (jks/keystore.properties), APK/AAB, build çıktıları.
+
+9. YENİ SOHBET İÇİN KISA ÖZET
+--------------------------------------------------------------------------------
+"UMAY Multi TV (com.cengiz.canlitv) Android uygulaması. Play yayınına hazırlık
+yapılıyor. Telefonda 10.39 (148) kurulu. Radyo tarafı denetlendi ve düzeltildi
+(30 istasyon, sayaç yalnız radyo, 30 sn'de bir yeniden deneme, otomatik kanal
+taraması). Tablet en sona bırakıldı. AdMob hesabı 31 Aralık 2026'ya kadar
+askıda. Play Console işlemleri kullanıcıda."
+================================================================================

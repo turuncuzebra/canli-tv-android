@@ -147,15 +147,39 @@ public final class RadioRepo {
         java.util.List<String> metas = new java.util.ArrayList<String>(META);
         java.util.List<String> urls = new java.util.ArrayList<String>(URLS);
         NAMES.clear(); META.clear(); URLS.clear();
-        // ayni marka birden fazla kez: sadece ilki kalir (TV'deki "marka basina tek" kurali)
-        java.util.HashSet<String> seen = new java.util.HashSet<String>();
+        // v10.37 DUZELTME: eskiden "ayni marka" kurali vardi ve marka adi ICEREN her
+        // istasyonu eliyordu. Sonuc: 31 istasyonluk listede "Süper FM 99.9",
+        // "SUPER FM 2", "Metro fm turkey", "Joy FM Istanbul" gibi GERCEK istasyonlar
+        // sessizce kayboluyordu (liste 24'e dusuyordu). Artik yalnizca
+        // (a) ayni normalize ada veya (b) ayni yayin adresine sahip kayitlar tekrarlanir.
+        java.util.HashSet<String> seenName = new java.util.HashSet<String>();
+        java.util.HashSet<String> seenUrl = new java.util.HashSet<String>();
         for (int i : idx) {
-            String brand = Popular.radioBrand(country, names.get(i));
-            // "Süper FM" ile "SUPER FM 2" ayni marka sayilsin: Turkce harfler sadelesir
-            if (brand != null && !seen.add(ascii(brand))) continue;
+            String nameKey = ascii(names.get(i)).toLowerCase(java.util.Locale.ROOT)
+                    .replaceAll("[^a-z0-9]", "");
+            String urlKey = streamKey(urls.get(i));
+            if (nameKey.length() > 0 && !seenName.add(nameKey)) continue;
+            if (urlKey.length() > 0 && !seenUrl.add(urlKey)) continue;
             NAMES.add(names.get(i));
             META.add(metas.get(i));
             URLS.add(urls.get(i));
+        }
+    }
+
+    /**
+     * Yayin adresi kimligi: ayni sunucu + ayni yol ise ayni yayindir.
+     * "...:10997/;" ile "...:10997/stream?type=http" ayni kaynaga cikar.
+     */
+    private static String streamKey(String url) {
+        try {
+            java.net.URL u = new java.net.URL(url);
+            String host = u.getHost() == null ? "" : u.getHost().toLowerCase(java.util.Locale.ROOT);
+            int port = u.getPort() > 0 ? u.getPort() : ("https".equals(u.getProtocol()) ? 443 : 80);
+            String path = u.getPath() == null ? "" : u.getPath().toLowerCase(java.util.Locale.ROOT)
+                    .replaceAll("/+$", "").replace("/;", "");
+            return host + ":" + port + path;
+        } catch (Throwable t) {
+            return "";
         }
     }
 
@@ -257,7 +281,7 @@ public final class RadioRepo {
      * Yayını hızlıca yoklar: ilk baytı okuyabiliyorsak çalıyor sayılır.
      * radio-browser "hidebroken" işaretine rağmen ölü adres döndürebiliyor.
      */
-    private static boolean alive(String url) {
+    public static boolean alive(String url) {
         HttpURLConnection con = null;
         try {
             con = (HttpURLConnection) new URL(url).openConnection();

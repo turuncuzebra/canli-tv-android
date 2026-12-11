@@ -264,9 +264,9 @@ Eski 9.74–9.77 görüntüleri artık kullanılmıyor.
 | Veri türü | Toplanıyor | Paylaşılıyor | Amaç | Not |
 |---|---|---|---|---|
 | Reklam kimliği (AD_ID) | Evet | Evet (Google AdMob) | Reklam/ölçüm | Uygulama kendi sunucusuna göndermez |
-| Cihaz kimliği | Evet (isteğe bağlı) | Hayır | Uygulama işlevi | Yalnız "günlük gönderimi" açılırsa; rastgele Android ID |
+| Cihaz kimliği | Evet | Hayır | Uygulama işlevi / hata ayıklama | Varsayılan açık; rastgele Android ID (16 karakter), kapatılabilir |
 | Çökme günlükleri | Evet (isteğe bağlı) | Hayır | Hata ayıklama | Varsayılan KAPALI, günde en fazla 1 |
-| Ödeme bilgisi | Hayır (uygulama toplamaz) | Evet (Google Play) | Abonelik | Kart bilgisi uygulamaya girmez; Google Play işler |
+| Ödeme bilgisi | Hayır | Hayır | — | Abonelik ve uygulama içi satın alma yok |
 | Konum, ad, e-posta, sağlık, mesaj, dosya | Hayır | — | — | Hesap yok |
 
 İşaretle: **"Veriler aktarım sırasında şifrelenir" → Evet**;

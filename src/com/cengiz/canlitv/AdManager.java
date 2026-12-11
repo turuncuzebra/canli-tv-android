@@ -147,6 +147,16 @@ public final class AdManager {
             Log.i(TAG, "reklamlar kapalı (sahip modu) — istek gönderilmeyecek");
             return;
         }
+        // v10.32: Test modu istendi ama cihaz kimliği (GAID özeti) alınamadıysa
+        // GERÇEK reklam istenmez. Sahibin kendi tıklaması "geçersiz trafik" sayılır;
+        // AdMob bu yüzden Aralık 2026'da hesabı 29 gün askıya aldı.
+        String testHash = Prefs.adTestHashed(activity);
+        if (Prefs.adTestMode(activity) && (testHash == null || testHash.length() == 0)) {
+            adsAllowed = false;
+            inited = true;
+            Log.w(TAG, "test modu açık ama cihaz kimliği yok — gerçek reklam istenmeyecek");
+            return;
+        }
         if (inited) return;
         inited = true;
         try {
@@ -158,15 +168,21 @@ public final class AdManager {
                             RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED)
                     .setTagForUnderAgeOfConsent(
                             RequestConfiguration.TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED);
-            // Test modu yalnız debug derlemede. Release APK'da kullanıcı test moduna
-            // geçemez: test reklamı para yazmadığı için gelir sessizce sıfırlanıyordu.
-            if (Ads.TEST_MODE) {
-                java.util.List<String> ids = new java.util.ArrayList<String>();
-                if (Ads.TEST_DEVICE != null && Ads.TEST_DEVICE.length() > 0) ids.add(Ads.TEST_DEVICE);
-                String h = Prefs.adTestHashed(activity);
-                if (h != null && h.length() > 0) ids.add(h);
-                rc.setTestDeviceIds(ids);
+            // v10.32: test cihazı kaydı RELEASE APK'da da geçerli olmalı. AdMob, test
+            // cihazı olarak kayıtlı cihazda gerçek birimlere TEST reklamı döndürür: para
+            // yazmaz, geçersiz trafik sayılmaz. Eskiden bu blok yalnız debug'daydı; sahibin
+            // kendi telefonuna kurduğu release APK'da gördüğü reklamlar GERÇEK reklamdı.
+            java.util.List<String> testIds = new java.util.ArrayList<String>();
+            // v10.33: sahibin cihazi her derlemede test cihazi olarak bildirilir
+            // (TEST_MODE'a bagli degil). Boylece kendi reklamina tiklayip
+            // "gecersiz trafik" askisi tekrarlanmaz.
+            if (Ads.OWNER_TEST_DEVICES != null) {
+                for (String id : Ads.OWNER_TEST_DEVICES) {
+                    if (id != null && id.length() > 0) testIds.add(id);
+                }
             }
+            if (testHash != null && testHash.length() > 0) testIds.add(testHash);
+            if (!testIds.isEmpty()) rc.setTestDeviceIds(testIds);
             MobileAds.setRequestConfiguration(rc.build());
 
             // --- P0-3: AB/UK/CH rıza ekranı (UMP). Rıza yoksa reklam istenmez. ---
