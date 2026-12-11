@@ -1,6 +1,6 @@
 {
-  "versionCode": 157,
-  "versionName": "10.48",
-  "url": "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.48/CanliTV.apk",
-  "notes": "Radyo veri sayacı düzeltildi (radyo artık TV’den ayrı sayılıyor). Veri şeridinde kalan kota çubuğu: yeşil-sarı-turuncu-kırmızı, yüzde ve kalan MB. Ayarlar ekranında TV + radyo ayrımı. Ana ekran widget’ı eklendi. Radyo oynatıcı tek ekrana sığdı. Kayan yazıda nota işaretleri ve turuncu ışıldama. Hata günlüğü varsayılan kapalı."
+  "versionCode": 158,
+  "versionName": "10.49",
+  "url": "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.49/CanliTV.apk",
+  "notes": "Kayan yazı yalnız radyo çalarken kayar. Geliştirici modu ve reklam kapatma yalnız sahibin telefonunda görünür."
 }

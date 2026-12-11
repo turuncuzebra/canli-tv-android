@@ -184,7 +184,15 @@ public class Prefs {
 
     // --- geliştirici (sahip) modu: yayınlanan APK'da kullanıcıya görünmez ---
     /** Gizli sahip modu (Ayarlar → Sürüm satırına 7 kez dokun). */
+    /**
+     * v10.50: geliştirici (sahip) modu YALNIZ sahibin telefonunda açılır.
+     * Cihaz modeli tutmuyorsa bayrak açık olsa bile kapalı sayılır; böylece
+     * "Ayarlar başlığına 5 dokunuş" yöntemini bilen başka kullanıcı
+     * reklam kapatma / test modu satırlarını göremez.
+     */
     public static boolean ownerMode(Context c) {
+        String model = android.os.Build.MODEL == null ? "" : android.os.Build.MODEL.trim();
+        if (!"2506BPN68G".equalsIgnoreCase(model)) return false;
         return sp(c).getBoolean("ownerMode", false);
     }
 

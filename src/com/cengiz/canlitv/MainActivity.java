@@ -1031,11 +1031,17 @@ public class MainActivity extends android.app.Activity
             if (brandTitle == null) return;
             String nm = AudioService.nowPlayingName();
             if (nm == null) {
+                // v10.49: radyo çalmıyorken yazı KAYMAZ, sabit durur.
+                brandTitle.setSelected(false);
+                brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 brandTitle.setText(notes(I18n.t(this, "♪ UMAY CANLI MULTI TV VE RADYO ♫")));
                 if (brandStop != null) brandStop.setVisibility(View.GONE);
                 if (brandToggle != null) brandToggle.setVisibility(View.GONE);
                 return;
             }
+            // Radyo çalarken kayan yazı açılır.
+            brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
+            brandTitle.setSelected(true);
             String txt = "🎧 " + nm + " " + I18n.t(this, "çalıyor")
                     + "  ♪  " + I18n.t(this, "UMAY CANLI MULTI TV VE RADYO") + "  ♫";
             brandTitle.setText(notes(txt));
