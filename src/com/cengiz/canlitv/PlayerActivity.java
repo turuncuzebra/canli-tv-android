@@ -114,6 +114,8 @@ public class PlayerActivity extends android.app.Activity {
     private boolean pipOnStart = false;
     /** v10.60: PiP düğmeleri (önceki/sonraki/kapat) için açık oynatıcı. */
     static PlayerActivity CURRENT;
+    /** v10.57: yüzen pencerede turuncu düğme şeridi. */
+    private android.widget.LinearLayout pipBar;
 
     /** PiP düğmelerinden kanal değiştirme. */
     void pipStep(int d) { try { step(d); } catch (Throwable ignored) { } }
@@ -547,6 +549,7 @@ public class PlayerActivity extends android.app.Activity {
             }
         });
         setContentView(outer);
+        buildPipBar();   // v10.57: turuncu PiP düğmeleri (hep gizli, yalnız PiP'te görünür)
         watchNetwork();
 
         // Ekonomi modu: ekran kapanınca video indirmeyi durdur, sadece sesi sürdür.
@@ -1583,6 +1586,58 @@ public class PlayerActivity extends android.app.Activity {
         } catch (Throwable ignored) { }
     }
 
+    /**
+     * v10.57: yüzen pencerede turuncu düğme şeridi.
+     *
+     * <p>Sistemin PiP düğmelerini kendi rengine boyaması engellenemiyor;
+     * bu yüzden önceki / sonraki / kapat düğmeleri uygulamanın kendi
+     * katmanında turuncu olarak çizilir.
+     */
+    private void buildPipBar() {
+        try {
+            if (pipBar != null) return;
+            pipBar = new android.widget.LinearLayout(this);
+            pipBar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            pipBar.setGravity(android.view.Gravity.CENTER);
+            pipBar.setVisibility(View.GONE);
+            int pad = dp(4);
+            pipBar.setPadding(pad, pad, pad, pad);
+            pipBar.addView(pipBtn("⏮", -1));
+            pipBar.addView(pipBtn("⏭", 1));
+            pipBar.addView(pipBtn("✕", 0));
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                    Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+            addContentView(pipBar, lp);
+        } catch (Throwable ignored) { }
+    }
+
+    private android.widget.TextView pipBtn(String text, final int step) {
+        android.widget.TextView b = new android.widget.TextView(this);
+        b.setText(text);
+        b.setTextSize(15);
+        b.setTextColor(0xFF111111);
+        b.setGravity(Gravity.CENTER);
+        b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        int w = dp(34), h = dp(30);
+        android.widget.LinearLayout.LayoutParams lp =
+                new android.widget.LinearLayout.LayoutParams(w, h);
+        lp.setMargins(dp(3), 0, dp(3), 0);
+        b.setLayoutParams(lp);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(0xFFFF8A00);
+        g.setCornerRadius(dp(8));
+        b.setBackground(g);
+        b.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                try {
+                    if (step == 0) finish(); else pipStep(step);
+                } catch (Throwable ignored) { }
+            }
+        });
+        return b;
+    }
+
     private android.app.RemoteAction pipAction(int icon, String title, String action, int code) {
         Intent i = new Intent(this, PipReceiver.class);
         i.setAction(action);
@@ -1746,6 +1801,10 @@ public class PlayerActivity extends android.app.Activity {
     public void onPictureInPictureModeChanged(boolean inPip, Configuration cfg) {
         super.onPictureInPictureModeChanged(inPip, cfg);
         pipMode = inPip;
+        // v10.57: turuncu düğme şeridi yalnız yüzen pencerede görünür.
+        try {
+            if (pipBar != null) pipBar.setVisibility(inPip ? View.VISIBLE : View.GONE);
+        } catch (Throwable ignored) { }
         // v10.30: pencere boyutu değişti — inset boşlukları yeniden hesaplanır.
         if (outer != null) {
             outer.requestApplyInsets();
