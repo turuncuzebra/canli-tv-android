@@ -126,6 +126,11 @@
                 android:resource="@xml/widget_info" />
         </receiver>
 
+        <!-- v10.60: yüzen pencere (PiP) düğmeleri -->
+        <receiver
+            android:name=".PipReceiver"
+            android:exported="false" />
+
         <!-- v10.55: widget içindeki kaydırılabilir radyo listesi -->
         <service
             android:name=".UmayWidgetService"

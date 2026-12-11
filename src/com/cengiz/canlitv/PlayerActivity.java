@@ -110,6 +110,13 @@ public class PlayerActivity extends android.app.Activity {
     private int videoH = 0;
     /** v10.30: gelen görüntünün genişliği (PiP pencere oranı için). */
     private int videoW = 0;
+    /** v10.60: widget'tan "PiP'te aç" istendi mi. */
+    private boolean pipOnStart = false;
+    /** v10.60: PiP düğmeleri (önceki/sonraki/kapat) için açık oynatıcı. */
+    static PlayerActivity CURRENT;
+
+    /** PiP düğmelerinden kanal değiştirme. */
+    void pipStep(int d) { try { step(d); } catch (Throwable ignored) { } }
     /** İlk karenin doğrulandığı an ve kontrolün kapandığı an. */
     private long frameFirstAt = 0, frameStartAt = 0;
     private boolean framesOk = false, framesChecked = false;
@@ -120,11 +127,14 @@ public class PlayerActivity extends android.app.Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_USER);
         audio = (AudioManager) getSystemService(AUDIO_SERVICE);
+        CURRENT = this;   // v10.60: PiP düğmeleri bu oynatıcıyı bulsun
 
         // HATA (tur 4): ChannelRepo.all() statik listeyi döndürüyor; kullanıcı başka ülkeye
         // geçince liste boşalıyor ve arkadaki oynatıcı list.get(index) ile çöküyordu.
         list = new java.util.ArrayList<Channel>(ChannelRepo.all(this));
         index = getIntent().getIntExtra("index", Prefs.lastIndex(this));
+        // v10.60: widget'tan gelen TV kanalı yüzen pencerede (PiP) açılır.
+        pipOnStart = getIntent().getBooleanExtra("pip", false);
         if (index < 0 || index >= list.size()) index = 0;
         // HATA (tur 1): liste boşsa list.get(index) çöküyordu (ülke listesi inmediyse).
         if (list.isEmpty()) {
@@ -603,6 +613,7 @@ public class PlayerActivity extends android.app.Activity {
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
+            maybeEnterPipFromWidget();
             String saat = new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
                     .format(new java.util.Date());
             String s = saat;
@@ -1562,6 +1573,26 @@ public class PlayerActivity extends android.app.Activity {
         if (usageUrl != null && sec > 2) Prefs.addUsage(this, usageUrl, 0, sec);
     }
 
+    /** v10.60: widget'tan "PiP'te aç" isteği geldiyse yayın başlayınca küçük pencereye geç. */
+    private void maybeEnterPipFromWidget() {
+        if (!pipOnStart) return;
+        if (Build.VERSION.SDK_INT < 26) { pipOnStart = false; return; }
+        if (isInPictureInPictureMode()) { pipOnStart = false; return; }
+        try {
+            if (player != null && player.isPlaying() && enterPip()) pipOnStart = false;
+        } catch (Throwable ignored) { }
+    }
+
+    private android.app.RemoteAction pipAction(int icon, String title, String action, int code) {
+        Intent i = new Intent(this, PipReceiver.class);
+        i.setAction(action);
+        android.app.PendingIntent pi = android.app.PendingIntent.getBroadcast(this, code, i,
+                android.app.PendingIntent.FLAG_UPDATE_CURRENT
+                        | android.app.PendingIntent.FLAG_IMMUTABLE);
+        return new android.app.RemoteAction(
+                android.graphics.drawable.Icon.createWithResource(this, icon), title, title, pi);
+    }
+
     private boolean enterPip() {
         if (Build.VERSION.SDK_INT < 26) return false;
         try {
@@ -1578,6 +1609,13 @@ public class PlayerActivity extends android.app.Activity {
             }
             PictureInPictureParams.Builder b = new PictureInPictureParams.Builder()
                     .setAspectRatio(ar);
+            // v10.60: yüzen pencerede kanal gezinme ve kapatma düğmeleri.
+            try {
+                b.setActions(java.util.Arrays.asList(
+                        pipAction(android.R.drawable.ic_media_previous, "Önceki", PipReceiver.A_PREV, 11),
+                        pipAction(android.R.drawable.ic_media_next, "Sonraki", PipReceiver.A_NEXT, 12),
+                        pipAction(android.R.drawable.ic_menu_close_clear_cancel, "Kapat", PipReceiver.A_CLOSE, 13)));
+            } catch (Throwable ignored) { }
             if (Build.VERSION.SDK_INT >= 31) {
                 // Otomatik giriş KAPALI: MIUI'de elle enterPictureInPictureMode() ile
                 // otomatik giriş birlikte çalışınca yüzen pencerede görüntü siyah
@@ -1963,6 +2001,7 @@ public class PlayerActivity extends android.app.Activity {
 
     @Override
     protected void onDestroy() {
+        if (CURRENT == this) CURRENT = null;   // v10.60
         try {
             adCycle.removeCallbacksAndMessages(null);
             AdManager.setPlayerBannerHidden(false);

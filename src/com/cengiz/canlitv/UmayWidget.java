@@ -10,12 +10,12 @@ import android.net.Uri;
 import android.widget.RemoteViews;
 
 /**
- * v10.55: ana ekran widget'ı.
+ * v10.60: ana ekran widget'ı.
  *
  * <ul>
- *   <li>Kaydırılabilir radyo listesi: satıra dokun, uygulama açılmadan çalar.</li>
- *   <li>⏯ / ⏹: çalan yayını duraklatır, durdurur.</li>
- *   <li>📺 TV aç: uygulamayı açar (video orada oynar).</li>
+ *   <li>Sol liste: radyolar. Dokun → uygulama açılmadan çalar.</li>
+ *   <li>Sağ liste: TV kanalları. Dokun → oynatıcı yüzen pencerede (PiP) açılır.</li>
+ *   <li>⏯ / ⏹: radyoyu duraklatır, durdurur.</li>
  *   <li>Alt satır: TV + radyo verisi ve kota yüzdesi.</li>
  * </ul>
  */
@@ -52,7 +52,7 @@ public class UmayWidget extends AppWidgetProvider {
         refreshAll(c);
     }
 
-    /** Radyo durumu değişince widget yazısı güncellensin. */
+    /** Radyo durumu değişince widget yazıları güncellensin. */
     public static void refreshAll(Context c) {
         try {
             AppWidgetManager m = AppWidgetManager.getInstance(c);
@@ -67,30 +67,42 @@ public class UmayWidget extends AppWidgetProvider {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_umay);
             v.setImageViewResource(R.id.w_logo, c.getApplicationInfo().icon);
 
-            // Kaydırılabilir radyo listesi
-            Intent svc = new Intent(c, UmayWidgetService.class);
-            svc.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
-            svc.setData(Uri.parse(svc.toUri(Intent.URI_INTENT_SCHEME)));
-            v.setRemoteAdapter(R.id.w_list, svc);
-            v.setEmptyView(R.id.w_list, R.id.w_now);
+            // Sol liste: radyo
+            Intent radio = new Intent(c, UmayWidgetService.class);
+            radio.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+            radio.putExtra(UmayWidgetService.EXTRA_KIND, "radio");
+            radio.setData(Uri.parse(radio.toUri(Intent.URI_INTENT_SCHEME)));
+            v.setRemoteAdapter(R.id.w_list, radio);
 
-            // Liste satırına dokununca çalacak yayın (şablon)
+            // Sağ liste: TV kanalları
+            Intent tv = new Intent(c, UmayWidgetService.class);
+            tv.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+            tv.putExtra(UmayWidgetService.EXTRA_KIND, UmayWidgetService.KIND_TV);
+            tv.setData(Uri.parse(tv.toUri(Intent.URI_INTENT_SCHEME)));
+            v.setRemoteAdapter(R.id.w_tvlist, tv);
+
+            // Radyo satırı: yayın
             Intent play = new Intent(c, UmayWidget.class);
             play.setAction(A_PLAY);
             v.setPendingIntentTemplate(R.id.w_list, PendingIntent.getBroadcast(c, 90, play,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
 
+            // TV satırı: oynatıcı yüzen pencerede (PiP) açılır
+            Intent pip = new Intent(c, PlayerActivity.class);
+            pip.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            pip.putExtra("pip", true);
+            v.setPendingIntentTemplate(R.id.w_tvlist, PendingIntent.getActivity(c, 91, pip,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
+
             String now = AudioService.nowPlayingName();
-            v.setTextViewText(R.id.w_now, now == null
-                    ? "Radyo seç · uygulamayı açmadan çalar"
-                    : "🎧 " + now + " çalıyor");
+            v.setTextViewText(R.id.w_now, now == null ? "" : "🎧 " + now);
 
             // Veri satırı: TV + radyo + kota yüzdesi
-            long tv = Prefs.todayTvBytes(c), rd = Prefs.todayRadioBytes(c);
+            long tvB = Prefs.todayTvBytes(c), rdB = Prefs.todayRadioBytes(c);
             long used = Prefs.todayBytes(c);
             int lim = Prefs.limitMb(c);
-            String data = "📺" + Net.mb(tv).replace(" MB", "")
-                    + "  📻" + Net.mb(rd).replace(" MB", "")
+            String data = "📺" + Net.mb(tvB).replace(" MB", "")
+                    + "  📻" + Net.mb(rdB).replace(" MB", "")
                     + "  = " + Net.mb(used);
             if (lim > 0) {
                 int pct = (int) Math.min(999, Math.round(used * 100.0 / (lim * 1048576L)));
@@ -100,11 +112,6 @@ public class UmayWidget extends AppWidgetProvider {
 
             v.setOnClickPendingIntent(R.id.w_toggle, simple(c, A_TOGGLE, 1));
             v.setOnClickPendingIntent(R.id.w_stop, simple(c, A_STOP, 2));
-
-            Intent tvIntent = new Intent(c, MainActivity.class);
-            tvIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            v.setOnClickPendingIntent(R.id.w_tv, PendingIntent.getActivity(c, 3, tvIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
 
             m.updateAppWidget(id, v);
         } catch (Throwable ignored) { }

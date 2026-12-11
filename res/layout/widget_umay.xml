@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- v10.56: widget — üstte başlık, ortada liste, altta veri + ⏯ ⏹ (hep görünür). -->
+<!-- v10.60: widget — solda radyo, sağda TV listesi; altta veri + ⏯ ⏹. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -15,8 +15,8 @@
 
         <ImageView
             android:id="@+id/w_logo"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:contentDescription="UMAY Multi TV" />
 
         <TextView
@@ -27,45 +27,82 @@
             android:layout_marginStart="6dp"
             android:text="UMAY MULTI TV"
             android:textColor="#FF8A00"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold"
             android:singleLine="true" />
 
         <TextView
-            android:id="@+id/w_tv"
+            android:id="@+id/w_now"
             android:layout_width="wrap_content"
-            android:layout_height="28dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:gravity="center"
-            android:text="📺 TV"
-            android:textColor="#111111"
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:background="@drawable/widget_tv" />
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#9AA4B2"
+            android:textSize="9sp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:maxWidth="120dp" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/w_now"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:text="Radyo seç · uygulamayı açmadan çalar"
-        android:textColor="#9AA4B2"
-        android:textSize="9.5sp"
-        android:singleLine="true"
-        android:ellipsize="end" />
-
-    <!-- v10.57: liste kalan alanı doldurur; widget büyütülünce daha çok satır görünür. -->
-    <ListView
-        android:id="@+id/w_list"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="3dp"
-        android:divider="#00000000"
-        android:dividerHeight="2dp"
-        android:scrollbars="vertical" />
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📻 RADYO"
+                android:textColor="#FF8A00"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:paddingStart="4dp"
+                android:paddingBottom="2dp" />
+
+            <ListView
+                android:id="@+id/w_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="#00000000"
+                android:dividerHeight="2dp"
+                android:scrollbars="vertical" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📺 TV"
+                android:textColor="#FF8A00"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:paddingStart="4dp"
+                android:paddingBottom="2dp" />
+
+            <ListView
+                android:id="@+id/w_tvlist"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="#00000000"
+                android:dividerHeight="2dp"
+                android:scrollbars="vertical" />
+        </LinearLayout>
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
