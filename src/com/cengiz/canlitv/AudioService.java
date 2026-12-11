@@ -539,7 +539,7 @@ public class AudioService extends Service {
         }
         try {
             if ((bytes > 0 || sec > 2) && usageUrl != null)
-                Prefs.addUsage(this, usageUrl, bytes, sec);
+                Prefs.addUsage(this, usageUrl, bytes, sec, true);   // v10.45: radyo payı ayrı sayılır
         } catch (Throwable ignored) { }
         checkLimit();
     }

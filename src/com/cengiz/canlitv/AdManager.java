@@ -623,11 +623,9 @@ public final class AdManager {
                         }
                         slot.unitIndex = 0;              // tum birimler denendi
                     }
-                    if (slot.fails >= 2) {
-                        hideSlot(slot);
-                    } else {
-                        slot.placeholder.setVisibility(View.VISIBLE);
-                    }
+                    // v10.45: alan artık gizlenmez. Reklam dolmasa da 56dp'lik yer tutucu
+                    // ("reklam alanı") durur; böylece tasarım her ekranda aynı görünür.
+                    slot.placeholder.setVisibility(View.VISIBLE);
                     retryBanner(slot, attempt + 1);
                 }
             });

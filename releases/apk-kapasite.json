@@ -801,5 +801,16 @@
   "unpackedBytes": 8650959,
   "dexFiles": 1,
   "classes": 7363
+ },
+ {
+  "versionName": "10.45",
+  "versionCode": "154",
+  "apkBytes": 4420658,
+  "sha256": "5bcd7c6c1a35a3ea7b0c1910909034f354032f4fea2dc3125fa1201346232255",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 427,
+  "unpackedBytes": 8652148,
+  "dexFiles": 1,
+  "classes": 7364
  }
 ]

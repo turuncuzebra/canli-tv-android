@@ -1,6 +1,6 @@
 {
-  "versionCode": 152,
-  "versionName": "10.43",
-  "url": "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.43/CanliTV.apk",
-  "notes": "Radyo ekranı yenilendi: ‹ Geri (radyo çalmaya devam eder), ⏹ Durdur, anlaşılır düğmeler. Üstteki boşluk kalktı, düğme ve satır ölçüleri ana ekranla aynı. Boş liste mesajları düzeltildi."
+  "versionCode": 154,
+  "versionName": "10.45",
+  "url": "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.45/CanliTV.apk",
+  "notes": "Ana ekran: çoklu ekran ikonu yenilendi (telefon + 3 pencere). Kayan yazıda radyo için ⏯ ve ⏹ düğmeleri, Umay kuşu ve parlama efekti. Veri şeridi TV + radyo toplamını gösterir; kanal sayısı ve kalite etiketi kaldırıldı. Radyo listesinde ülke seçimi ve tek satıra sığan çipler. Radyo oynatıcı tek ekrana sığdı. Reklam alanı artık gizlenmiyor."
 }

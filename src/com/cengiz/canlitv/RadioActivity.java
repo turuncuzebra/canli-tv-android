@@ -336,8 +336,10 @@ public class RadioActivity extends Activity {
             for (int j = 0; j < box.getChildCount(); j++) {
                 ((TextView) box.getChildAt(j)).setTextColor(sel ? Color.WHITE : MUTED);
             }
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(74), dp(44));
-            lp.setMargins(0, 0, dp(6), 0);
+            // v10.45: bu telefon 394dp geniş (520dpi). 7 çip tek satıra sığsın:
+            // 74dp → 48dp, aralık 4dp. Son çip "Gizli" tam görünür, sağda az boşluk kalır.
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(48), dp(44));
+            lp.setMargins(0, 0, dp(4), 0);
             box.setLayoutParams(lp);
             box.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {

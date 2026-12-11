@@ -426,13 +426,38 @@ public class Prefs {
         return sp(c).getLong("dayBytes", 0);
     }
 
+    /** v10.45: bugün TV yayınlarının harcadığı veri (bayt). */
+    public static long todayTvBytes(Context c) {
+        if (!today().equals(sp(c).getString("day", ""))) return 0;
+        return sp(c).getLong("dayTv", 0);
+    }
+
+    /** v10.45: bugün radyonun harcadığı veri (bayt). */
+    public static long todayRadioBytes(Context c) {
+        if (!today().equals(sp(c).getString("day", ""))) return 0;
+        return sp(c).getLong("dayRadio", 0);
+    }
+
     public static void addUsage(Context c, String url, long bytes, int seconds) {
+        addUsage(c, url, bytes, seconds, false);
+    }
+
+    /**
+     * v10.45: günlük toplamın yanında TV ve radyo payı ayrı tutulur.
+     * Ana ekrandaki veri şeridi "TV + radyo = toplam" yazar.
+     */
+    public static void addUsage(Context c, String url, long bytes, int seconds, boolean radio) {
         SharedPreferences.Editor e = sp(c).edit();
         e.putLong("use:" + url, usage(c, url) + bytes);
         e.putInt("useS:" + url, secs(c, url) + seconds);
-        long t = today().equals(sp(c).getString("day", "")) ? sp(c).getLong("dayBytes", 0) : 0;
+        boolean sameDay = today().equals(sp(c).getString("day", ""));
+        long t = sameDay ? sp(c).getLong("dayBytes", 0) : 0;
+        long tv = sameDay ? sp(c).getLong("dayTv", 0) : 0;
+        long rd = sameDay ? sp(c).getLong("dayRadio", 0) : 0;
         e.putString("day", today());
         e.putLong("dayBytes", t + bytes);
+        if (radio) e.putLong("dayRadio", rd + bytes);
+        else e.putLong("dayTv", tv + bytes);
         e.apply();
     }
 

@@ -54,6 +54,7 @@ public class MainActivity extends android.app.Activity
     // v10.44: radyo çalarken marka kartındaki kayan yazı + durdur düğmesi
     private TextView brandTitle;
     private TextView brandStop;
+    private TextView brandToggle;
     private TextView emptyView;
     private RecyclerView listView;
     private boolean onlyHidden = false;
@@ -139,6 +140,26 @@ public class MainActivity extends android.app.Activity
         root.addView(header);
         brandTitle = (TextView) header.findViewWithTag("brandTitle");
         brandStop = (TextView) header.findViewWithTag("brandStop");
+        brandToggle = (TextView) header.findViewWithTag("brandToggle");
+        if (brandToggle != null) {
+            brandToggle.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    AudioService.toggleStatic();
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                        @Override public void run() { updateRadioBar(); }
+                    }, 400);
+                }
+            });
+        }
+        if (brandTitle != null) {
+            // v10.45: marka yazısı hafifçe parlar (nefes efekti).
+            android.animation.ObjectAnimator glow = android.animation.ObjectAnimator.ofFloat(
+                    brandTitle, "alpha", 1f, 0.62f);
+            glow.setDuration(1800);
+            glow.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            glow.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+            glow.start();
+        }
         if (brandStop != null) {
             brandStop.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -890,22 +911,55 @@ public class MainActivity extends android.app.Activity
         focusFirstRowIfTv();   // v10.08: kumanda ile açılışta ilk kanal odaklanır
     }
 
+    /**
+     * v10.45: veri şeridi TV + radyo toplamını gösterir.
+     * Kanal sayısı ve kalite etiketi kaldırıldı (kalite üstteki düğmede yazıyor).
+     * Radyo çalarken radyo payı vurgulanır.
+     */
     private void updateDataBar() {
         long used = Prefs.todayBytes(this);
+        long tv = Prefs.todayTvBytes(this);
+        long radio = Prefs.todayRadioBytes(this);
         int lim = Prefs.limitMb(this);
-        // v10.04 (Paket C): veri şeridi arayüz diline bağlı
-        String s = Lang.t(this, "usage_today") + Net.mb(used);
+        boolean radioOn = AudioService.nowPlayingName() != null;
+
+        // Eski sürümlerde harcama tek havuzda tutulduğu için TV/radyo payı 0 olabilir.
+        // O durumda yalnız toplam yazılır; "0 KB + 0 KB = 97,8 MB" görüntüsü yanıltıyordu.
+        boolean split = (tv + radio) > 0;
+        String tvPart = "📺 " + Net.mb(tv);
+        String radioPart = "📻 " + Net.mb(radio);
+        String totalPart = (split ? " = " : "📶 ") + Net.mb(used);
         if (lim > 0) {
-            s += " / " + lim + " MB";
-            if (used > lim * 1048576L) s += "  " + Lang.t(this, "limit_over");
-        } else {
-            s += " · " + Lang.t(this, "limit_none");
+            totalPart += " / " + lim + " MB";
+            if (used > lim * 1048576L) totalPart += "  " + Lang.t(this, "limit_over");
         }
-        s += "  · 🎚 " + QualityDialog.label(this);
-        s += Prefs.audioOnlyMobile(this) ? "  · 🎧 " + Lang.t(this, "audio_only_mobile") : "";
-        // 9.77: kanal sayısı artık bu sabit şeritte (ayrı satır kaldırıldı).
-        s += "  · 📺 " + Lang.channels(this, shown.size());
-        dataBar.setText(s);
+
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder();
+        int tvStart = 0, tvEnd = 0, rStart = 0, rEnd = 0;
+        if (split) {
+            tvStart = sb.length();
+            sb.append(tvPart);
+            tvEnd = sb.length();
+            sb.append(" + ");
+            rStart = sb.length();
+            sb.append(radioPart);
+            rEnd = sb.length();
+        }
+        sb.append(totalPart);
+
+        if (split) {
+            int active = radioOn ? ACCENT : TEXT;
+            int idle = MUTED;
+            sb.setSpan(new android.text.style.ForegroundColorSpan(radioOn ? idle : active),
+                    tvStart, tvEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(radioOn ? active : idle),
+                    rStart, rEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                    radioOn ? rStart : tvStart, radioOn ? rEnd : tvEnd,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+
+        dataBar.setText(sb);
         dataBar.setVisibility(Prefs.showUsage(this) ? View.VISIBLE : View.GONE);
         dataBar.setTextColor(lim > 0 && used > lim * 1048576L ? Color.parseColor("#FF5252") : MUTED);
         updateRadioBar();
@@ -920,13 +974,15 @@ public class MainActivity extends android.app.Activity
             if (brandTitle == null) return;
             String nm = AudioService.nowPlayingName();
             if (nm == null) {
-                brandTitle.setText(I18n.t(this, "UMAY CANLI MULTI TV VE RADYO"));
+                brandTitle.setText(I18n.t(this, "🕊 UMAY CANLI MULTI TV VE RADYO 🕊"));
                 if (brandStop != null) brandStop.setVisibility(View.GONE);
+                if (brandToggle != null) brandToggle.setVisibility(View.GONE);
                 return;
             }
             brandTitle.setText("🎧 " + nm + " " + I18n.t(this, "çalıyor")
-                    + "  ·  " + I18n.t(this, "UMAY CANLI MULTI TV VE RADYO"));
+                    + "  🕊  " + I18n.t(this, "UMAY CANLI MULTI TV VE RADYO"));
             if (brandStop != null) brandStop.setVisibility(View.VISIBLE);
+            if (brandToggle != null) brandToggle.setVisibility(View.VISIBLE);
         } catch (Throwable ignored) { }
     }
 

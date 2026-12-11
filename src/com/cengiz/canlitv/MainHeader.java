@@ -115,7 +115,23 @@ final class MainHeader {
         brandCard.addView(title, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
-        // Radyo çalarken görünen durdur düğmesi (kartın içinde, ayrı satır açmaz).
+        // v10.45: radyo çalarken iki düğme: ⏯ (duraklat/devam) ve ⏹ (kapat).
+        TextView brandToggle = new TextView(a);
+        brandToggle.setText("⏯");
+        brandToggle.setTextColor(Color.WHITE);
+        brandToggle.setTextSize(16);
+        brandToggle.setGravity(Gravity.CENTER);
+        brandToggle.setIncludeFontPadding(false);
+        brandToggle.setBackground(ui.rounded(MainUi.SOFT, 12));
+        brandToggle.setContentDescription(I18n.t(a, "Radyoyu duraklat"));
+        LinearLayout.LayoutParams btlp = new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36));
+        btlp.setMargins(ui.dp(6), 0, 0, 0);
+        brandToggle.setLayoutParams(btlp);
+        brandToggle.setTag("brandToggle");
+        brandToggle.setVisibility(View.GONE);
+        brandCard.addView(brandToggle);
+
+        // Radyo çalarken görünen kapat düğmesi (kartın içinde, ayrı satır açmaz).
         TextView brandStop = new TextView(a);
         brandStop.setText("⏹");
         brandStop.setTextColor(Color.WHITE);
@@ -143,8 +159,13 @@ final class MainHeader {
 
         // 9.80: yazı yerine ikon — kutular 44dp, ikon 28sp (istedigi gibi).
         // 9.82: buton seçili değil — turuncu "seçili" gibi duruyordu, diğerleriyle aynı renk.
-        TextView multi = ui.pill("▦", MainUi.SOFT);
+        // v10.45: "▦" yerine telefon gövdesi + 3 pencere çizen ikon.
+        LinearLayout multi = new LinearLayout(a);
+        multi.setGravity(Gravity.CENTER);
+        multi.setBackground(ui.rounded(MainUi.SOFT, 16));
         multi.setContentDescription(I18n.t(a, "3'lü izle"));
+        multi.addView(new MultiPaneIcon(a), new LinearLayout.LayoutParams(
+                ui.dp(26), ui.dp(26)));
         multi.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { host.headerMulti(); }
         });
