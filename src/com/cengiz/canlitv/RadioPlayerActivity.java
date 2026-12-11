@@ -83,7 +83,7 @@ public class RadioPlayerActivity extends Activity {
         scroll.setFitsSystemWindows(true);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(16), dp(14), dp(16), dp(16));
+        root.setPadding(dp(16), dp(6), dp(16), dp(8));
 
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
@@ -105,17 +105,6 @@ public class RadioPlayerActivity extends Activity {
             }
         });
         head.addView(home);
-
-        // Uygulamadan tamamen cik (radyo da durur)
-        TextView quit = chip(I18n.t(this, "Çık"));
-        quit.setTextSize(12);
-        quit.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                AudioService.stop(RadioPlayerActivity.this);
-                finishAffinity();
-            }
-        });
-        head.addView(quit);
 
         // uyku zamanlayici: gece dinlerken belirli sure sonra durdur
         final TextView sleepBtn = chip(I18n.t(this, "Uyku"));
@@ -204,7 +193,7 @@ public class RadioPlayerActivity extends Activity {
         glassBg.setCornerRadius(dp(22));
         glassBg.setStroke(dp(1), Color.parseColor("#22314A"));
         glass.setBackground(glassBg);
-        glass.setPadding(dp(14), dp(14), dp(14), dp(12));
+        glass.setPadding(dp(10), dp(10), dp(10), dp(8));
 
         TextView live = new TextView(this);
         live.setText(I18n.t(this, "● CANLI YAYIN"));
@@ -243,7 +232,7 @@ public class RadioPlayerActivity extends Activity {
 
         nameView = new TextView(this);
         nameView.setTextColor(TEXT);
-        nameView.setTextSize(19);
+        nameView.setTextSize(17);
         nameView.setGravity(Gravity.CENTER);
         nameView.setTypeface(nameView.getTypeface(), android.graphics.Typeface.BOLD);
         nameView.setPadding(0, dp(6), 0, 0);
@@ -261,8 +250,9 @@ public class RadioPlayerActivity extends Activity {
 
         ringBox.addView(ringTexts, new android.widget.FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // v10.44: halka kutusu 214dp → 150dp; ekran tek sayfaya sığsın.
         glass.addView(ringBox, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(214)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(150)));
 
         // canlı ses seviyesi (halkanın altında ince şerit)
         SpectrumView vu = new SpectrumView(this);
@@ -279,24 +269,19 @@ public class RadioPlayerActivity extends Activity {
         glass.addView(statusView);
         root.addView(glass);
 
-        LinearLayout fixRow = new LinearLayout(this);
-        fixRow.setGravity(Gravity.CENTER);
-        fixRow.setPadding(0, dp(8), 0, 0);
-        TextView retryBtn = chip(I18n.t(this, "🔄 Tekrar dene"));
-        retryBtn.setOnClickListener(new View.OnClickListener() {
+        // v10.44: "Tekrar dene / Sonraki kanal" satırı kaldırıldı (ekran tek sayfaya sığsın).
+        // Tekrar dene: durum yazısına dokun. Sonraki kanal: alttaki ⏭ düğmesi.
+        statusView.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 AudioService.start(RadioPlayerActivity.this, urls.get(index), names.get(index));
                 ui.removeCallbacks(radioWatchdog);
                 ui.postDelayed(radioWatchdog, 15000);
+                Toast.makeText(RadioPlayerActivity.this,
+                        I18n.t(RadioPlayerActivity.this, "Yeniden bağlanılıyor…"),
+                        Toast.LENGTH_SHORT).show();
             }
         });
-        TextView nextBtn = chip(I18n.t(this, "⏭ Sonraki kanal"));
-        nextBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { changeStation(1); }
-        });
-        fixRow.addView(retryBtn);
-        fixRow.addView(nextBtn);
-        root.addView(fixRow);
+        statusView.setContentDescription(I18n.t(this, "Tekrar dene"));
 
         // ---------- genişletilmiş ekolayzır ----------
         LinearLayout eqHead = new LinearLayout(this);
@@ -329,14 +314,14 @@ public class RadioPlayerActivity extends Activity {
 
         eqView = new SpectrumView(this);
         eqCard.addView(eqView, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(96)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(64)));
 
         LinearLayout bands = new LinearLayout(this);
         bands.setOrientation(LinearLayout.HORIZONTAL);
         bands.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(150));
-        blp.topMargin = dp(8);
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(104));
+        blp.topMargin = dp(6);
         eqCard.addView(bands, blp);
 
         int[] range = AudioService.eqRange();
@@ -392,7 +377,7 @@ public class RadioPlayerActivity extends Activity {
 
         LinearLayout nav = new LinearLayout(this);
         nav.setGravity(Gravity.CENTER);
-        nav.setPadding(0, dp(12), 0, dp(4));
+        nav.setPadding(0, dp(6), 0, dp(2));
         TextView prev = bigButton("⏮");
         prev.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { changeStation(-1); }

@@ -790,5 +790,16 @@
   "unpackedBytes": 8651170,
   "dexFiles": 1,
   "classes": 7363
+ },
+ {
+  "versionName": "10.44",
+  "versionCode": "153",
+  "apkBytes": 4419718,
+  "sha256": "bec209b1e22814f59b805a67dfb93a4c242ff6c60a229bc08cadfac4532888a9",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 427,
+  "unpackedBytes": 8650959,
+  "dexFiles": 1,
+  "classes": 7363
  }
 ]

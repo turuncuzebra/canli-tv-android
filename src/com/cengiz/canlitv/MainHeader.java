@@ -98,19 +98,38 @@ final class MainHeader {
             gy.start();
         } catch (Throwable ignored) { }
 
+        // v10.44: başlık artık KAYAN YAZI. Radyo çalarken aynı satırda istasyon adı
+        // ve "çalıyor" yazar; böylece ayrı bir "radyo çalıyor" şeridi gerekmez.
         TextView title = new TextView(a);
-        // 9.81: iki nokta kaldırıldı; başlık "UMAY CANLI MULTI TV VE RADYO".
-        // Yazı, kutuya sığan en büyük puntoya kendisi büyür (12–22sp).
         title.setText(I18n.t(a, "UMAY CANLI MULTI TV VE RADYO"));
         title.setTextColor(MainUi.TEXT);
-        // 18sp büyük harf: kart genişliğine tam sığıyor (autosize bu cihazda küçültmüyordu).
         title.setTextSize(18);
         title.setSingleLine(true);
-        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
+        title.setMarqueeRepeatLimit(-1);
+        title.setSelected(true);
+        title.setFocusable(false);
         title.setGravity(Gravity.CENTER_VERTICAL);
         title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD);
+        title.setTag("brandTitle");
         brandCard.addView(title, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+
+        // Radyo çalarken görünen durdur düğmesi (kartın içinde, ayrı satır açmaz).
+        TextView brandStop = new TextView(a);
+        brandStop.setText("⏹");
+        brandStop.setTextColor(Color.WHITE);
+        brandStop.setTextSize(16);
+        brandStop.setGravity(Gravity.CENTER);
+        brandStop.setIncludeFontPadding(false);
+        brandStop.setBackground(ui.rounded(MainUi.SOFT, 12));
+        brandStop.setContentDescription(I18n.t(a, "Radyoyu durdur"));
+        LinearLayout.LayoutParams bslp = new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36));
+        bslp.setMargins(ui.dp(6), 0, 0, 0);
+        brandStop.setLayoutParams(bslp);
+        brandStop.setTag("brandStop");
+        brandStop.setVisibility(View.GONE);
+        brandCard.addView(brandStop);
 
         // 2. satir: 6 ikon kutusu, 44dp. 3. satirla ayni kenarlardan baslar/biter.
         LinearLayout actionRow = new LinearLayout(a);

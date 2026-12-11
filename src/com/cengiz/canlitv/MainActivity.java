@@ -51,9 +51,9 @@ public class MainActivity extends android.app.Activity
     private String query = "";
     private LinearLayout chipsRow;
     private TextView dataBar;
-    // M-73: radyo çalarken ana ekranda kapatma şeridi
-    private LinearLayout radioNow;
-    private TextView radioNowText;
+    // v10.44: radyo çalarken marka kartındaki kayan yazı + durdur düğmesi
+    private TextView brandTitle;
+    private TextView brandStop;
     private TextView emptyView;
     private RecyclerView listView;
     private boolean onlyHidden = false;
@@ -134,49 +134,30 @@ public class MainActivity extends android.app.Activity
         } catch (Throwable ignored) { }
 
         // v10.08: üst çubuk (marka + 6 ikon) MainHeader sınıfında kurulur.
-        root.addView(MainHeader.build(this, ui, Countries.flag(shownCountry), sidePad, this));
-
-        // --- radyo çalarken her zaman görünen kapatma şeridi ---
-        radioNow = new LinearLayout(this);
-        radioNow.setOrientation(LinearLayout.HORIZONTAL);
-        radioNow.setGravity(Gravity.CENTER_VERTICAL);
-        radioNow.setPadding(dp(12), dp(6), dp(8), dp(6));
-        radioNow.setBackground(rounded(SOFT, 12));
-        LinearLayout.LayoutParams rnlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rnlp.setMargins(dp(14), 0, dp(14), dp(6));
-        radioNow.setLayoutParams(rnlp);
-        radioNow.setVisibility(View.GONE);
-
-        radioNowText = new TextView(this);
-        radioNowText.setTextSize(12);
-        radioNowText.setTextColor(TEXT);
-        radioNow.addView(radioNowText, new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView radioStop = new TextView(this);
-        radioStop.setText(I18n.t(this, "⏹ Kapat"));
-        radioStop.setTextSize(12);
-        radioStop.setTextColor(Color.parseColor("#111111"));
-        radioStop.setTypeface(radioStop.getTypeface(), android.graphics.Typeface.BOLD);
-        radioStop.setPadding(dp(12), dp(5), dp(12), dp(5));
-        radioStop.setBackground(rounded(ACCENT, 10));
-        radioStop.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                AudioService.stop(MainActivity.this);
-                radioNow.setVisibility(View.GONE);
-                Toast.makeText(MainActivity.this, I18n.t(MainActivity.this, "Radyo kapatıldı"), Toast.LENGTH_SHORT).show();
-            }
-        });
-        radioNow.addView(radioStop);
-        radioNow.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                AudioService.stop(MainActivity.this);
-                radioNow.setVisibility(View.GONE);
-                Toast.makeText(MainActivity.this, I18n.t(MainActivity.this, "Radyo kapatıldı"), Toast.LENGTH_SHORT).show();
-            }
-        });
-        root.addView(radioNow);
+        // v10.44: radyo durumu artık marka kartındaki kayan yazıda gösterilir; ayrı şerit yok.
+        LinearLayout header = MainHeader.build(this, ui, Countries.flag(shownCountry), sidePad, this);
+        root.addView(header);
+        brandTitle = (TextView) header.findViewWithTag("brandTitle");
+        brandStop = (TextView) header.findViewWithTag("brandStop");
+        if (brandStop != null) {
+            brandStop.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    AudioService.stop(MainActivity.this);
+                    updateRadioBar();
+                    Toast.makeText(MainActivity.this, I18n.t(MainActivity.this, "Radyo kapatıldı"),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+        if (brandTitle != null) {
+            brandTitle.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    if (AudioService.nowPlayingName() != null) {
+                        startActivity(new Intent(MainActivity.this, RadioActivity.class));
+                    }
+                }
+            });
+        }
 
         // --- arama + kanal no ---
         LinearLayout searchRow = new LinearLayout(this);
@@ -930,17 +911,22 @@ public class MainActivity extends android.app.Activity
         updateRadioBar();
     }
 
-    /** Radyo arkada çalıyorsa "🎧 X çalıyor · Kapat" şeridi. */
+    /**
+     * Radyo arkada çalıyorsa marka kartındaki kayan yazı istasyonu gösterir,
+     * yanında ⏹ düğmesi çıkar. Çalmıyorsa yazı marka adına döner.
+     */
     private void updateRadioBar() {
         try {
-            if (radioNow == null) return;
+            if (brandTitle == null) return;
             String nm = AudioService.nowPlayingName();
             if (nm == null) {
-                radioNow.setVisibility(View.GONE);
+                brandTitle.setText(I18n.t(this, "UMAY CANLI MULTI TV VE RADYO"));
+                if (brandStop != null) brandStop.setVisibility(View.GONE);
                 return;
             }
-            radioNow.setVisibility(View.VISIBLE);
-            radioNowText.setText("🎧 " + nm + " " + I18n.t(this, "çalıyor"));
+            brandTitle.setText("🎧 " + nm + " " + I18n.t(this, "çalıyor")
+                    + "  ·  " + I18n.t(this, "UMAY CANLI MULTI TV VE RADYO"));
+            if (brandStop != null) brandStop.setVisibility(View.VISIBLE);
         } catch (Throwable ignored) { }
     }
 

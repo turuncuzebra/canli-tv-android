@@ -136,6 +136,21 @@ public class RadioActivity extends Activity {
         card.addView(titles, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
+        // Ülke seçimi: ana ekrandaki gibi. Seçilen ülkenin radyo listesi gelir.
+        TextView country = pill(Countries.flag(Prefs.country(this)));
+        country.setTextSize(22);
+        country.setContentDescription(I18n.t(this, "Ülke seç"));
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        clp.setMargins(dp(6), 0, 0, 0);
+        country.setLayoutParams(clp);
+        country.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new android.content.Intent(RadioActivity.this, CountryActivity.class));
+            }
+        });
+        card.addView(country);
+
         // Sıra sabit: [Durdur] [‹ Geri]. "Durdur" gizlenince "Geri" yerinden oynamaz
         // (önce Geri eklenirse çalan radyoda Geri sola kayıyordu, yanlış düğmeye basılıyordu).
         stopBtn = pill(I18n.t(this, "⏹ Durdur"));
