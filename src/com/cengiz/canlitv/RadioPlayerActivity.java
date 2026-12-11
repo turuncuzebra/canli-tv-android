@@ -478,13 +478,33 @@ public class RadioPlayerActivity extends Activity {
             long used = Prefs.todayBytes(this);
             int lim = Prefs.limitMb(this);
             String s = "📺" + Net.mb(tv).replace(" MB", "")
-                    + "  📻" + Net.mb(rd).replace(" MB", "")
-                    + "  = " + Net.mb(used);
-            if (lim > 0) {
-                int pct = (int) Math.min(999, Math.round(used * 100.0 / (lim * 1048576L)));
-                s += "/" + lim + " MB · %" + pct;
+                    + "   📻" + Net.mb(rd).replace(" MB", "")
+                    + "   = " + Net.mb(used).replace(" MB", "");
+            if (lim <= 0) {
+                dataView.setTextColor(Color.parseColor("#8FA0B5"));
+                dataView.setText(s + " MB");
+                return;
             }
-            dataView.setText(s);
+            int pct = (int) Math.min(999, Math.round(used * 100.0 / (lim * 1048576L)));
+            int col = pct < 60 ? Color.parseColor("#4ADE80")
+                    : pct < 85 ? Color.parseColor("#FACC15")
+                    : pct < 100 ? Color.parseColor("#FB923C")
+                    : Color.parseColor("#FF5252");
+            // v10.54: renkli çubuk + yüzde (ana ekrandaki gibi)
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(s + "/" + lim + " MB  ");
+            int start = sb.length();
+            int filled = Math.max(0, Math.min(6, Math.round(pct / 100f * 6)));
+            for (int i = 0; i < 6; i++) sb.append("▰");
+            int end = sb.length();
+            sb.setSpan(new android.text.style.ForegroundColorSpan(col), start, start + filled,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(Color.parseColor("#2A3A52")),
+                    start + filled, end, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.append(" %" + pct);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(col), end, sb.length(),
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            dataView.setTextColor(Color.parseColor("#E6EDF7"));
+            dataView.setText(sb);
         } catch (Throwable ignored) { }
     }
 
