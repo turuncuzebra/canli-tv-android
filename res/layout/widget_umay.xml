@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- v10.55: widget — logo, radyo listesi (kaydırılır), veri satırı, TV düğmesi. -->
+<!-- v10.56: widget — üstte başlık, ortada liste, altta veri + ⏯ ⏹ (hep görünür). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/widget_bg"
-    android:padding="10dp">
+    android:padding="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,8 +15,8 @@
 
         <ImageView
             android:id="@+id/w_logo"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
             android:contentDescription="UMAY Multi TV" />
 
         <TextView
@@ -24,75 +24,85 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:text="UMAY MULTI TV"
             android:textColor="#FF8A00"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold"
             android:singleLine="true" />
 
         <TextView
-            android:id="@+id/w_toggle"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:id="@+id/w_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
             android:gravity="center"
-            android:text="⏯"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:background="@drawable/widget_btn" />
-
-        <TextView
-            android:id="@+id/w_stop"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:layout_marginStart="6dp"
-            android:gravity="center"
-            android:text="⏹"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:background="@drawable/widget_btn" />
+            android:text="📺 TV"
+            android:textColor="#111111"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:background="@drawable/widget_tv" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/w_now"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="2dp"
         android:text="Radyo seç · uygulamayı açmadan çalar"
         android:textColor="#9AA4B2"
-        android:textSize="10sp"
+        android:textSize="9.5sp"
         android:singleLine="true"
         android:ellipsize="end" />
 
     <ListView
         android:id="@+id/w_list"
         android:layout_width="match_parent"
-        android:layout_height="118dp"
-        android:layout_marginTop="4dp"
+        android:layout_height="76dp"
+        android:layout_marginTop="3dp"
         android:divider="#00000000"
         android:dividerHeight="2dp"
         android:scrollbars="vertical" />
 
-    <TextView
-        android:id="@+id/w_data"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="📺0  📻0  = 0 MB"
-        android:textColor="#8FA0B5"
-        android:textSize="9.5sp"
-        android:singleLine="true"
-        android:ellipsize="end" />
+        android:layout_marginTop="3dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
-    <TextView
-        android:id="@+id/w_tv"
-        android:layout_width="match_parent"
-        android:layout_height="34dp"
-        android:layout_marginTop="4dp"
-        android:gravity="center"
-        android:text="📺 TV aç"
-        android:textColor="#111111"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:background="@drawable/widget_tv" />
+        <TextView
+            android:id="@+id/w_data"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="📺0  📻0  = 0 MB"
+            android:textColor="#8FA0B5"
+            android:textSize="9sp"
+            android:singleLine="true"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/w_toggle"
+            android:layout_width="32dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="4dp"
+            android:gravity="center"
+            android:text="⏯"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:background="@drawable/widget_btn" />
+
+        <TextView
+            android:id="@+id/w_stop"
+            android:layout_width="32dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="4dp"
+            android:gravity="center"
+            android:text="⏹"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:background="@drawable/widget_btn" />
+    </LinearLayout>
 </LinearLayout>
