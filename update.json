@@ -1,6 +1,6 @@
 {
-  "versionCode": 140,
-  "versionName": "10.31",
-  "url": "https://github.com/gecekargosu/canli-tv-android/releases/download/v10.31/CanliTV.apk",
-  "notes": "Star TV geri geldi; Teve2, DMAX, TLC eklendi. Ayarlar → Güncelleme denetle ile tek dokunuşta güncelleme."
+  "versionCode": 150,
+  "versionName": "10.41",
+  "url": "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.41/CanliTV.apk",
+  "notes": "Ülke listeleri temizlendi (marka/çocuk kanalı, çıplak IP ve harici logo yok). Kapalı testte yalnız test reklamı. Gizlilik: günlük kimliği rastgele değer. Kanal anahtarı SHA-256. Radyo sayaç ve kayıt düzeltmeleri."
 }
