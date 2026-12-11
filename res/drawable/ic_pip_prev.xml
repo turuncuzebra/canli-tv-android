@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v10.61: PiP önceki kanal düğmesi (turuncu) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF8A00"
+        android:pathData="M6,4h2v16H6zM20,4v16L9,12z" />
+</vector>

@@ -1612,9 +1612,9 @@ public class PlayerActivity extends android.app.Activity {
             // v10.60: yüzen pencerede kanal gezinme ve kapatma düğmeleri.
             try {
                 b.setActions(java.util.Arrays.asList(
-                        pipAction(android.R.drawable.ic_media_previous, "Önceki", PipReceiver.A_PREV, 11),
-                        pipAction(android.R.drawable.ic_media_next, "Sonraki", PipReceiver.A_NEXT, 12),
-                        pipAction(android.R.drawable.ic_menu_close_clear_cancel, "Kapat", PipReceiver.A_CLOSE, 13)));
+                        pipAction(R.drawable.ic_pip_prev, "Önceki", PipReceiver.A_PREV, 11),
+                        pipAction(R.drawable.ic_pip_next, "Sonraki", PipReceiver.A_NEXT, 12),
+                        pipAction(R.drawable.ic_pip_close, "Kapat", PipReceiver.A_CLOSE, 13)));
             } catch (Throwable ignored) { }
             if (Build.VERSION.SDK_INT >= 31) {
                 // Otomatik giriş KAPALI: MIUI'de elle enterPictureInPictureMode() ile
