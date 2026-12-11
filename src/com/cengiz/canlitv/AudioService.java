@@ -541,6 +541,8 @@ public class AudioService extends Service {
             if ((bytes > 0 || sec > 2) && usageUrl != null)
                 Prefs.addUsage(this, usageUrl, bytes, sec, true);   // v10.45: radyo payı ayrı sayılır
         } catch (Throwable ignored) { }
+        // v10.47: widget'taki "çalıyor" yazısı güncel kalsın.
+        try { UmayWidget.refreshAll(this); } catch (Throwable ignored) { }
         checkLimit();
     }
 
@@ -561,6 +563,9 @@ public class AudioService extends Service {
 
     private void playUrl(String url) {
         flushUsage();
+        // v10.47 DUZELTME: usageUrl hicbir yerde atanmiyordu (null kaliyordu).
+        // Bu yuzden radyo baytlari gunluk sayaca HIC yazilmiyordu: "radyo 0 KB".
+        usageUrl = url;
         usageStartedAt = System.currentTimeMillis();
         limitWarned = false;
         ui.removeCallbacks(watchdog);

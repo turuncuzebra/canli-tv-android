@@ -249,7 +249,13 @@ public class SettingsActivity extends Activity {
         card.setPadding(dp(12), dp(10), dp(12), dp(10));
         card.setBackground(rounded(ICONBG, 14));
         TextView c1 = new TextView(this);
-        c1.setText(de("Bugün ") + Net.mb(used) + de(" internet harcandı"));
+        // v10.48: ana ekrandaki gibi TV + radyo ayrımı.
+        long tvB = Prefs.todayTvBytes(this);
+        long rdB = Prefs.todayRadioBytes(this);
+        c1.setText(de("Bugün ") + Net.mb(used) + de(" internet harcandı")
+                + ((tvB + rdB) > 0
+                    ? "\n📺 " + Net.mb(tvB) + " + 📻 " + Net.mb(rdB)
+                    : ""));
         c1.setTextColor(TEXT);
         c1.setTextSize(13);
         c1.setTypeface(c1.getTypeface(), android.graphics.Typeface.BOLD);

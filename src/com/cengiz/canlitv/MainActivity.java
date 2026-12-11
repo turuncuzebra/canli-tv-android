@@ -152,12 +152,27 @@ public class MainActivity extends android.app.Activity
             });
         }
         if (brandTitle != null) {
-            // v10.45: marka yazısı hafifçe parlar (nefes efekti).
-            android.animation.ObjectAnimator glow = android.animation.ObjectAnimator.ofFloat(
-                    brandTitle, "alpha", 1f, 0.62f);
-            glow.setDuration(1800);
+            // v10.46: alfa ile sönükleştirme YOK (yazı gri görünüyordu).
+            // Bunun yerine renk ışıldar: beyaz ↔ altın, arkada turuncu hale.
+            // v10.47: gerçek ışıldama — renk turuncu tonlarında dolaşır ve
+            // arkasındaki hale büyüyüp küçülür (sadece renk değişimi değil).
+            final android.animation.ArgbEvaluator ev = new android.animation.ArgbEvaluator();
+            final int c1 = Color.parseColor("#FF8A00");   // turuncu
+            final int c2 = Color.parseColor("#FFD27A");   // açık altın
+            android.animation.ValueAnimator glow =
+                    android.animation.ValueAnimator.ofFloat(0f, 1f);
+            glow.setDuration(1300);
             glow.setRepeatCount(android.animation.ValueAnimator.INFINITE);
             glow.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+            glow.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+                @Override public void onAnimationUpdate(android.animation.ValueAnimator an) {
+                    float f = (Float) an.getAnimatedValue();
+                    brandTitle.setTextColor((Integer) ev.evaluate(f, c1, c2));
+                    // hale yarıçapı 3dp ↔ 12dp, rengi turuncu
+                    float r = dp(3) + (dp(9) * f);
+                    brandTitle.setShadowLayer(r, 0, 0, Color.parseColor("#99FF7A00"));
+                }
+            });
             glow.start();
         }
         if (brandStop != null) {
@@ -947,6 +962,33 @@ public class MainActivity extends android.app.Activity
         }
         sb.append(totalPart);
 
+        // v10.48: limit varsa aynı satırda kalan kota çubuğu.
+        // Yeşil → sarı → turuncu → kırmızı; yanında yüzde ve kalan MB.
+        if (lim > 0) {
+            long cap = lim * 1048576L;
+            int pct = cap <= 0 ? 100 : (int) Math.min(999, Math.round(used * 100.0 / cap));
+            int color = pct < 60 ? Color.parseColor("#4ADE80")
+                    : pct < 85 ? Color.parseColor("#FACC15")
+                    : pct < 100 ? Color.parseColor("#FB923C")
+                    : Color.parseColor("#FF5252");
+            sb.append("  ");
+            int barStart = sb.length();
+            int filled = Math.max(0, Math.min(10, pct / 10));
+            for (int i = 0; i < 10; i++) sb.append("▰");
+            int barEnd = sb.length();
+            sb.setSpan(new android.text.style.ForegroundColorSpan(color),
+                    barStart, barStart + filled, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(Color.parseColor("#2A3A52")),
+                    barStart + filled, barEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            long left = Math.max(0, cap - used) / 1048576L;
+            sb.append(" %" + pct + (pct >= 100
+                    ? "  " + Lang.t(this, "limit_over")
+                    : " · " + left + " MB " + I18n.t(this, "kaldı")));
+            int tail = sb.length();
+            sb.setSpan(new android.text.style.ForegroundColorSpan(color),
+                    barEnd, tail, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+
         if (split) {
             int active = radioOn ? ACCENT : TEXT;
             int idle = MUTED;
@@ -965,6 +1007,21 @@ public class MainActivity extends android.app.Activity
         updateRadioBar();
     }
 
+    /** v10.48: notalar (♪ ♫) altın renkli ve kalın yazılır, metinden ayrışsın. */
+    private CharSequence notes(String s) {
+        android.text.SpannableString sp = new android.text.SpannableString(s);
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == '♪' || ch == '♫' || ch == '♬') {
+                sp.setSpan(new android.text.style.ForegroundColorSpan(Color.parseColor("#FFD27A")),
+                        i, i + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                sp.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                        i, i + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+        return sp;
+    }
+
     /**
      * Radyo arkada çalıyorsa marka kartındaki kayan yazı istasyonu gösterir,
      * yanında ⏹ düğmesi çıkar. Çalmıyorsa yazı marka adına döner.
@@ -974,13 +1031,14 @@ public class MainActivity extends android.app.Activity
             if (brandTitle == null) return;
             String nm = AudioService.nowPlayingName();
             if (nm == null) {
-                brandTitle.setText(I18n.t(this, "🕊 UMAY CANLI MULTI TV VE RADYO 🕊"));
+                brandTitle.setText(notes(I18n.t(this, "♪ UMAY CANLI MULTI TV VE RADYO ♫")));
                 if (brandStop != null) brandStop.setVisibility(View.GONE);
                 if (brandToggle != null) brandToggle.setVisibility(View.GONE);
                 return;
             }
-            brandTitle.setText("🎧 " + nm + " " + I18n.t(this, "çalıyor")
-                    + "  🕊  " + I18n.t(this, "UMAY CANLI MULTI TV VE RADYO"));
+            String txt = "🎧 " + nm + " " + I18n.t(this, "çalıyor")
+                    + "  ♪  " + I18n.t(this, "UMAY CANLI MULTI TV VE RADYO") + "  ♫";
+            brandTitle.setText(notes(txt));
             if (brandStop != null) brandStop.setVisibility(View.VISIBLE);
             if (brandToggle != null) brandToggle.setVisibility(View.VISIBLE);
         } catch (Throwable ignored) { }
@@ -997,6 +1055,9 @@ public class MainActivity extends android.app.Activity
         }
         ChannelRepo.applyNumbers(this);
         refresh();
+        // v10.46: veri şeridi 5 sn'de bir tazelenir (radyo baytları arka planda artıyor).
+        tickHandler.removeCallbacks(dataTick);
+        tickHandler.postDelayed(dataTick, 5000);
         // v10.21: ülke listesini 15 dakikada bir sessizce tazele (internet varsa).
         ListRefresh.maybe(this, new Runnable() {
             @Override public void run() {
@@ -1213,8 +1274,19 @@ public class MainActivity extends android.app.Activity
     @Override
     protected void onDestroy() {
         digitHandler.removeCallbacks(digitOpen);
+        tickHandler.removeCallbacks(dataTick);
         super.onDestroy();
     }
+
+    // v10.46: veri şeridi canlı kalsın diye 5 sn'lik tazeleme.
+    private final android.os.Handler tickHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable dataTick = new Runnable() {
+        @Override public void run() {
+            try { updateDataBar(); } catch (Throwable ignored) { }
+            tickHandler.postDelayed(this, 5000);
+        }
+    };
 
     /** İlk kanal odaklansın (kumanda ile açılışta OK hemen çalışsın). */
     private void focusFirstRowIfTv() {

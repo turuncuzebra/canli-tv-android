@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v10.47: ana ekran widget'ı. Koyu kart, logo, radyo listesi ve TV düğmesi. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/w_logo"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:contentDescription="UMAY Multi TV" />
+
+        <TextView
+            android:id="@+id/w_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="UMAY MULTI TV"
+            android:textColor="#FF8A00"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/w_toggle"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="⏯"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:background="@drawable/widget_btn" />
+
+        <TextView
+            android:id="@+id/w_stop"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="6dp"
+            android:gravity="center"
+            android:text="⏹"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:background="@drawable/widget_btn" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/w_now"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Radyo seç · uygulamayı açmadan çalar"
+        android:textColor="#9AA4B2"
+        android:textSize="10sp"
+        android:singleLine="true"
+        android:ellipsize="end" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/w_r1"
+            style="@style/UmayWidgetStation" />
+
+        <TextView
+            android:id="@+id/w_r2"
+            style="@style/UmayWidgetStation" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/w_r3"
+            style="@style/UmayWidgetStation" />
+
+        <TextView
+            android:id="@+id/w_tv"
+            style="@style/UmayWidgetStation"
+            android:text="📺 TV aç"
+            android:textColor="#111111"
+            android:background="@drawable/widget_tv" />
+    </LinearLayout>
+</LinearLayout>

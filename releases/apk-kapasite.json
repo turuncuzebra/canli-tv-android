@@ -812,5 +812,16 @@
   "unpackedBytes": 8652148,
   "dexFiles": 1,
   "classes": 7364
+ },
+ {
+  "versionName": "10.48",
+  "versionCode": "157",
+  "apkBytes": 4425342,
+  "sha256": "4fadae249c71e8e16f874244c775f33e3d8eeeb0e4699688d2d0ca34e29c576e",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 432,
+  "unpackedBytes": 8661857,
+  "dexFiles": 1,
+  "classes": 7366
  }
 ]

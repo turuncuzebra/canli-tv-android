@@ -252,14 +252,10 @@ public class RadioPlayerActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         // v10.44: halka kutusu 214dp → 150dp; ekran tek sayfaya sığsın.
         glass.addView(ringBox, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(150)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(136)));
 
-        // canlı ses seviyesi (halkanın altında ince şerit)
-        SpectrumView vu = new SpectrumView(this);
-        LinearLayout.LayoutParams vulp = new LinearLayout.LayoutParams(dp(132), dp(30));
-        vulp.gravity = Gravity.CENTER_HORIZONTAL;
-        vulp.topMargin = dp(2);
-        glass.addView(vu, vulp);
+        // v10.46: halkanın altındaki küçük ekolayzır kaldırıldı.
+        // Ekranda iki ekolayzır vardı; asıl (ayarlanabilir) olan alttaki kart.
 
         statusView = new TextView(this);
         statusView.setTextColor(Color.parseColor("#4ADE80"));
@@ -314,14 +310,14 @@ public class RadioPlayerActivity extends Activity {
 
         eqView = new SpectrumView(this);
         eqCard.addView(eqView, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(64)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
 
         LinearLayout bands = new LinearLayout(this);
         bands.setOrientation(LinearLayout.HORIZONTAL);
         bands.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(104));
-        blp.topMargin = dp(6);
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(92));
+        blp.topMargin = dp(4);
         eqCard.addView(bands, blp);
 
         int[] range = AudioService.eqRange();

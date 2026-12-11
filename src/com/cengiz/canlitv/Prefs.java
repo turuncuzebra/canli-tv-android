@@ -228,7 +228,8 @@ public class Prefs {
      * Kullanıcı Ayarlar → Hata günlüğü'nden kapatabilir.
      */
     public static boolean autoLogSend(Context c) {
-        return sp(c).getBoolean("autoLogSend", true);
+        // v10.48: varsayılan KAPALI. Kullanıcı Ayarlar'dan açmadıkça hiçbir kayıt gönderilmez.
+        return sp(c).getBoolean("autoLogSend", false);
     }
 
     /** v10.39: arka plan kanal taraması en son ne zaman çalıştı? */

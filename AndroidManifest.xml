@@ -113,6 +113,19 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <!-- v10.47: ana ekran widget'ı (radyo listesi + TV düğmesi). -->
+        <receiver
+            android:name=".UmayWidget"
+            android:exported="false"
+            android:label="UMAY Multi TV">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
         <!-- v10.31: güncelleme APK'sını kurulum ekranına vermek için içerik sağlayıcı. -->
         <provider
             android:name="androidx.core.content.FileProvider"
