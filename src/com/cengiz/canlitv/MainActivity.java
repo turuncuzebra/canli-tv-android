@@ -50,7 +50,7 @@ public class MainActivity extends android.app.Activity
     private String group = "Tümü";
     private String query = "";
     private LinearLayout chipsRow;
-    private TextView dataBar;
+    private UsageBar dataBar;
     // v10.44: radyo çalarken marka kartındaki kayan yazı + durdur düğmesi
     private TextView brandTitle;
     /** v10.59: kayan yazıda son kurulan metin — aynı metin yeniden yazılmaz. */
@@ -346,14 +346,9 @@ public class MainActivity extends android.app.Activity
         root.addView(list, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        // Veri şeridi: tek yerde, listenin altında sabit (üstteki kopya kaldırıldı).
-        dataBar = new TextView(this);
-        dataBar.setTextSize(11);
-        dataBar.setTextColor(MUTED);
-        dataBar.setPadding(dp(12), dp(6), dp(12), dp(6));
-        dataBar.setSingleLine(true);
-        dataBar.setTextSize(10);
-        dataBar.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        // v10.70: veri göstergesi TEK sınıftan (UsageBar) — TV + radyo + toplam + grafik,
+        // her ekranda aynı. Eski TextView yalnız yazı basıyordu, grafik yoktu.
+        dataBar = new UsageBar(this);
         root.addView(dataBar);
 
         // reklam: alt bar sabit dursun (liste kaydırılınca kaybolmasın)
@@ -927,83 +922,8 @@ public class MainActivity extends android.app.Activity
      * Radyo çalarken radyo payı vurgulanır.
      */
     private void updateDataBar() {
-        long used = Prefs.todayBytes(this);
-        long tv = Prefs.todayTvBytes(this);
-        long radio = Prefs.todayRadioBytes(this);
-        int lim = Prefs.limitMb(this);
-        boolean radioOn = AudioService.nowPlayingName() != null;
-
-        // Eski sürümlerde harcama tek havuzda tutulduğu için TV/radyo payı 0 olabilir.
-        // O durumda yalnız toplam yazılır; "0 KB + 0 KB = 97,8 MB" görüntüsü yanıltıyordu.
-        boolean split = (tv + radio) > 0;
-        // v10.55: tek satır — "MB" yalnız toplamda, yanında kota çubuğu.
-        String mbTv = Net.mb(tv).replace(" MB", "");
-        String mbRd = Net.mb(radio).replace(" MB", "");
-        String tvPart = "📺 " + mbTv + "  ";
-        String radioPart = "📻 " + mbRd + "   ";
-        String totalPart = (split ? " = " : "📶 ") + Net.mb(used);
-        if (lim > 0) {
-            totalPart = totalPart.replace(" MB", "") + "/" + lim + " MB";
-            if (used > lim * 1048576L) totalPart += "  " + Lang.t(this, "limit_over");
-        }
-
-        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder();
-        int tvStart = 0, tvEnd = 0, rStart = 0, rEnd = 0;
-        if (split) {
-            tvStart = sb.length();
-            sb.append(tvPart);
-            tvEnd = sb.length();
-            sb.append(" + ");
-            rStart = sb.length();
-            sb.append(radioPart);
-            rEnd = sb.length();
-        }
-        sb.append(totalPart);
-
-        // v10.48: limit varsa aynı satırda kalan kota çubuğu.
-        // Yeşil → sarı → turuncu → kırmızı; yanında yüzde ve kalan MB.
-        if (lim > 0) {
-            long cap = lim * 1048576L;
-            int pct = cap <= 0 ? 100 : (int) Math.min(999, Math.round(used * 100.0 / cap));
-            int color = pct < 60 ? Color.parseColor("#4ADE80")
-                    : pct < 85 ? Color.parseColor("#FACC15")
-                    : pct < 100 ? Color.parseColor("#FB923C")
-                    : Color.parseColor("#FF5252");
-            // v10.54: çubuk ikinci satıra geçer; tek satırda yazı kenarda kesiliyordu.
-            sb.append("   ");
-            int barStart = sb.length();
-            // v10.54: 6 blok — 10 blok satıra sığmıyordu, yazı kenarda kesiliyordu.
-            int filled = Math.max(0, Math.min(6, Math.round(pct / 100f * 6)));
-            for (int i = 0; i < 6; i++) sb.append("▰");
-            int barEnd = sb.length();
-            sb.setSpan(new android.text.style.ForegroundColorSpan(color),
-                    barStart, barStart + filled, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            sb.setSpan(new android.text.style.ForegroundColorSpan(Color.parseColor("#2A3A52")),
-                    barStart + filled, barEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            long left = Math.max(0, cap - used) / 1048576L;
-            sb.append(" %" + pct + (pct >= 100
-                    ? "  " + Lang.t(this, "limit_over")
-                    : " · " + left + " MB"));
-            int tail = sb.length();
-            sb.setSpan(new android.text.style.ForegroundColorSpan(color),
-                    barEnd, tail, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-
-        if (split) {
-            int active = radioOn ? ACCENT : TEXT;
-            int idle = MUTED;
-            sb.setSpan(new android.text.style.ForegroundColorSpan(radioOn ? idle : active),
-                    tvStart, tvEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            sb.setSpan(new android.text.style.ForegroundColorSpan(radioOn ? active : idle),
-                    rStart, rEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
-                    radioOn ? rStart : tvStart, radioOn ? rEnd : tvEnd,
-                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-
-        dataBar.setText(sb);
-        dataBar.setVisibility(Prefs.showUsage(this) ? View.VISIBLE : View.GONE);
-        dataBar.setTextColor(lim > 0 && used > lim * 1048576L ? Color.parseColor("#FF5252") : MUTED);
+        // v10.70: çizim UsageBar'da; burada yalnız tazeleme ve radyo vurgusu kalır.
+        if (dataBar != null) dataBar.refresh();
         updateRadioBar();
     }
 
@@ -1057,7 +977,7 @@ public class MainActivity extends android.app.Activity
                 radyo = nm + " " + I18n.t(this, "Radyo");
             }
             String txt = "\u266A " + radyo + " \u266B  "
-                    + GlowTicker.LOGO + " " + I18n.t(this, "umay canlı multi tv ve radyo");
+                    + GlowTicker.LOGO + " " + I18n.t(this, "Umay Canlı Multi TV ve Radyo");
             // Aynı yazı yeniden yazılırsa kayan yazı baştan başlıyordu ("bir anda geliyor").
             if (!txt.equals(marka)) {
                 marka = txt;

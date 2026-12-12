@@ -393,23 +393,9 @@ public final class AdManager {
         return Net.mb(bytes);
     }
 
-    /** Ekranin altinda kalan kucuk veri satiri: bugun toplam ne kadar internet harcandi. */
-    private static TextView usageBar(final Activity a) {
-        final TextView t = new TextView(a);
-        t.setTextSize(11f);
-        t.setTextColor(Color.parseColor("#8FA0B5"));
-        t.setPadding(dp(a, 10), dp(a, 4), dp(a, 10), dp(a, 4));
-        t.setText(Lang.t(a, "usage_today") + human(Prefs.todayBytes(a)));
-        final Handler h = new Handler(Looper.getMainLooper());
-        final Runnable r = new Runnable() {
-            @Override public void run() {
-                if (!t.isAttachedToWindow()) return;
-                t.setText(Lang.t(a, "usage_today") + human(Prefs.todayBytes(a)));
-                h.postDelayed(this, 5000);
-            }
-        };
-        h.postDelayed(r, 5000);
-        return t;
+    /** v10.70: ekranin altinda TEK veri gostergesi (TV + radyo + toplam + grafik). */
+    private static android.view.View usageBar(final Activity a) {
+        return new UsageBar(a);
     }
 
     /**

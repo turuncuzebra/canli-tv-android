@@ -369,14 +369,10 @@ public class RadioPlayerActivity extends Activity {
         glass.addView(statusView);
 
         // v10.53: veri göstergesi radyo oynatıcıda da görünür.
-        dataView = new TextView(this);
-        dataView.setTextColor(Color.parseColor("#8FA0B5"));
-        dataView.setTextSize(9.5f);
-        dataView.setGravity(Gravity.CENTER);
-        dataView.setSingleLine(true);
-        dataView.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        dataView.setPadding(0, 0, 0, dp(2));
-        glass.addView(dataView);
+        // v10.70: kartin icindeki veri satiri KALDIRILDI. Ayni bilgi ekranin altindaki
+        // tek veri gostergesinde (UsageBar) grafikli olarak duruyor; iki yerde yazmak
+        // kalabalik yapiyordu ve kartin icinde yazilar sikisiyordu.
+        dataView = null;
         updateDataLine();
 
         // v10.62: önceki / oynat / sonraki düğmeleri büyük kartın İÇİNE alındı.

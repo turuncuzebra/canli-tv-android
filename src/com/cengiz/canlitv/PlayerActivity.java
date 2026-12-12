@@ -648,10 +648,20 @@ public class PlayerActivity extends android.app.Activity {
             String dataLine = "\n📺" + Net.mb(Prefs.todayTvBytes(PlayerActivity.this) + sessionBytes.get())
                     .replace(" MB", "")
                     + "  📻" + Net.mb(Prefs.todayRadioBytes(PlayerActivity.this)).replace(" MB", "")
-                    + "  = " + Net.mb(usedNow);
+                    + " = " + Net.mb(usedNow).replace(" MB", "");
             if (limNow > 0) {
                 int pctNow = (int) Math.min(999, Math.round(usedNow * 100.0 / (limNow * 1048576L)));
-                dataLine += "/" + limNow + " MB · %" + pctNow;
+                dataLine += "/" + limNow + " MB · %" + pctNow + " ";
+                // v10.71: renkli blok grafigi (yesil → sari → turuncu → kirmizi).
+                // Duz blok karakterleri bu cihazda tek cizgi gibi cikiyordu.
+                int filledNow = Math.max(usedNow > 0 ? 1 : 0,
+                        Math.min(4, Math.round(pctNow / 100f * 4)));
+                String dolu = pctNow < 60 ? "\uD83D\uDFE9"
+                        : pctNow < 85 ? "\uD83D\uDFE8"
+                        : pctNow < 100 ? "\uD83D\uDFE7"
+                        : "\uD83D\uDFE5";
+                // v10.71b: 4 blok — 5 blok sagdaki hoparlor simgesine değiyordu.
+                for (int i = 0; i < 4; i++) dataLine += (i < filledNow ? dolu : "\u2B1C");
             }
             clockBar.setText(s + dataLine);
             if (sessionBytes.get() > 2097152L) flushUsage();
