@@ -153,31 +153,12 @@ public class MainActivity extends android.app.Activity
                 }
             });
         }
+        // v10.67: Renk animasyonu kaldirildi. GlowTicker yaziyi kendi ciziyor:
+        // sabit dugme turuncusu (#FF7A18), arkasinda nefes alan neon hale.
+        // Eski animator her karede setTextColor + setShadowLayer cagiriyordu;
+        // bu, bitmap onbellegini bosa cikariyordu.
         if (brandTitle != null) {
-            // v10.46: alfa ile sönükleştirme YOK (yazı gri görünüyordu).
-            // Bunun yerine renk ışıldar: beyaz ↔ altın, arkada turuncu hale.
-            // v10.47: gerçek ışıldama — renk turuncu tonlarında dolaşır ve
-            // arkasındaki hale büyüyüp küçülür (sadece renk değişimi değil).
-            final android.animation.ArgbEvaluator ev = new android.animation.ArgbEvaluator();
-            // v10.59: renk YALNIZ turuncu ailesinde dolaşır (beyaza kaçmıyor) ve
-            // hale daha belirgin; böylece ışıldama ilk bakışta görülür.
-            final int c1 = Color.parseColor("#E86A00");   // koyu turuncu
-            final int c2 = Color.parseColor("#FFC46A");   // açık turuncu
-            android.animation.ValueAnimator glow =
-                    android.animation.ValueAnimator.ofFloat(0f, 1f);
-            glow.setDuration(900);
-            glow.setRepeatCount(android.animation.ValueAnimator.INFINITE);
-            glow.setRepeatMode(android.animation.ValueAnimator.REVERSE);
-            glow.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
-                @Override public void onAnimationUpdate(android.animation.ValueAnimator an) {
-                    float f = (Float) an.getAnimatedValue();
-                    brandTitle.setTextColor((Integer) ev.evaluate(f, c1, c2));
-                    // hale yarıçapı 3dp ↔ 12dp, rengi turuncu
-                    float r = dp(5) + (dp(10) * f);
-                    brandTitle.setShadowLayer(r, 0, 0, Color.parseColor("#CCFF8A00"));
-                }
-            });
-            glow.start();
+            brandTitle.setTextColor(Color.parseColor("#FF7A18"));
         }
         if (brandStop != null) {
             brandStop.setOnClickListener(new View.OnClickListener() {
@@ -1054,8 +1035,12 @@ public class MainActivity extends android.app.Activity
                 // v10.49: radyo çalmıyorken yazı KAYMAZ, sabit durur.
                 brandTitle.setSelected(false);
                 brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                if (!marka.equals(brandTitle.getText().toString())) {
-                    marka = I18n.t(this, "♪ umay canlı multi tv ve radyo ♫");
+                // v10.68: radyo kapalıyken yazı KISA ve ortadadır (taşmaz),
+                // yalnız uygulama logosu + slogan görünür.
+                String sabit = GlowTicker.LOGO + " "
+                        + I18n.t(this, "Umay Canlı Multi TV ve Radyo");
+                if (!sabit.equals(marka)) {
+                    marka = sabit;
                     brandTitle.setText(notes(marka));
                 }
                 if (brandStop != null) brandStop.setVisibility(View.GONE);
@@ -1066,9 +1051,13 @@ public class MainActivity extends android.app.Activity
             brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
             brandTitle.setSelected(true);
             // v10.62: istasyon adının HARFLERİ korunur (TRT Radyo büyük kalır).
-            // Yalnız kendi sloganımız küçük harf yazılır; emoji yok.
-            String txt = "♪ " + nm + " " + I18n.t(this, "çalıyor")
-                    + "  ·  " + I18n.t(this, "umay canlı multi tv ve radyo") + "  ♫";
+            // v10.66: şablon → ♪ TRT FM Radyo ♫ [logo] Umay Canlı Multi TV ve Radyo
+            String radyo = nm;
+            if (radyo.toLowerCase(java.util.Locale.ROOT).indexOf("radyo") < 0) {
+                radyo = nm + " " + I18n.t(this, "Radyo");
+            }
+            String txt = "\u266A " + radyo + " \u266B  "
+                    + GlowTicker.LOGO + " " + I18n.t(this, "umay canlı multi tv ve radyo");
             // Aynı yazı yeniden yazılırsa kayan yazı baştan başlıyordu ("bir anda geliyor").
             if (!txt.equals(marka)) {
                 marka = txt;
