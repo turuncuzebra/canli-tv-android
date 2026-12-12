@@ -100,13 +100,12 @@ final class MainHeader {
 
         // v10.44: başlık artık KAYAN YAZI. Radyo çalarken aynı satırda istasyon adı
         // ve "çalıyor" yazar; böylece ayrı bir "radyo çalıyor" şeridi gerekmez.
-        TextView title = new TextView(a);
+        // v10.65: kayan yazı kendi çizim sınıfında (GlowTicker) — notalar sırayla parlar.
+        TextView title = new GlowTicker(a);
         title.setText(I18n.t(a, "UMAY CANLI MULTI TV VE RADYO"));
         title.setTextColor(MainUi.TEXT);
         title.setTextSize(18);
         title.setSingleLine(true);
-        title.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
-        title.setMarqueeRepeatLimit(-1);
         title.setSelected(true);
         title.setFocusable(false);
         title.setGravity(Gravity.CENTER_VERTICAL);
