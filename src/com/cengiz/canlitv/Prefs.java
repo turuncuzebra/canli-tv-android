@@ -429,21 +429,25 @@ public class Prefs {
         return Math.max(0, old);
     }
 
-    /** Gunluk toplam (bayt); gun degisince sifirlanir. */
+    /**
+     * v10.72 — KULLANICI KURALI: sayaç kümülatiftir.
+     *
+     * <p>Eskiden gün değişince (gece 00:00) bu değerler 0 dönüyordu. Kullanıcı
+     * "gün geçse de TV/radyo toplamı kaybolmasın" dedi; ayrıca göstergeyi kapatıp
+     * açınca sayaç sıfırdan başlıyor gibi görünüyordu. Artık değerler yalnız
+     * kullanıcı sıfırlayınca (Ayarlar → verileri sıfırla) temizlenir.
+     */
     public static long todayBytes(Context c) {
-        if (!today().equals(sp(c).getString("day", ""))) return 0;
         return sp(c).getLong("dayBytes", 0);
     }
 
-    /** v10.45: bugün TV yayınlarının harcadığı veri (bayt). */
+    /** TV yayınlarının harcadığı veri (bayt) — kümülatif. */
     public static long todayTvBytes(Context c) {
-        if (!today().equals(sp(c).getString("day", ""))) return 0;
         return sp(c).getLong("dayTv", 0);
     }
 
-    /** v10.45: bugün radyonun harcadığı veri (bayt). */
+    /** Radyonun harcadığı veri (bayt) — kümülatif. */
     public static long todayRadioBytes(Context c) {
-        if (!today().equals(sp(c).getString("day", ""))) return 0;
         return sp(c).getLong("dayRadio", 0);
     }
 
@@ -459,10 +463,10 @@ public class Prefs {
         SharedPreferences.Editor e = sp(c).edit();
         e.putLong("use:" + url, usage(c, url) + bytes);
         e.putInt("useS:" + url, secs(c, url) + seconds);
-        boolean sameDay = today().equals(sp(c).getString("day", ""));
-        long t = sameDay ? sp(c).getLong("dayBytes", 0) : 0;
-        long tv = sameDay ? sp(c).getLong("dayTv", 0) : 0;
-        long rd = sameDay ? sp(c).getLong("dayRadio", 0) : 0;
+        // v10.72: KUMULATIF — gün değişse de toplam sıfırlanmaz.
+        long t = sp(c).getLong("dayBytes", 0);
+        long tv = sp(c).getLong("dayTv", 0);
+        long rd = sp(c).getLong("dayRadio", 0);
         e.putString("day", today());
         e.putLong("dayBytes", t + bytes);
         if (radio) e.putLong("dayRadio", rd + bytes);
@@ -514,7 +518,8 @@ public class Prefs {
     }
 
     public static void resetToday(Context c) {
-        sp(c).edit().putString("day", today()).putLong("dayBytes", 0).apply();
+        sp(c).edit().putString("day", today())
+                .putLong("dayBytes", 0).putLong("dayTv", 0).putLong("dayRadio", 0).apply();
     }
 
     public static void resetAllUsage(Context c) {
@@ -522,7 +527,8 @@ public class Prefs {
         for (String k : sp(c).getAll().keySet()) {
             if (k.startsWith("use:") || k.startsWith("useS:")) e.remove(k);
         }
-        e.putString("day", today()).putLong("dayBytes", 0).apply();
+        e.putString("day", today())
+                .putLong("dayBytes", 0).putLong("dayTv", 0).putLong("dayRadio", 0).apply();
     }
 
     /** Mobil veride onay: son onay zamani (1 saat gecerli). */

@@ -293,24 +293,9 @@ public class PlayerActivity extends android.app.Activity {
 
         // Çoklu ekran — v10.54: eski "▦" ızgara simgesi yerine ana ekrandaki
         // telefon + 3 pencere ikonu (MultiPaneIcon) çizilip düğmeye konur.
-        TextView multiBtn = barButton("", "Çoklu");
-        try {
-            // v10.55: emoji ikonlar 19dp yüksekliğinde; çizim de 19dp kutuya
-            // 2dp üst boşlukla konur ki aynı hizada dursun.
-            int box = dp(19);
-            int sz = dp(15);
-            MultiPaneIcon ic = new MultiPaneIcon(this);
-            ic.measure(android.view.View.MeasureSpec.makeMeasureSpec(sz, android.view.View.MeasureSpec.EXACTLY),
-                    android.view.View.MeasureSpec.makeMeasureSpec(sz, android.view.View.MeasureSpec.EXACTLY));
-            ic.layout(0, 0, sz, sz);
-            android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(
-                    box, box, android.graphics.Bitmap.Config.ARGB_8888);
-            android.graphics.Canvas cv = new android.graphics.Canvas(bmp);
-            cv.translate((box - sz) / 2f, dp(2));
-            ic.draw(cv);
-            multiBtn.setCompoundDrawablesWithIntrinsicBounds(null,
-                    new android.graphics.drawable.BitmapDrawable(getResources(), bmp), null, null);
-        } catch (Throwable ignored) { }
+        // v10.72: ozel cizim ikon (MultiPaneIcon) digerlerinden YUKARIDA duruyordu.
+        // Artik ayni yazili dugme: ikon boyu ve hizasi tum dugmelerle ayni.
+        TextView multiBtn = barButton("▦", "Çoklu");
         hint(multiBtn, "Çoklu ekran: 2-4 kanalı aynı anda izle");
         multiBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -1164,17 +1149,24 @@ public class PlayerActivity extends android.app.Activity {
     }
 
     // ---------- kayit ----------
+    /**
+     * v10.72: Kaydı DURDURMAK ana iş parçacığını kilitliyordu (ekran donuyordu).
+     * Dosya kapatma + muxer işi ayrı iş parçacığına taşındı; ekran donmuyor.
+     */
+    private void stopRecordingAsync() {
+        recButton.setTextColor(TEXT);
+        Toast.makeText(this, I18n.t(this, "Kayıt durduruluyor..."), Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try { if (streamRec.isRunning()) streamRec.stop(); } catch (Throwable ignored) { }
+                try { if (recorder.isRunning()) recorder.stop(); } catch (Throwable ignored) { }
+            }
+        }, "kayit-durdur").start();
+    }
+
     private void toggleRecording() {
-        if (streamRec.isRunning()) {
-            streamRec.stop();
-            recButton.setTextColor(TEXT);
-            Toast.makeText(this, I18n.t(this, "Kayıt durduruluyor..."), Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (recorder.isRunning()) {
-            recorder.stop();
-            recButton.setTextColor(TEXT);
-            Toast.makeText(this, I18n.t(this, "Kayıt durduruluyor..."), Toast.LENGTH_SHORT).show();
+        if (streamRec.isRunning() || recorder.isRunning()) {
+            stopRecordingAsync();
             return;
         }
         Channel c = list.get(index);
@@ -1262,7 +1254,7 @@ public class PlayerActivity extends android.app.Activity {
         counter.setText((index + 1) + "/" + list.size());
         favButton.setTextColor(Prefs.favs(this).contains(c.url) ? Color.parseColor("#FFC107") : MUTED);
         updateQualityLabel();
-        if (recorder.isRunning()) { recorder.stop(); recButton.setTextColor(TEXT); }
+        if (recorder.isRunning()) stopRecordingAsync();
         Prefs.addRecent(this, c.url);
         Prefs.setLastIndex(this, index);
         play();
@@ -1984,7 +1976,7 @@ public class PlayerActivity extends android.app.Activity {
         android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(
                 icon + "\n" + label);
         // 9.76: üst bar ikonları çok küçüktü (9sp yazı / 1.6× ikon).
-        sb.setSpan(new android.text.style.RelativeSizeSpan(2.2f), 0, icon.length(),
+        sb.setSpan(new android.text.style.RelativeSizeSpan(2.05f), 0, icon.length(),
                 android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         t.setText(sb);
     }
@@ -1994,7 +1986,7 @@ public class PlayerActivity extends android.app.Activity {
         TextView t = new TextView(this);
         t.setTextColor(TEXT);
         // v10.11: 56dp'lik kutuya etiket tek satırda sığsın ("Sadece ses"/"Audio only").
-        t.setTextSize(9);
+        t.setTextSize(9.5f);
         t.setGravity(Gravity.CENTER);
         setBarText(t, icon, I18n.t(this, label));   // v10.05: alt bar etiketi 8 dilde
         GradientDrawable d = new GradientDrawable();
@@ -2004,7 +1996,7 @@ public class PlayerActivity extends android.app.Activity {
         t.setPadding(dp(2), dp(6), dp(2), dp(4));
         // v10.11: 68dp × 9 düğme 411dp'lik telefonda sığmıyordu (PiP/Kilit/Ses ekran
         // dışında kalıyor, kimse kaydırmayı fark etmiyordu). 56dp ile 7 düğme görünüyor.
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(56), dp(62));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(58), dp(66));
         lp.setMargins(dp(2), 0, dp(2), 0);
         t.setLayoutParams(lp);
         return t;
