@@ -146,6 +146,8 @@ public class RadioActivity extends Activity {
         country.setLayoutParams(clp);
         country.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
+                Toast.makeText(RadioActivity.this, I18n.t(RadioActivity.this, "Ülke seç"),
+                        Toast.LENGTH_SHORT).show();
                 startActivity(new android.content.Intent(RadioActivity.this, CountryActivity.class));
             }
         });
@@ -177,7 +179,13 @@ public class RadioActivity extends Activity {
         blp.setMargins(dp(6), 0, 0, 0);
         back.setLayoutParams(blp);
         back.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
+            @Override public void onClick(View v) {
+                // v10.64: radyonun arka planda çalmaya devam ettiği yazılır.
+                Toast.makeText(RadioActivity.this,
+                        I18n.t(RadioActivity.this, "Geri · radyo çalmaya devam eder"),
+                        Toast.LENGTH_SHORT).show();
+                finish();
+            }
         });
         card.addView(back);
         root.addView(card);
@@ -347,6 +355,8 @@ public class RadioActivity extends Activity {
                     showHidden = "🗑 Gizlenenler".equals(c);
                     buildChips();
                     refresh();
+                    // v10.64: seçilen çip adı ekranda yazar.
+                    Toast.makeText(RadioActivity.this, c, Toast.LENGTH_SHORT).show();
                 }
             });
             chipsRow.addView(box);

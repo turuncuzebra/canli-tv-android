@@ -1229,7 +1229,7 @@ public class SettingsActivity extends Activity {
 
     /** Satırı ekler ve sağdaki değer TextView'ini döndürür (onResume'da tazelemek için). */
     private TextView row(String icon, String title, String desc, String value,
-                     View.OnClickListener click) {
+                     final View.OnClickListener click) {
         // v10.04 (Paket C-2): görünen metinler tek noktadan çevrilir
         title = de(title);
         desc = de(desc);
@@ -1284,7 +1284,17 @@ public class SettingsActivity extends Activity {
         v.setMaxWidth(dp(120));
         row.addView(v);
 
-        if (click != null) row.setOnClickListener(click);
+        if (click != null) {
+            // v10.64: kullanıcı kuralı — her işlemde kısa bilgi mesajı.
+            // Dokunulan satırın adı ekranda görünür, sonra işlem çalışır.
+            final String ad = title;
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Toast.makeText(SettingsActivity.this, ad, Toast.LENGTH_SHORT).show();
+                    click.onClick(v);
+                }
+            });
+        }
         body.addView(row, marginBottom(6));
         return v;
     }

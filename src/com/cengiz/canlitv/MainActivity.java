@@ -479,6 +479,7 @@ public class MainActivity extends android.app.Activity
         };
         for (int i = 0; i < cats.size(); i++) {
             final String c = cats.get(i);
+            final String sekme = tabLabels[i];
             LinearLayout box = tabBox(tabIcons[i], tabLabels[i], null);
             box.setTag(c);
             box.setOnClickListener(new View.OnClickListener() {
@@ -488,6 +489,8 @@ public class MainActivity extends android.app.Activity
                     edit.clear();
                     styleChips();
                     refresh();
+                    // v10.64: hangi sekme açıldığı ekranda yazar.
+                    Toast.makeText(MainActivity.this, sekme, Toast.LENGTH_SHORT).show();
                 }
             });
             box.setLayoutParams(slot(i));
@@ -503,6 +506,10 @@ public class MainActivity extends android.app.Activity
                     @Override public void run() {
                         if (qualityBtn != null) qualityBtn.setText(shortQuality());
                         updateDataBar();
+                        // v10.64: seçilen kalite ekranda yazar.
+                        Toast.makeText(MainActivity.this,
+                                I18n.t(MainActivity.this, "Kalite") + ": " + shortQuality(),
+                                Toast.LENGTH_SHORT).show();
                     }
                 });
             }
