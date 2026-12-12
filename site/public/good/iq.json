@@ -1,1 +1,176 @@
-{"cc":"iq","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"ABNsat","group":"Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abnsat.m3u8","rights":"public"},{"name":"Al Iraqia","group":"General","logo":"","url":"https://imn-live.esite-lab.com/hls/iraqia-general.m3u8","rights":"public"},{"name":"Al Iraqia Kurdish","group":"Undefined","logo":"","url":"https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8","rights":"public"},{"name":"Al Iraqia News","group":"News","logo":"","url":"https://imn-live.esite-lab.com/hls/iraqia-news.m3u8","rights":"public"},{"name":"Al Iraqia Sport","group":"Sports","logo":"","url":"https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8","rights":"public"},{"name":"Al Janoub TV","group":"News","logo":"","url":"https://live.alissahost.net/hls/test.m3u8","rights":"public"},{"name":"Al Rasheed TV (1080p) [Not 24/7]","group":"General","logo":"","url":"https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8","rights":"public"},{"name":"Al Sharqiya News","group":"News","logo":"","url":"https://indexforce.com/newshighres/mystream/playlist.m3u8","rights":"public"},{"name":"Al-Jawadain TV (1080p) [Not 24/7]","group":"Religious","logo":"","url":"https://live.aljawadain.org/live/aljawadaintv/playlist.m3u8","rights":"public"},{"name":"Alabbassia TV","group":"Religious","logo":"","url":"https://stream.alabbassia.com/live/alabbassia/index.m3u8","rights":"public"},{"name":"Alawla TV","group":"General","logo":"","url":"https://live.alawla.tv/hls/stream.m3u8","rights":"public"},{"name":"Alghadeer TV","group":"News","logo":"","url":"https://sd343444.vodu.store:3356/live/Alghadeer/index.m3u8","rights":"public"},{"name":"Alquran","group":"Religious","logo":"","url":"https://ktvlive.online/stream/hls/ch1.m3u8","rights":"public"},{"name":"Amozhgary TV","group":"Religious","logo":"","url":"https://app-live.org/live/3268334b/index.m3u8","rights":"public"},{"name":"AVA Family","group":"Family","logo":"","url":"https://familyhls.avatv.live/hls/stream.m3u8","rights":"public"},{"name":"Avar TV","group":"Undefined","logo":"","url":"https://avr.host247.net/live/AvarTv/playlist.m3u8","rights":"public"},{"name":"BeitolAbbas TV Channel","group":"Religious","logo":"","url":"https://live.beitolabbas.tv/live/beitolabbastv.m3u8","rights":"public"},{"name":"Channel8","group":"News","logo":"","url":"https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8","rights":"public"},{"name":"Dijlah TV","group":"News","logo":"","url":"https://ghaasiflu.online/Dijlah/index.m3u8","rights":"public"},{"name":"EmanTv","group":"Family","logo":"","url":"https://avr.host247.net/live/emantv/playlist.m3u8","rights":"public"},{"name":"FarmodaTV","group":"Religious","logo":"","url":"https://avr.host247.net/live/FarmodaTV/playlist.m3u8","rights":"public"},{"name":"I News","group":"News","logo":"","url":"https://live.i-news.tv/hls/stream.m3u8","rights":"public"},{"name":"Ishtar TV SD","group":"Culture;Music;Religious","logo":"","url":"https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8","rights":"public"},{"name":"Karbala Documentary","group":"Documentary;Religious","logo":"","url":"https://ktvlive.online/stream/hls/ch3.m3u8","rights":"public"},{"name":"Kurd Channel","group":"Undefined","logo":"","url":"https://kurdchhls.wns.live/hls/stream.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "iq",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "ABNsat",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abnsat.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Iraqia",
+   "group": "General",
+   "logo": "",
+   "url": "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Iraqia Kurdish",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Iraqia News",
+   "group": "News",
+   "logo": "",
+   "url": "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Iraqia Sport",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Rasheed TV (1080p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Sharqiya News",
+   "group": "News",
+   "logo": "",
+   "url": "https://indexforce.com/newshighres/mystream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al-Jawadain TV (1080p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://live.aljawadain.org/live/aljawadaintv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alabbassia TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://stream.alabbassia.com/live/alabbassia/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alawla TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.alawla.tv/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alghadeer TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://sd343444.vodu.store:3356/live/Alghadeer/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alquran",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://ktvlive.online/stream/hls/ch1.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Amozhgary TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://app-live.org/live/3268334b/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "AVA Family",
+   "group": "Family",
+   "logo": "",
+   "url": "https://familyhls.avatv.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Avar TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://avr.host247.net/live/AvarTv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BeitolAbbas TV Channel",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://live.beitolabbas.tv/live/beitolabbastv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Channel8",
+   "group": "News",
+   "logo": "",
+   "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dijlah TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://ghaasiflu.online/Dijlah/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EmanTv",
+   "group": "Family",
+   "logo": "",
+   "url": "https://avr.host247.net/live/emantv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FarmodaTV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://avr.host247.net/live/FarmodaTV/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "I News",
+   "group": "News",
+   "logo": "",
+   "url": "https://live.i-news.tv/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Ishtar TV SD",
+   "group": "Culture;Music;Religious",
+   "logo": "",
+   "url": "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Karbala Documentary",
+   "group": "Documentary;Religious",
+   "logo": "",
+   "url": "https://ktvlive.online/stream/hls/ch3.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Kurd Channel",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://kurdchhls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

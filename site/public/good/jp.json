@@ -1,1 +1,99 @@
-{"cc":"jp","updated":"2026-12-11T00:00:00Z","checked":13,"items":[{"name":"CGNTV Japan","group":"Religious","logo":"","url":"https://d2p4mrcwl6ly4.cloudfront.net/out/v1/8d50f69fdbbf411a8d302743e4263716/CGNWebLiveJP.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"GSTV","group":"Shop","logo":"","url":"https://japaneast.av.mk.io/mediakindcdn-mediakind/ca01a143-f823-4432-b670-c22ff9643ce4/index.qfm/manifest(format=m3u8-cmaf)","rights":"public"},{"name":"MNB World","group":"General","logo":"","url":"https://cdn4.skygo.mn/live/disk1/MNB_World/DASH-FTA/MNB_World.mpd","rights":"public"},{"name":"QVC","group":"Shop","logo":"","url":"https://d1flvb4iqlercm.cloudfront.net/live/live_1080p_2nd.m3u8","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"Sakuranbo TV","group":"General","logo":"","url":"https://tv-stream-test.daydreamer-json.cc/stream/bd2dd29080c36c9b01338d329156febe/master.m3u8","rights":"public"},{"name":"Shop Channel (1080p) [Not 24/7]","group":"Shop","logo":"","url":"https://stream3.shopch.jp/HLS/master.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"},{"name":"TV-U Yamagata","group":"General","logo":"","url":"https://tv-stream-test.daydreamer-json.cc/stream/1668b5a43560598b385ccf33fd2d5f43/master.m3u8","rights":"public"},{"name":"Weathernews","group":"Weather","logo":"","url":"https://rch01e-alive-hls.akamaized.net/38fb45b25cdb05a1/out/v1/4e907bfabc684a1dae10df8431a84d21/index.m3u8","rights":"public"},{"name":"YTS Yamagata TV","group":"General","logo":"","url":"https://tv-stream-test.daydreamer-json.cc/stream/407fd00ebd2a059c9cd1ea3fa7156097/master.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "jp",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "CGNTV Japan",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://d2p4mrcwl6ly4.cloudfront.net/out/v1/8d50f69fdbbf411a8d302743e4263716/CGNWebLiveJP.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "GSTV",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://japaneast.av.mk.io/mediakindcdn-mediakind/ca01a143-f823-4432-b670-c22ff9643ce4/index.qfm/manifest(format=m3u8-cmaf)",
+   "rights": "public"
+  },
+  {
+   "name": "MNB World",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn4.skygo.mn/live/disk1/MNB_World/DASH-FTA/MNB_World.mpd",
+   "rights": "public"
+  },
+  {
+   "name": "QVC",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://d1flvb4iqlercm.cloudfront.net/live/live_1080p_2nd.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sakuranbo TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv-stream-test.daydreamer-json.cc/stream/bd2dd29080c36c9b01338d329156febe/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Shop Channel (1080p) [Not 24/7]",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://stream3.shopch.jp/HLS/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV-U Yamagata",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv-stream-test.daydreamer-json.cc/stream/1668b5a43560598b385ccf33fd2d5f43/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Weathernews",
+   "group": "Weather",
+   "logo": "",
+   "url": "https://rch01e-alive-hls.akamaized.net/38fb45b25cdb05a1/out/v1/4e907bfabc684a1dae10df8431a84d21/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "YTS Yamagata TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv-stream-test.daydreamer-json.cc/stream/407fd00ebd2a059c9cd1ea3fa7156097/master.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

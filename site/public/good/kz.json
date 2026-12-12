@@ -1,1 +1,92 @@
-{"cc":"kz","updated":"2026-12-11T00:00:00Z","checked":13,"items":[{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Jibek Joly HD","group":"General","logo":"","url":"https://stream.qazcdn.net/ex6r514/jjtv/playlist.m3u8","rights":"public"},{"name":"MTRK","group":"General","logo":"","url":"https://tvcdn01.esilnet.kz/tv/mtrk/index.m3u8","rights":"public"},{"name":"Novoe televidenie","group":"General","logo":"","url":"https://live.zhanafm.kz:8181/memfs/fd715789-382f-4ec6-b4ba-d8e2fde59c7b.m3u8","rights":"public"},{"name":"Qazaqstan","group":"General","logo":"","url":"https://vs137.vcdn.biz/6aa0d03eb8d337c5a12c8275477af53a_megogo/live/hls/b/700_2490_4000/u_sid/0/o/229009131/rsid/15fbd560-a86a-45ca-8058-baf9f5f61c8e/u_uid/0/u_vod/0/u_device/cms_webandroid/u_devicekey/_site_mobile/lip/45.80.208.174*asn/u_srvc/84416/u_did/web_MjE7M10AtBKsWN3CHzhzNBgiG7LkULPx/type.live/chunklist-sid8840242905769027046-b4000000.m3u8","rights":"public"},{"name":"Qazaqstan International","group":"General","logo":"","url":"https://stream8.cinerama.uz/1431/tracks-v1a1/mono.m3u8","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"Rika TV","group":"General","logo":"","url":"https://live-rikatv.cdnvideo.ru/rikatv/rikatv_tcode.sdp/playlist.m3u8","rights":"public"},{"name":"Silk Way","group":"General","logo":"","url":"https://hlspackager.akamaized.net/live/DB/SILKWAY/SILKWAY/SILKWAY.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"TDK 42","group":"Undefined","logo":"","url":"https://live-tdk42kz.cdnvideo.ru/tdk42kz/tdk42kz_720.smil/playlist.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"},{"name":"Ulytau","group":"General","logo":"","url":"https://ulytau.tv/hls/master.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "kz",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Jibek Joly HD",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.qazcdn.net/ex6r514/jjtv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Novoe televidenie",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.zhanafm.kz:8181/memfs/fd715789-382f-4ec6-b4ba-d8e2fde59c7b.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Qazaqstan International",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream8.cinerama.uz/1431/tracks-v1a1/mono.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Rika TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://live-rikatv.cdnvideo.ru/rikatv/rikatv_tcode.sdp/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Silk Way",
+   "group": "General",
+   "logo": "",
+   "url": "https://hlspackager.akamaized.net/live/DB/SILKWAY/SILKWAY/SILKWAY.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Ulytau",
+   "group": "General",
+   "logo": "",
+   "url": "https://ulytau.tv/hls/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "MTRK",
+   "group": "General",
+   "logo": "",
+   "url": "https://tvcdn01.esilnet.kz/tv/mtrk/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TDK 42",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://live-tdk42kz.cdnvideo.ru/tdk42kz/tdk42kz_720.smil/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

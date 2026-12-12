@@ -1,1 +1,85 @@
-{"cc":"qa","updated":"2026-12-11T00:00:00Z","checked":11,"items":[{"name":"Al Maaref TV","group":"Religious","logo":"","url":"https://bucharest.zeuscdn724.com/lb0/CH-AL-MA/index.m3u8","rights":"public"},{"name":"Al Rayyan Old TV","group":"General","logo":"","url":"https://alrayyancdn.vidgyor.com/pub-nooldraybinbdh/liveabr/playlist_dvr.m3u8","rights":"public"},{"name":"Al Rayyan TV","group":"General","logo":"","url":"https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Qatar Television","group":"General","logo":"","url":"https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8","rights":"public"},{"name":"Qatar Television 2","group":"General","logo":"","url":"https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8","rights":"public"},{"name":"Qatar TV The Holy Quran","group":"Religious","logo":"","url":"https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "qa",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Al Maaref TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://bucharest.zeuscdn724.com/lb0/CH-AL-MA/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Rayyan Old TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://alrayyancdn.vidgyor.com/pub-nooldraybinbdh/liveabr/playlist_dvr.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Rayyan TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Qatar Television",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Qatar Television 2",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Qatar TV The Holy Quran",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

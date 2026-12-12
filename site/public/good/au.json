@@ -1,1 +1,141 @@
-{"cc":"au","updated":"2026-12-11T00:00:00Z","checked":19,"items":[{"name":"10 Bold","group":"Lifestyle;Relax","logo":"","url":"https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com/out/v1/55cdf73af7894775ba6de8f57482b66a/CMAF_HLS/index.m3u8","rights":"public"},{"name":"Adventure Earth","group":"Documentary","logo":"","url":"https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8","rights":"public"},{"name":"Angel TV Australia","group":"Religious","logo":"","url":"https://janya-digimix.akamaized.net/vglive-sk-310787/australia/ngrp:angelaustralia_all/playlist.m3u8","rights":"public"},{"name":"Bloomberg TV Australia","group":"Business","logo":"","url":"https://bloomberg.com/media-manifest/streams/aus.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"C31 Melbourne","group":"General","logo":"","url":"https://d1k6kax80wecy5.cloudfront.net/RLnAKY/index.m3u8","rights":"public"},{"name":"Cricket Gold","group":"Sports","logo":"","url":"https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b2048bb8-1686-4432-aa50-647245383e0c/manifest.m3u8","rights":"public"},{"name":"Euronews French","group":"News","logo":"","url":"https://2f6c5bf4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0ZyYW5jYWlzX0hMUw/playlist.m3u8","rights":"public"},{"name":"Horse & Country TV","group":"Outdoor","logo":"","url":"https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8","rights":"public"},{"name":"Kordia TV","group":"Undefined","logo":"","url":"https://ptvlive.kordia.net.nz/out/v1/3fc2254c865a457c8d7fbbce227a2aae/index.m3u8","rights":"public"},{"name":"Mediaset Italia Australia","group":"General","logo":"","url":"https://d3k8wzt41aflvx.cloudfront.net/Mediaset_AU/Live.m3u8","rights":"public"},{"name":"Mission Asia","group":"Religious","logo":"","url":"https://livecdn.live247stream.com/missionasia/tv/playlist.m3u8","rights":"public"},{"name":"MovieSphere AU","group":"Movies","logo":"","url":"https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8","rights":"public"},{"name":"NatureTime AU","group":"Documentary","logo":"","url":"https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8","rights":"public"},{"name":"News24","group":"News","logo":"","url":"https://skynewsau-live-premium.akamaized.net/hls/live/2105299/skynews/live.m3u8","rights":"public"},{"name":"News24 Weather","group":"Weather","logo":"","url":"https://skynewsau-live-premium.akamaized.net/hls/live/2105305/skynewsweather/live_540p.m3u8","rights":"public"},{"name":"News24 World","group":"News","logo":"","url":"https://skynewsau-live-premium.akamaized.net/hls/live/2105306/skynewsextra/live_540p.m3u8","rights":"public"},{"name":"PBC Tapesh TV","group":"General","logo":"","url":"https://iptv.tapesh.tv/tapesh/playlist.m3u8","rights":"public"},{"name":"Rai Italia Australia","group":"Undefined","logo":"","url":"https://d3k8wzt41aflvx.cloudfront.net/RAIHD/Live.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "au",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "10 Bold",
+   "group": "Lifestyle;Relax",
+   "logo": "",
+   "url": "https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com/out/v1/55cdf73af7894775ba6de8f57482b66a/CMAF_HLS/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Adventure Earth",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Angel TV Australia",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://janya-digimix.akamaized.net/vglive-sk-310787/australia/ngrp:angelaustralia_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bloomberg TV Australia",
+   "group": "Business",
+   "logo": "",
+   "url": "https://bloomberg.com/media-manifest/streams/aus.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "C31 Melbourne",
+   "group": "General",
+   "logo": "",
+   "url": "https://d1k6kax80wecy5.cloudfront.net/RLnAKY/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cricket Gold",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b2048bb8-1686-4432-aa50-647245383e0c/manifest.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Euronews French",
+   "group": "News",
+   "logo": "",
+   "url": "https://2f6c5bf4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0ZyYW5jYWlzX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Horse & Country TV",
+   "group": "Outdoor",
+   "logo": "",
+   "url": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Kordia TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://ptvlive.kordia.net.nz/out/v1/3fc2254c865a457c8d7fbbce227a2aae/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Mediaset Italia Australia",
+   "group": "General",
+   "logo": "",
+   "url": "https://d3k8wzt41aflvx.cloudfront.net/Mediaset_AU/Live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Mission Asia",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://livecdn.live247stream.com/missionasia/tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "MovieSphere AU",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "NatureTime AU",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "News24",
+   "group": "News",
+   "logo": "",
+   "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105299/skynews/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "News24 Weather",
+   "group": "Weather",
+   "logo": "",
+   "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105305/skynewsweather/live_540p.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "News24 World",
+   "group": "News",
+   "logo": "",
+   "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105306/skynewsextra/live_540p.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "PBC Tapesh TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://iptv.tapesh.tv/tapesh/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Rai Italia Australia",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://d3k8wzt41aflvx.cloudfront.net/RAIHD/Live.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

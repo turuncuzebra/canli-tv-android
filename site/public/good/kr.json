@@ -1,1 +1,183 @@
-{"cc":"kr","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"ABN","group":"General","logo":"","url":"https://vod2.abn.co.kr/IPHONE/abn.m3u8","rights":"public"},{"name":"Arirang TV HD","group":"General;News","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=111","rights":"public"},{"name":"BTN TV","group":"Religious","logo":"","url":"https://btn.nowcdn.co.kr/btn/btnlive2m/playlist.m3u8","rights":"public"},{"name":"CJ OnStyle","group":"Shop","logo":"","url":"https://live-ch1.cjonstyle.net/cjmalllive/stream2/playlist.m3u8","rights":"public"},{"name":"CJ OnStyle+","group":"Shop","logo":"","url":"https://live-ch2.cjonstyle.net/cjosplus/live2/playlist.m3u8","rights":"public"},{"name":"EBS 1TV (400p) [Not 24/7]","group":"Education","logo":"","url":"https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8","rights":"public"},{"name":"EBS 2TV (400p) [Not 24/7]","group":"Education","logo":"","url":"https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/playlist.m3u8","rights":"public"},{"name":"EBS English (400p) [Not 24/7]","group":"Education","logo":"","url":"https://ebsonair.ebs.co.kr/plus3familypc/familypc1m/playlist.m3u8","rights":"public"},{"name":"EBS Plus 1","group":"Education","logo":"","url":"https://ebsonair.ebs.co.kr/plus1familypc/familypc1m/playlist.m3u8","rights":"public"},{"name":"EBS Plus 2","group":"Education","logo":"","url":"https://ebsonair.ebs.co.kr/plus2familypc/familypc1m/playlist.m3u8","rights":"public"},{"name":"FGTV","group":"Religious","logo":"","url":"https://fgtvlive.fgtv.com/smil:fgtv.smil/playlist.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Gongyoung Home Shopping","group":"Shop","logo":"","url":"https://etv.publichs.com/live5.stream/playlist.m3u8","rights":"public"},{"name":"GS My Shop","group":"Shop","logo":"","url":"https://gstv-myshop.gsshop.com/myshop_hd/myshop_hd.stream/playlist.m3u8","rights":"public"},{"name":"GS Shop","group":"Shop","logo":"","url":"https://gstv-gsshop.gsshop.com/gsshop_hd/gsshop_hd.stream/playlist.m3u8","rights":"public"},{"name":"Gugak TV","group":"Music","logo":"","url":"https://mgugaklive.nowcdn.co.kr/gugakvideo/gugakvideo.stream/playlist.m3u8","rights":"public"},{"name":"HLAJ-DTV (352p) [Not 24/7]","group":"General","logo":"","url":"https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8","rights":"public"},{"name":"HLAN-DTV (480p) [Not 24/7]","group":"General","logo":"","url":"https://stream.chmbc.co.kr/TV/myStream/playlist.m3u8","rights":"public"},{"name":"HLAT-DTV (1080p) [Not 24/7]","group":"General","logo":"","url":"https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8","rights":"public"},{"name":"HLCQ-DTV (720p) [Not 24/7]","group":"General","logo":"","url":"https://ns1.tjmbc.co.kr/live/myStream.sdp/playlist.m3u8","rights":"public"},{"name":"HLCT-DTV (480p) [Not 24/7]","group":"General","logo":"","url":"https://5ee1ec6f32118.streamlock.net/live/livetv/playlist.m3u8","rights":"public"},{"name":"HLDH-DTV (1080p) [Not 24/7]","group":"General","logo":"","url":"https://vod.ikbc.co.kr/KBCTV/tv/playlist.m3u8","rights":"public"},{"name":"HLDP-DTV (540p) [Not 24/7]","group":"General","logo":"","url":"https://stream.ubc.co.kr/hls/ubctvstream/index.m3u8","rights":"public"},{"name":"Home & Shopping","group":"Shop","logo":"","url":"https://s28.qtcdn.co.kr/media/liveM3U8/idx/518045142/enc/1860408350/playlist.m3u8","rights":"public"},{"name":"Hyundai Home Shopping","group":"Shop","logo":"","url":"https://livejj.hyundaihmall.com:8443/live/ngrp:hmall.stream_pc/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "kr",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "ABN",
+   "group": "General",
+   "logo": "",
+   "url": "https://vod2.abn.co.kr/IPHONE/abn.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTN TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://btn.nowcdn.co.kr/btn/btnlive2m/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "CJ OnStyle",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://live-ch1.cjonstyle.net/cjmalllive/stream2/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "CJ OnStyle+",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://live-ch2.cjonstyle.net/cjosplus/live2/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EBS 1TV (400p) [Not 24/7]",
+   "group": "Education",
+   "logo": "",
+   "url": "https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EBS 2TV (400p) [Not 24/7]",
+   "group": "Education",
+   "logo": "",
+   "url": "https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EBS English (400p) [Not 24/7]",
+   "group": "Education",
+   "logo": "",
+   "url": "https://ebsonair.ebs.co.kr/plus3familypc/familypc1m/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EBS Plus 1",
+   "group": "Education",
+   "logo": "",
+   "url": "https://ebsonair.ebs.co.kr/plus1familypc/familypc1m/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EBS Plus 2",
+   "group": "Education",
+   "logo": "",
+   "url": "https://ebsonair.ebs.co.kr/plus2familypc/familypc1m/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FGTV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://fgtvlive.fgtv.com/smil:fgtv.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Gongyoung Home Shopping",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://etv.publichs.com/live5.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "GS My Shop",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://gstv-myshop.gsshop.com/myshop_hd/myshop_hd.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "GS Shop",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://gstv-gsshop.gsshop.com/gsshop_hd/gsshop_hd.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Gugak TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://mgugaklive.nowcdn.co.kr/gugakvideo/gugakvideo.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "HLAJ-DTV (352p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "HLAN-DTV (480p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.chmbc.co.kr/TV/myStream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "HLAT-DTV (1080p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "HLCQ-DTV (720p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://ns1.tjmbc.co.kr/live/myStream.sdp/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "HLCT-DTV (480p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://5ee1ec6f32118.streamlock.net/live/livetv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "HLDH-DTV (1080p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://vod.ikbc.co.kr/KBCTV/tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "HLDP-DTV (540p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.ubc.co.kr/hls/ubctvstream/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Home & Shopping",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://s28.qtcdn.co.kr/media/liveM3U8/idx/518045142/enc/1860408350/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hyundai Home Shopping",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://livejj.hyundaihmall.com:8443/live/ngrp:hmall.stream_pc/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Arirang TV HD",
+   "group": "General;News",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=111",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

@@ -1,1 +1,170 @@
-{"cc":"ar","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"24/7 Canal de Noticias","group":"News","logo":"","url":"https://panel.host-live.com:19360/cn247tv/cn247tv.m3u8","rights":"public"},{"name":"5tv","group":"General","logo":"","url":"https://617c5175c970b.streamlock.net:4444/tvcinco/live1/playlist.m3u8","rights":"public"},{"name":"ABTV Bariloche","group":"General","logo":"","url":"https://videostream.shockmedia.com.ar/hls/abtvbariloche/abtvbariloche.m3u8","rights":"public"},{"name":"Aire de Santa Fe","group":"General","logo":"","url":"https://mdstrm.com/live-stream-playlist/6931a0eb06778645348008e0.m3u8","rights":"public"},{"name":"AlternaTV (720p) [Not 24/7]","group":"Culture;Documentary;Entertainment;General;Movies;Music","logo":"","url":"https://tv.alterna.ar/stream/hls/live.m3u8","rights":"public"},{"name":"America TV","group":"General","logo":"","url":"https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8","rights":"public"},{"name":"Argentinisima Satelital","group":"General","logo":"","url":"https://stream1.sersat.com/hls/argentinisima.m3u8","rights":"public"},{"name":"Azahares Radiovisual Multimedia","group":"Music","logo":"","url":"https://streamyes.alsolnet.com/azaharesfm/live/playlist.m3u8","rights":"public"},{"name":"Beats Radio","group":"Music","logo":"","url":"https://videostream.shockmedia.com.ar:19360/beatsradio/beatsradio.m3u8","rights":"public"},{"name":"BVC","group":"Undefined","logo":"","url":"https://vivo.solumedia.com:19360/bvnet/bvnet.m3u8","rights":"public"},{"name":"Cable Imagen Armstrong (540p) [Not 24/7]","group":"Undefined","logo":"","url":"https://stream.arcast.com.ar/casse/casse/playlist.m3u8","rights":"public"},{"name":"Cadena103.TV","group":"Undefined","logo":"","url":"https://streamlov.alsolnet.com/cadena103/live/playlist.m3u8","rights":"public"},{"name":"Canal 10 Goya","group":"General","logo":"","url":"https://tv.streamcasthd.com:3637/live/canal10goyalive.m3u8","rights":"public"},{"name":"Canal 10 Mar del Plata","group":"Entertainment","logo":"","url":"https://g1.mc-hor.transport.edge-access.net/a12/ngrp:canal10mdq-100044_all/Playlist.m3u8?sense=true","rights":"public"},{"name":"Canal 11 de la Costa","group":"Undefined","logo":"","url":"https://vivo.solumedia.com:19360/dadaproductora/dadaproductora.m3u8","rights":"public"},{"name":"Canal 11 Machagai","group":"Undefined","logo":"","url":"https://srv2.zcast.com.br/machagay/machagay/playlist.m3u8","rights":"public"},{"name":"Canal 12 Venado Tuerto","group":"General","logo":"","url":"https://nd106.republicaservers.com:4433/hls/diegologonitv/index.m3u8","rights":"public"},{"name":"Canal 12 Web","group":"Undefined","logo":"","url":"https://nd106.republicaservers.com:4433/c7827.mp4","rights":"public"},{"name":"Canal 13 Jujuy","group":"Religious","logo":"","url":"https://genexservicios.com:19360/canal13jujuy/canal13jujuy.m3u8","rights":"public"},{"name":"Canal 2 Gualeguay","group":"General","logo":"","url":"https://stream.arcast.net:4443/gualeguay/gualeguay/playlist.m3u8","rights":"public"},{"name":"Canal 2 Mar del Plata","group":"General","logo":"","url":"https://tv.streamcasthd.com:3641/live/canal2mdplive.m3u8","rights":"public"},{"name":"Canal 2 Misiones","group":"Undefined","logo":"","url":"https://nd106.republicaservers.com:4433/hls/canal2misioness/index.m3u8","rights":"public"},{"name":"Canal 2 NexTV Rafaela","group":"General","logo":"","url":"https://edge.enhdtv.com/nexthd/index.m3u8","rights":"public"},{"name":"Canal 20 Villa Maria","group":"Undefined","logo":"","url":"https://stmvideo3.livecastv.com/canal20/canal20/playlist.m3u8","rights":"public"},{"name":"Canal 21 TV","group":"Undefined","logo":"","url":"https://iptv.ixfo.com.ar:30443/c21tv/hd/c21tv/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "ar",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "24/7 Canal de Noticias",
+   "group": "News",
+   "logo": "",
+   "url": "https://panel.host-live.com:19360/cn247tv/cn247tv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "5tv",
+   "group": "General",
+   "logo": "",
+   "url": "https://617c5175c970b.streamlock.net:4444/tvcinco/live1/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABTV Bariloche",
+   "group": "General",
+   "logo": "",
+   "url": "https://videostream.shockmedia.com.ar/hls/abtvbariloche/abtvbariloche.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aire de Santa Fe",
+   "group": "General",
+   "logo": "",
+   "url": "https://mdstrm.com/live-stream-playlist/6931a0eb06778645348008e0.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "AlternaTV (720p) [Not 24/7]",
+   "group": "Culture;Documentary;Entertainment;General;Movies;Music",
+   "logo": "",
+   "url": "https://tv.alterna.ar/web/live.m3u8",
+   "rights": "public",
+   "tamir": "https://tv.alterna.ar/stream/hls/live.m3u8"
+  },
+  {
+   "name": "America TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Argentinisima Satelital",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream1.sersat.com/hls/argentinisima.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Azahares Radiovisual Multimedia",
+   "group": "Music",
+   "logo": "",
+   "url": "https://streamyes.alsolnet.com/azaharesfm/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Beats Radio",
+   "group": "Music",
+   "logo": "",
+   "url": "https://videostream.shockmedia.com.ar:19360/beatsradio/beatsradio.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BVC",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://vivo.solumedia.com:19360/bvnet/bvnet.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cable Imagen Armstrong (540p) [Not 24/7]",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://stream.arcast.com.ar/casse/casse/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cadena103.TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://streamlov.alsolnet.com/cadena103/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 10 Goya",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv.streamcasthd.com:3637/live/canal10goyalive.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 10 Mar del Plata",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://g1.mc-hor.transport.edge-access.net/a12/ngrp:canal10mdq-100044_all/Playlist.m3u8?sense=true",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 11 de la Costa",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://vivo.solumedia.com:19360/dadaproductora/dadaproductora.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 11 Machagai",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://srv2.zcast.com.br/machagay/machagay/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 12 Venado Tuerto",
+   "group": "General",
+   "logo": "",
+   "url": "https://nd106.republicaservers.com:4433/hls/diegologonitv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 12 Web",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://nd106.republicaservers.com:4433/c7827.mp4",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 2 Gualeguay",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.arcast.net:4443/gualeguay/gualeguay/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 2 Mar del Plata",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv.streamcasthd.com:3641/live/canal2mdplive.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 2 Misiones",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://nd106.republicaservers.com:4433/hls/canal2misioness/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 20 Villa Maria",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://stmvideo3.livecastv.com/canal20/canal20/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 21 TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://iptv.ixfo.com.ar:30443/c21tv/hd/c21tv/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

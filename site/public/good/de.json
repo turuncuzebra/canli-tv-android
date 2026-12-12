@@ -1,1 +1,162 @@
-{"cc":"de","updated":"2026-12-11T00:00:00Z","checked":23,"items":[{"name":"Adria Music Television","group":"Music","logo":"","url":"https://adriaapp.b-cdn.net/1080p/index.m3u8","rights":"public"},{"name":"Adventure Earth","group":"Documentary","logo":"","url":"https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8","rights":"public"},{"name":"Alex Berlin","group":"Undefined","logo":"","url":"https://alex-stream.rosebud-media.de/bounce/alexlivetv50.smil/index.m3u8","rights":"public"},{"name":"Allgau TV","group":"General","logo":"","url":"https://stream01.welocal.stream/stream/fhd-allgaeutv_25679/ngrp:stream_all/playlist.m3u8","rights":"public"},{"name":"Augsburg TV","group":"General","logo":"","url":"https://stream02.welocal.stream/stream/fhd-augsburgtv_104951/ngrp:stream_all/playlist.m3u8","rights":"public"},{"name":"Bibel TV","group":"Undefined","logo":"","url":"https://bibint01.iptv-playoutcenter.de/bibint01/bibint01.stream_all/playlist.m3u8","rights":"public"},{"name":"Bibel TV Impuls","group":"Undefined","logo":"","url":"https://bibeltv02.iptv-playoutcenter.de/bibeltv02/bibeltv02.stream_1/playlist.m3u8","rights":"public"},{"name":"Bibel TV Musik","group":"Music","logo":"","url":"https://bibeltv03.iptv-playoutcenter.de/bibeltv03/bibeltv03.stream_1/playlist.m3u8","rights":"public"},{"name":"BLK Regional TV","group":"Undefined","logo":"","url":"https://58bd5b7a98e04.streamlock.net/medienasa-live/_definst_/mp4:BLKonline_high/playlist.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Cira TV","group":"Undefined","logo":"","url":"https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8","rights":"public"},{"name":"Das Erste HD","group":"General","logo":"","url":"https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8","rights":"public"},{"name":"DASDING 90.8","group":"Music","logo":"","url":"https://swrdasdingvr-hls.akamaized.net/hls/live/2018681/dasdingvr/master.m3u8","rights":"public"},{"name":"Deluxe Dance","group":"Music","logo":"","url":"https://sdn-global-live-streaming-packager-cache.3qsdn.com/64733/64733_264_live.m3u8","rights":"public"},{"name":"Deluxe Music","group":"Music","logo":"","url":"https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8","rights":"public"},{"name":"Deluxe Rap","group":"Music","logo":"","url":"https://sdn-global-live-streaming-packager-cache.3qsdn.com/65183/65183_264_live.m3u8","rights":"public"},{"name":"Die Neue Zeit TV","group":"Religious","logo":"","url":"https://bild-und-ton.stream/die-neue-zeit-tv-live/smil:dnz-de.smil/playlist.m3u8","rights":"public"},{"name":"DMF (1080p) [Not 24/7]","group":"Music","logo":"","url":"https://d-m-f.iptv-playoutcenter.de/dmf/dmf1/playlist.m3u8","rights":"public"},{"name":"Dokusat","group":"Documentary","logo":"","url":"https://muc3.iptv-playoutcenter.de/dokusat/dokusat1/playlist.m3u8","rights":"public"},{"name":"DW Russian","group":"News","logo":"","url":"https://dwamdstream110.akamaized.net/hls/live/2017971/dwstream110/master.m3u8","rights":"public"},{"name":"EchtJetzt TV","group":"Religious","logo":"","url":"https://bibeltv03.iptv-playoutcenter.de/bibeltv03/bibeltv03.stream_all/playlist.m3u8","rights":"public"},{"name":"Erz-TV Stollberg","group":"General","logo":"","url":"https://5acade5fc0c29.streamlock.net/kabeljournal/live2020.stream/playlist.m3u8","rights":"public"},{"name":"EWTN","group":"Religious","logo":"","url":"https://cdn3.wowza.com/1/ZUkxSDBrZHlMbjVn/ZkhNRFNZ/hls/live/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "de",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Adventure Earth",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alex Berlin",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://alex-stream.rosebud-media.de/bounce/alexlivetv50.smil/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Allgau TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream01.welocal.stream/stream/fhd-allgaeutv_25679/ngrp:stream_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Augsburg TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream02.welocal.stream/stream/fhd-augsburgtv_104951/ngrp:stream_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bibel TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://bibint01.iptv-playoutcenter.de/bibint01/bibint01.stream_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bibel TV Impuls",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://bibeltv02.iptv-playoutcenter.de/bibeltv02/bibeltv02.stream_1/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bibel TV Musik",
+   "group": "Music",
+   "logo": "",
+   "url": "https://bibeltv03.iptv-playoutcenter.de/bibeltv03/bibeltv03.stream_1/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cira TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Das Erste HD",
+   "group": "General",
+   "logo": "",
+   "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "DASDING 90.8",
+   "group": "Music",
+   "logo": "",
+   "url": "https://swrdasdingvr-hls.akamaized.net/hls/live/2018681/dasdingvr/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Deluxe Dance",
+   "group": "Music",
+   "logo": "",
+   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/64733/64733_264_live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Deluxe Music",
+   "group": "Music",
+   "logo": "",
+   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Deluxe Rap",
+   "group": "Music",
+   "logo": "",
+   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/65183/65183_264_live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Die Neue Zeit TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://bild-und-ton.stream/die-neue-zeit-tv-live/smil:dnz-de.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "DMF (1080p) [Not 24/7]",
+   "group": "Music",
+   "logo": "",
+   "url": "https://d-m-f.iptv-playoutcenter.de/dmf/dmf1/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dokusat",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://muc3.iptv-playoutcenter.de/dokusat/dokusat1/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "DW Russian",
+   "group": "News",
+   "logo": "",
+   "url": "https://dwamdstream110.akamaized.net/hls/live/2017971/dwstream110/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EchtJetzt TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://bibeltv03.iptv-playoutcenter.de/bibeltv03/bibeltv03.stream_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Erz-TV Stollberg",
+   "group": "General",
+   "logo": "",
+   "url": "https://5acade5fc0c29.streamlock.net/kabeljournal/live2020.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EWTN",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn3.wowza.com/1/ZUkxSDBrZHlMbjVn/ZkhNRFNZ/hls/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BLK Regional TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://58bd5b7a98e04.streamlock.net/medienasa-live/_definst_/mp4:BLKonline_high/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

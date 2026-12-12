@@ -1,1 +1,134 @@
-{"cc":"ru","updated":"2026-12-11T00:00:00Z","checked":18,"items":[{"name":"360°","group":"General","logo":"","url":"https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/CkxfR1xNUAJwTgtXTBZTAJli/index.m3u8","rights":"public"},{"name":"360° News","group":"News","logo":"","url":"https://edge-tv-ll.facecast.io/evacoder_hls_hi/UBZfFgtKB1JwTwoDERNQVGGs/index.m3u8","rights":"public"},{"name":"3ABN Russia","group":"Religious","logo":"","url":"https://hls.tv.3angels.ru/stream.m3u8","rights":"public"},{"name":"5 minut tishiny","group":"Series","logo":"","url":"https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8","rights":"public"},{"name":"86 (1080p) [Not 24/7]","group":"General","logo":"","url":"https://sitv.ru/hls/s86.m3u8","rights":"public"},{"name":"Afontovo","group":"General","logo":"","url":"https://stream.afontovo.ru/hd.m3u8","rights":"public"},{"name":"Angel TV Russian","group":"Religious","logo":"","url":"https://janya-digimix.akamaized.net/vglive-sk-955415/russia/ngrp:angelrussia_all/playlist.m3u8","rights":"public"},{"name":"Arkhyz 24","group":"Undefined","logo":"","url":"https://live.mediacdn.ru/sr1/arhis24/playlist.m3u8","rights":"public"},{"name":"Arsenal","group":"Documentary","logo":"","url":"https://stream8.cinerama.uz/1414/tracks-v1a1/mono.m3u8","rights":"public"},{"name":"Astrahan 24","group":"News","logo":"","url":"https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8","rights":"public"},{"name":"Astrahan.Ru Sport","group":"Sports","logo":"","url":"https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8","rights":"public"},{"name":"Astrahan.Ru TV","group":"Undefined","logo":"","url":"https://streaming.astrakhan.ru/astrakhanrulivehd/playlist.m3u8","rights":"public"},{"name":"Auto Plus","group":"Auto","logo":"","url":"https://stream8.cinerama.uz/1036/tracks-v1a1/mono.m3u8","rights":"public"},{"name":"Balabol","group":"Series","logo":"","url":"https://cdn-dvr.ntv.ru/Balabol/index.m3u8","rights":"public"},{"name":"Belgorod 24","group":"General","logo":"","url":"https://belnovosti.cdn.easyhoster.ru:8443/stream.m3u8","rights":"public"},{"name":"Bollywood HD Russia","group":"Movies","logo":"","url":"https://xykt-fix.github.io/cinerama_edge01/hls/BOLLYWOOD_RU/Movie009.m3u8","rights":"public"},{"name":"Channel 12","group":"General","logo":"","url":"https://12channel.bonus-tv.ru/cdn/12channel/playlist.m3u8","rights":"public"},{"name":"Channel 8 Novosibirsk","group":"General","logo":"","url":"https://live-8knsk.cdnvideo.ru/8knsk/stream1/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "ru",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "360°",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/CkxfR1xNUAJwTgtXTBZTAJli/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "360° News",
+   "group": "News",
+   "logo": "",
+   "url": "https://edge-tv-ll.facecast.io/evacoder_hls_hi/UBZfFgtKB1JwTwoDERNQVGGs/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "3ABN Russia",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://hls.tv.3angels.ru/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "5 minut tishiny",
+   "group": "Series",
+   "logo": "",
+   "url": "https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "86 (1080p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://sitv.ru/hls/s86.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Angel TV Russian",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://janya-digimix.akamaized.net/vglive-sk-955415/russia/ngrp:angelrussia_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Arkhyz 24",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://live.mediacdn.ru/sr1/arhis24/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Arsenal",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://stream8.cinerama.uz/1414/tracks-v1a1/mono.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Astrahan 24",
+   "group": "News",
+   "logo": "",
+   "url": "https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Astrahan.Ru Sport",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Astrahan.Ru TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://streaming.astrakhan.ru/astrakhanrulivehd/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Auto Plus",
+   "group": "Auto",
+   "logo": "",
+   "url": "https://stream8.cinerama.uz/1036/tracks-v1a1/mono.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Balabol",
+   "group": "Series",
+   "logo": "",
+   "url": "https://cdn-dvr.ntv.ru/Balabol/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Belgorod 24",
+   "group": "General",
+   "logo": "",
+   "url": "https://belnovosti.cdn.easyhoster.ru:8443/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bollywood HD Russia",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://xykt-fix.github.io/cinerama_edge01/hls/BOLLYWOOD_RU/Movie009.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Channel 12",
+   "group": "General",
+   "logo": "",
+   "url": "https://12channel.bonus-tv.ru/cdn/12channel/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Channel 8 Novosibirsk",
+   "group": "General",
+   "logo": "",
+   "url": "https://live-8knsk.cdnvideo.ru/8knsk/stream1/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Afontovo",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.afontovo.ru/hd.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

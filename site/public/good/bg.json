@@ -1,1 +1,92 @@
-{"cc":"bg","updated":"2026-12-11T00:00:00Z","checked":12,"items":[{"name":"Agro TV","group":"Outdoor","logo":"","url":"https://restr2.bgtv.bg/agro/hls/agro.m3u8","rights":"public"},{"name":"City TV (Bulgaria) (576p) [Not 24/7]","group":"Music","logo":"","url":"https://tv.city.bg/play/tshls/citytv/index.m3u8","rights":"public"},{"name":"Hope Channel Bulgaria","group":"Religious","logo":"","url":"https://hc1.hopetv.bg/live/hopetv_all.smil/playlist.m3u8","rights":"public"},{"name":"Light Channel (Bulgaria) (480p) [Not 24/7]","group":"Religious","logo":"","url":"https://streamer1.streamhost.org/salive/GMIlcbgM/playlist.m3u8","rights":"public"},{"name":"Magic TV","group":"Music","logo":"","url":"https://bss1.neterra.tv/magictv/magictv.m3u8","rights":"public"},{"name":"Motorvision+","group":"Auto","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/motorvision_en/live.livx/playlist.m3u8","rights":"public"},{"name":"The Voice","group":"Music","logo":"","url":"https://bss1.neterra.tv/thevoice/thevoice.m3u8","rights":"public"},{"name":"This is Bulgaria HD","group":"Entertainment","logo":"","url":"https://streamer103.neterra.tv/thisisbulgaria/live.m3u8","rights":"public"},{"name":"Tiankov Folk","group":"Music","logo":"","url":"https://streamer103.neterra.tv/tiankov-folk/live.m3u8","rights":"public"},{"name":"Tiankov Orient Folk","group":"Music","logo":"","url":"https://streamer103.neterra.tv/tiankov-orient/live.m3u8","rights":"public"},{"name":"Travel TV","group":"Travel","logo":"","url":"https://streamer103.neterra.tv/travel/live.m3u8","rights":"public"},{"name":"TV Spravedliva Bulgariya","group":"General","logo":"","url":"https://tv.tvsb.bg/112.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "bg",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Agro TV",
+   "group": "Outdoor",
+   "logo": "",
+   "url": "https://restr2.bgtv.bg/agro/hls/agro.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "City TV (Bulgaria) (576p) [Not 24/7]",
+   "group": "Music",
+   "logo": "",
+   "url": "https://tv.city.bg/play/tshls/citytv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hope Channel Bulgaria",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://hc1.hopetv.bg/live/hopetv_all.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Light Channel (Bulgaria) (480p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://streamer1.streamhost.org/salive/GMIlcbgM/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Magic TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://bss1.neterra.tv/magictv/magictv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Motorvision+",
+   "group": "Auto",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/motorvision_en/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "The Voice",
+   "group": "Music",
+   "logo": "",
+   "url": "https://bss1.neterra.tv/thevoice/thevoice.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "This is Bulgaria HD",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://streamer103.neterra.tv/thisisbulgaria/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Tiankov Folk",
+   "group": "Music",
+   "logo": "",
+   "url": "https://streamer103.neterra.tv/tiankov-folk/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Tiankov Orient Folk",
+   "group": "Music",
+   "logo": "",
+   "url": "https://streamer103.neterra.tv/tiankov-orient/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Travel TV",
+   "group": "Travel",
+   "logo": "",
+   "url": "https://streamer103.neterra.tv/travel/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Spravedliva Bulgariya",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv.tvsb.bg/112.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

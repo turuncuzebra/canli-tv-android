@@ -16,7 +16,7 @@ http://46.20.3.250/;stream
 #EXTINF:-1,RADYO 75 | MP3 · 128 kbps | Türkiye
 https://anadolu.liderhost.com.tr/8126/stream
 #EXTINF:-1,Virgin Radio Türkiye | MP3 · 64 kbps | Türkiye
-https://25503.live.streamtheworld.com/VIRGIN_RADIO_SC
+https://playerservices.streamtheworld.com/api/livestream-redirect/VIRGIN_RADIO_SC
 #EXTINF:-1,Kafa Radyo | MP3 · 128 kbps | Türkiye
 https://radyofitrat.radyotvonline.net/
 #EXTINF:-1,Damar Turk FM | MP3 · 128 kbps | Istanbul
@@ -38,17 +38,17 @@ https://trt.radyotvonline.net/trt1
 #EXTINF:-1,POWERTÜRK SLOW | AAC · 250 kbps | Türkiye
 https://listen.powerapp.com.tr/powerturkslow/mpeg/icecast.audio
 #EXTINF:-1,Süper FM | AAC+ · 64 kbps | Türkiye
-https://22343.live.streamtheworld.com/SUPER_FMAAC_SC
+https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FMAAC_SC
 #EXTINF:-1,Süper FM 99.9 | AAC+ · 64 kbps | Viranşehir
 https://yayin.superfmradyo.com.tr/superfm/stream
 #EXTINF:-1,SÜPER SHOW RADYO | AAC+ · 128 kbps | Türkiye
 https://sslyayin.netyayin.net:6065/;
 #EXTINF:-1,Metro FM | AAC+ · 64 kbps | Türkiye
-https://29341.live.streamtheworld.com/METRO_FMAAC_SC
+https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FMAAC_SC
 #EXTINF:-1,Joy Fm | AAC+ · 64 kbps | Türkiye
-https://25443.live.streamtheworld.com/JOY_FMAAC_SC
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_FMAAC_SC
 #EXTINF:-1,Joy FM Istanbul | AAC+ · 128 kbps | Türkiye
-https://21633.live.streamtheworld.com/JOY_FM128AAC.aac
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_FM128AAC.aac
 #EXTINF:-1,Radyo Fenomen | AAC+ · 56 kbps | Türkiye
 https://live.radyofenomen.com/fenomen/128/icecast.audio
 #EXTINF:-1,Radyo Fenomen Clubbin | AAC+ · 56 kbps | Türkiye

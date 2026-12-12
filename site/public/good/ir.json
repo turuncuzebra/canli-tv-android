@@ -1,1 +1,176 @@
-{"cc":"ir","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"247 Box TV","group":"Entertainment","logo":"","url":"https://hls.247box.live/hls/stream.m3u8","rights":"public"},{"name":"4 Music","group":"Music","logo":"","url":"https://musichls.persiana.live/hls/stream.m3u8","rights":"public"},{"name":"4Kurd","group":"Music","logo":"","url":"https://4kuhls.persiana.live/hls/stream.m3u8","rights":"public"},{"name":"4U TV","group":"Entertainment","logo":"","url":"https://hls.4utv.live/hls/stream.m3u8","rights":"public"},{"name":"Abadan TV","group":"General","logo":"","url":"https://ncdn.telewebion.ir/abadan/live/playlist.m3u8","rights":"public"},{"name":"Aflak TV","group":"General","logo":"","url":"https://ncdn.telewebion.ir/aflak/live/playlist.m3u8","rights":"public"},{"name":"Afra Film","group":"Movies","logo":"","url":"https://afrafhls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Aftab TV","group":"Undefined","logo":"","url":"https://ncdn.telewebion.ir/aftab/live/playlist.m3u8","rights":"public"},{"name":"Al Wilayah","group":"Religious","logo":"","url":"https://nl.livekadeh.com/hls2/alwilayah_tv.m3u8","rights":"public"},{"name":"Alborz TV","group":"General","logo":"","url":"https://ncdn.telewebion.ir/alborz/live/playlist.m3u8","rights":"public"},{"name":"Amouzesh TV","group":"General","logo":"","url":"https://ncdn.telewebion.ir/amouzesh/live/playlist.m3u8","rights":"public"},{"name":"Arax TV","group":"Undefined","logo":"","url":"https://araxhls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Arko TV","group":"Undefined","logo":"","url":"https://arkhls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Arvan TV","group":"Undefined","logo":"","url":"https://arvhls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Asil TV","group":"Undefined","logo":"","url":"https://live.asil.tv/asiltv/index.m3u8","rights":"public"},{"name":"Atrak TV","group":"General","logo":"","url":"https://ncdn.telewebion.ir/atrak/live/playlist.m3u8","rights":"public"},{"name":"Atrina TV","group":"Undefined","logo":"","url":"https://atrihls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"AVA Series","group":"Series","logo":"","url":"https://avaserieshls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Avang TV","group":"Music","logo":"","url":"https://hls.avang.live/hls/stream.m3u8","rights":"public"},{"name":"Baran TV","group":"General","logo":"","url":"https://ncdn.telewebion.ir/baran/live/playlist.m3u8","rights":"public"},{"name":"Boushehr TV","group":"Undefined","logo":"","url":"https://ncdn.telewebion.ir/bushehr/live/playlist.m3u8","rights":"public"},{"name":"Cafe Film","group":"Movies","logo":"","url":"https://cafefhls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Cafe Trade TV","group":"Business","logo":"","url":"https://cafetradehls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Classic TV","group":"Classic","logo":"","url":"https://clshls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Datis TV","group":"Undefined","logo":"","url":"https://ronhls.wns.live/hls/stream.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "ir",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "247 Box TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://hls.247box.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "4 Music",
+   "group": "Music",
+   "logo": "",
+   "url": "https://musichls.persiana.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "4Kurd",
+   "group": "Music",
+   "logo": "",
+   "url": "https://4kuhls.persiana.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "4U TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://hls.4utv.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Abadan TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://ncdn.telewebion.ir/abadan/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aflak TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://ncdn.telewebion.ir/aflak/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Afra Film",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://afrafhls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aftab TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://ncdn.telewebion.ir/aftab/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Wilayah",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://nl.livekadeh.com/hls2/alwilayah_tv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alborz TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://ncdn.telewebion.ir/alborz/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Amouzesh TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://ncdn.telewebion.ir/amouzesh/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Arax TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://araxhls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Arko TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://arkhls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Asil TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://live.asil.tv/asiltv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Atrak TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://ncdn.telewebion.ir/atrak/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "AVA Series",
+   "group": "Series",
+   "logo": "",
+   "url": "https://avaserieshls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Avang TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://hls.avang.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Baran TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://ncdn.telewebion.ir/baran/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Boushehr TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://ncdn.telewebion.ir/bushehr/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cafe Film",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://cafefhls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Classic TV",
+   "group": "Classic",
+   "logo": "",
+   "url": "https://clshls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Arvan TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://arvhls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Atrina TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://atrihls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Datis TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://ronhls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

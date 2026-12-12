@@ -1,1 +1,71 @@
-{"cc":"se","updated":"2026-12-11T00:00:00Z","checked":10,"items":[{"name":"Aryen TV (1080p) [Not 24/7]","group":"Undefined","logo":"","url":"https://aryen.tv/live/tv/playlist.m3u8","rights":"public"},{"name":"ATG Live","group":"Sports","logo":"","url":"https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Di TV","group":"News","logo":"","url":"https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx4/playlist.m3u8","rights":"public"},{"name":"Expressen TV","group":"News","logo":"","url":"https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx2/playlist.m3u8","rights":"public"},{"name":"Himlen TV7","group":"Religious","logo":"","url":"https://vod.tv7.fi/tv7-se/smil:tv7-se.smil/playlist.m3u8","rights":"public"},{"name":"Horse & Country TV","group":"Outdoor","logo":"","url":"https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8","rights":"public"},{"name":"Komala TV","group":"Culture","logo":"","url":"https://komhls.wns.live/hls/stream.m3u8","rights":"public"},{"name":"Miracle Channel","group":"News","logo":"","url":"https://live.miracleonline.org/hls/miracle1.m3u8","rights":"public"},{"name":"The Pet Collective Sweden","group":"Family","logo":"","url":"https://the-pet-collective-international-se.samsung.wurl.tv/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "se",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "ATG Live",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Di TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx4/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Expressen TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx2/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Himlen TV7",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://vod.tv7.fi/tv7-se/smil:tv7-se.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Horse & Country TV",
+   "group": "Outdoor",
+   "logo": "",
+   "url": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Komala TV",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://komhls.wns.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Miracle Channel",
+   "group": "News",
+   "logo": "",
+   "url": "https://live.miracleonline.org/hls/miracle1.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "The Pet Collective Sweden",
+   "group": "Family",
+   "logo": "",
+   "url": "https://the-pet-collective-international-se.samsung.wurl.tv/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

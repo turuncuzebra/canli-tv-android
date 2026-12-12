@@ -1,1 +1,71 @@
-{"cc":"sy","updated":"2026-12-11T00:00:00Z","checked":9,"items":[{"name":"Al-Souriya TV","group":"Family","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8","rights":"public"},{"name":"Althania","group":"General","logo":"","url":"https://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8","rights":"public"},{"name":"Halab Today TV","group":"News","logo":"","url":"https://halabtoday-live.lg.mncdn.com/halabtoday/livestream/playlist.m3u8","rights":"public"},{"name":"Prime","group":"General;Sports","logo":"","url":"https://cdn.bestream.io/prime/prime.m3u8","rights":"public"},{"name":"Qudsuna TV","group":"General","logo":"","url":"https://qudsunatv-live.cdnnew.com/qudsunatv/qudsuna.m3u8","rights":"public"},{"name":"Rojava TV","group":"General","logo":"","url":"https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8","rights":"public"},{"name":"Ronahi TV","group":"Undefined","logo":"","url":"https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8","rights":"public"},{"name":"Syria TV","group":"News","logo":"","url":"https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8","rights":"public"},{"name":"Welat TV","group":"News","logo":"","url":"https://stream.badinan.xyz/welat/tv/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "sy",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Al-Souriya TV",
+   "group": "Family",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Althania",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Halab Today TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://halabtoday-live.lg.mncdn.com/halabtoday/livestream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Prime",
+   "group": "General;Sports",
+   "logo": "",
+   "url": "https://cdn.bestream.io/prime/prime.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Qudsuna TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://qudsunatv-live.cdnnew.com/qudsunatv/qudsuna.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Rojava TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Ronahi TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Syria TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Welat TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://stream.badinan.xyz/welat/tv/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

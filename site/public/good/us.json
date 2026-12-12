@@ -1,1 +1,183 @@
-{"cc":"us","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"30A Darcizzle Offshore","group":"Outdoor","logo":"","url":"https://30a-tv.com/darcizzle.m3u8","rights":"public"},{"name":"30A Georgia Hollywood Review","group":"Entertainment;News","logo":"","url":"https://30a-tv.com/gh.m3u8","rights":"public"},{"name":"30A Golf Kingdom","group":"Sports","logo":"","url":"https://30a-tv.com/feeds/vidaa/golf.m3u8","rights":"public"},{"name":"30A Investment Pitch","group":"Business","logo":"","url":"https://30a-tv.com/feeds/xodglobal/30atv.m3u8","rights":"public"},{"name":"30A Lionel Nation","group":"News","logo":"","url":"https://30a-tv.com/ln.m3u8","rights":"public"},{"name":"30A Loomered TV","group":"Documentary;News","logo":"","url":"https://30a-tv.com/loomer.m3u8","rights":"public"},{"name":"30A Luxe Life Discovered","group":"Lifestyle","logo":"","url":"https://30a-tv.com/feeds/vidaa/luxelife.m3u8","rights":"public"},{"name":"30A Music","group":"Music","logo":"","url":"https://30a-tv.com/music.m3u8","rights":"public"},{"name":"30A Ridiculous TV","group":"Comedy","logo":"","url":"https://30a-tv.com/feeds/720p/63.m3u8","rights":"public"},{"name":"30A Sidewalks","group":"Entertainment","logo":"","url":"https://30a-tv.com/sidewalks.m3u8","rights":"public"},{"name":"30A Television Channel","group":"Entertainment","logo":"","url":"https://30a-tv.com/feeds/masters/30atv.m3u8","rights":"public"},{"name":"30A The Beach Show","group":"Shop","logo":"","url":"https://30a-tv.com/beachy.m3u8","rights":"public"},{"name":"30A TV Classic Movies","group":"Movies","logo":"","url":"https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8","rights":"public"},{"name":"30A We Love Cars","group":"Auto","logo":"","url":"https://30a-tv.com/feeds/vidaa/cars.m3u8","rights":"public"},{"name":"48 Hours","group":"Series","logo":"","url":"https://dai.google.com/linear/hls/event/JUr94WL2QAiVpGNHY5n5dA/master.m3u8","rights":"public"},{"name":"Aastha International","group":"Religious","logo":"","url":"https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8","rights":"public"},{"name":"ABHP TV","group":"Religious","logo":"","url":"https://vietprocast.app/hls/abhp/index.m3u8","rights":"public"},{"name":"ABN Afghanistan","group":"Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abnafghanistan.m3u8","rights":"public"},{"name":"ABN Africa","group":"Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abnafrica.m3u8","rights":"public"},{"name":"ABN Bible Movies Channel","group":"Movies;Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8","rights":"public"},{"name":"ABN China","group":"Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abnchina.m3u8","rights":"public"},{"name":"ABN TV India","group":"Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abntvindia.m3u8","rights":"public"},{"name":"ABN Urdu","group":"Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abnurdu.m3u8","rights":"public"},{"name":"Absolute Reality by WE TV","group":"Entertainment","logo":"","url":"https://amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8","rights":"public"},{"name":"ACC Digital Network","group":"Sports","logo":"","url":"https://raycom-accdn-firetv.amagi.tv/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "us",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "30A Darcizzle Offshore",
+   "group": "Outdoor",
+   "logo": "",
+   "url": "https://30a-tv.com/darcizzle.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Georgia Hollywood Review",
+   "group": "Entertainment;News",
+   "logo": "",
+   "url": "https://30a-tv.com/gh.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Golf Kingdom",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://30a-tv.com/feeds/vidaa/golf.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Investment Pitch",
+   "group": "Business",
+   "logo": "",
+   "url": "https://30a-tv.com/feeds/xodglobal/30atv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Lionel Nation",
+   "group": "News",
+   "logo": "",
+   "url": "https://30a-tv.com/ln.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Loomered TV",
+   "group": "Documentary;News",
+   "logo": "",
+   "url": "https://30a-tv.com/loomer.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Luxe Life Discovered",
+   "group": "Lifestyle",
+   "logo": "",
+   "url": "https://30a-tv.com/feeds/vidaa/luxelife.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Music",
+   "group": "Music",
+   "logo": "",
+   "url": "https://30a-tv.com/music.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Ridiculous TV",
+   "group": "Comedy",
+   "logo": "",
+   "url": "https://30a-tv.com/feeds/720p/63.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Sidewalks",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://30a-tv.com/sidewalks.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A Television Channel",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://30a-tv.com/feeds/masters/30atv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A The Beach Show",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://30a-tv.com/beachy.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A TV Classic Movies",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "30A We Love Cars",
+   "group": "Auto",
+   "logo": "",
+   "url": "https://30a-tv.com/feeds/vidaa/cars.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "48 Hours",
+   "group": "Series",
+   "logo": "",
+   "url": "https://dai.google.com/linear/hls/event/JUr94WL2QAiVpGNHY5n5dA/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aastha International",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABHP TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://vietprocast.app/hls/abhp/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABN Afghanistan",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abnafghanistan.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABN Africa",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abnafrica.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABN Bible Movies Channel",
+   "group": "Movies;Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABN China",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abnchina.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABN TV India",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abntvindia.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABN Urdu",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Absolute Reality by WE TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ACC Digital Network",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://raycom-accdn-firetv.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

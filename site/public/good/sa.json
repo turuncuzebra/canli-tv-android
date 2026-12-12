@@ -1,1 +1,169 @@
-{"cc":"sa","updated":"2026-12-11T00:00:00Z","checked":24,"items":[{"name":"Aflam","group":"Movies","logo":"","url":"https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8","rights":"public"},{"name":"Al Alam Al Yawm","group":"News","logo":"","url":"https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/chunklist_b928000.m3u8","rights":"public"},{"name":"Al Arabiya English","group":"News","logo":"","url":"https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8","rights":"public"},{"name":"Al Ekhbariya","group":"News","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8","rights":"public"},{"name":"Al Hadath","group":"News","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8","rights":"public"},{"name":"Al Riyadh Radio","group":"Undefined","logo":"","url":"https://live.kwikmotion.com/sbrksariyadhradiolive/srpksariyadhradio/playlist.m3u8","rights":"public"},{"name":"Al Saudiya","group":"General","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8","rights":"public"},{"name":"Al Saudiya Alaan","group":"Undefined","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-ksa-now/71ed3aa814c643306c0a8bc4fcc7d17f/index.m3u8","rights":"public"},{"name":"Alkhuzama Radio","group":"Undefined","logo":"","url":"https://live.kwikmotion.com/sbrksakhuzamaradiolive/srpkhuzama/playlist.m3u8","rights":"public"},{"name":"Alwesam TV","group":"Undefined","logo":"","url":"https://stream.addresses-sat.com/Alwesam/index.m3u8","rights":"public"},{"name":"Asharq Documentary","group":"Documentary","logo":"","url":"https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8","rights":"public"},{"name":"Asharq News","group":"Business;News","logo":"","url":"https://live-news.asharq.com/asharq.m3u8","rights":"public"},{"name":"Asharq Radio","group":"Business;News","logo":"","url":"https://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8","rights":"public"},{"name":"Bab Al Hara","group":"Series","logo":"","url":"https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8","rights":"public"},{"name":"Big Time Plus","group":"Undefined","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-big-time-plus/924283f994779a311c1389698ff7e736/index.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Dr Pal TV","group":"General","logo":"","url":"https://stream.cisk.tech/drpal/index.m3u8","rights":"public"},{"name":"Fairuz","group":"Music","logo":"","url":"https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Holy Quran Radio","group":"General;Religious","logo":"","url":"https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8","rights":"public"},{"name":"Iqraa Africa & Europe","group":"Religious","logo":"","url":"https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8","rights":"public"},{"name":"Iqraa Arabic (1080p) [Not 24/7]","group":"Religious","logo":"","url":"https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8","rights":"public"},{"name":"Iqraa Quran","group":"Religious","logo":"","url":"https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8","rights":"public"},{"name":"Jeddah Radio","group":"Music","logo":"","url":"https://live.kwikmotion.com/sbrksajeddahradiolive/srpksajeddahradio/chunks.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "sa",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Aflam",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Alam Al Yawm",
+   "group": "News",
+   "logo": "",
+   "url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/chunklist_b928000.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Arabiya English",
+   "group": "News",
+   "logo": "",
+   "url": "https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Ekhbariya",
+   "group": "News",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Hadath",
+   "group": "News",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Saudiya",
+   "group": "General",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Saudiya Alaan",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-ksa-now/71ed3aa814c643306c0a8bc4fcc7d17f/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alkhuzama Radio",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/sbrksakhuzamaradiolive/srpkhuzama/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Asharq Documentary",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Asharq News",
+   "group": "Business;News",
+   "logo": "",
+   "url": "https://live-news.asharq.com/asharq.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Asharq Radio",
+   "group": "Business;News",
+   "logo": "",
+   "url": "https://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bab Al Hara",
+   "group": "Series",
+   "logo": "",
+   "url": "https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Big Time Plus",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-big-time-plus/924283f994779a311c1389698ff7e736/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Fairuz",
+   "group": "Music",
+   "logo": "",
+   "url": "https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Holy Quran Radio",
+   "group": "General;Religious",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Iqraa Africa & Europe",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Iqraa Arabic (1080p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Iqraa Quran",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Jeddah Radio",
+   "group": "Music",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/sbrksajeddahradiolive/srpksajeddahradio/chunks.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alwesam TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://stream.addresses-sat.com/Alwesam/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dr Pal TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.cisk.tech/drpal/index.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

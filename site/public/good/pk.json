@@ -1,1 +1,183 @@
-{"cc":"pk","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"24 News HD","group":"News","logo":"","url":"https://cdn4.mjunoon.tv:8087/streamtest/146M/chunks.m3u8","rights":"public"},{"name":"ABN Urdu","group":"Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abnurdu.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Capital TV","group":"News","logo":"","url":"https://cdn4.mjunoon.tv:8087/streamtest/111M/chunks.m3u8","rights":"public"},{"name":"Discover Pakistan","group":"Travel","logo":"","url":"https://livecdn.live247stream.com/discoverpakistan/web/playlist.m3u8","rights":"public"},{"name":"Dunya News (720p) [Not 24/7]","group":"News","logo":"","url":"https://imob.dunyanews.tv/livehd/ngrp:dunyalivehd_2_all/playlist.m3u8","rights":"public"},{"name":"Falak TV","group":"Entertainment","logo":"","url":"https://falak.rst.ae/index.m3u8","rights":"public"},{"name":"God Stands TV","group":"Religious","logo":"","url":"https://online.godstands.tv:5443/WebRTCApp/streams/mainlive.m3u8","rights":"public"},{"name":"God Stands TV Arabic","group":"Religious","logo":"","url":"https://online.godstands.tv:5443/WebRTCApp/streams/Arabic.m3u8","rights":"public"},{"name":"God Stands TV Chinese","group":"Religious","logo":"","url":"https://online.godstands.tv:5443/WebRTCApp/streams/chineselive.m3u8","rights":"public"},{"name":"God Stands TV English","group":"Religious","logo":"","url":"https://online.godstands.tv:5443/WebRTCApp/streams/EnglishStreaming.m3u8","rights":"public"},{"name":"God Stands TV Hindi","group":"Religious","logo":"","url":"https://online.godstands.tv:5443/WebRTCApp/streams/HindiStreaming.m3u8","rights":"public"},{"name":"God Stands TV Punjabi","group":"Religious","logo":"","url":"https://online.godstands.tv:5443/WebRTCApp/streams/PunjabiStreaming.m3u8","rights":"public"},{"name":"God Stands TV Tagalog","group":"Religious","logo":"","url":"https://online.godstands.tv:5443/WebRTCApp/streams/Tagalog.m3u8","rights":"public"},{"name":"God Stands TV Urdu","group":"Religious","logo":"","url":"https://online.godstands.tv:5443/WebRTCApp/streams/UrduStreaming.m3u8","rights":"public"},{"name":"Grace Network","group":"Religious","logo":"","url":"https://livecdn.live247stream.com/grace/tv/playlist.m3u8","rights":"public"},{"name":"Hum TV","group":"Entertainment","logo":"","url":"https://g4wlkwx8l23a-hls-live.5centscdn.com/HUM/271ddf829afeece44d8732757fba1a66.sdp/playlist_dvr.m3u8","rights":"public"},{"name":"Isaac TV","group":"Religious","logo":"","url":"https://livecdn.live247stream.com/isaac/tv/playlist.m3u8","rights":"public"},{"name":"JooMusic","group":"Music","logo":"","url":"https://livecdn.live247stream.com/joomusic/tv/playlist.m3u8","rights":"public"},{"name":"Joshua TV","group":"Religious","logo":"","url":"https://livecdn.live247stream.com/joshua/tv/playlist.m3u8","rights":"public"},{"name":"King TV (720p) [Not 24/7]","group":"Religious","logo":"","url":"https://streamer12.vdn.dstreamone.net/kingtv/kingtv/playlist.m3u8","rights":"public"},{"name":"KTN News","group":"News","logo":"","url":"https://vodzong.mjunoon.tv:8087/streamtest/KTNNews-151/playlist.m3u8","rights":"public"},{"name":"Lahore News (720p) [Not 24/7]","group":"News","logo":"","url":"https://vcdn.dunyanews.tv/lahorelive/ngrp:lnews_1_all/playlist.m3u8","rights":"public"},{"name":"M News","group":"News","logo":"","url":"https://cdn.rabta.stream/M-News/index.m3u8","rights":"public"},{"name":"M Sports","group":"Sports","logo":"","url":"https://cdn.rabta.stream/M-Sports/index.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "pk",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "24 News HD",
+   "group": "News",
+   "logo": "",
+   "url": "https://cdn4.mjunoon.tv:8087/streamtest/146M/chunks.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ABN Urdu",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Capital TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://cdn4.mjunoon.tv:8087/streamtest/111M/chunks.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Discover Pakistan",
+   "group": "Travel",
+   "logo": "",
+   "url": "https://livecdn.live247stream.com/discoverpakistan/web/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dunya News (720p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://imob.dunyanews.tv/livehd/ngrp:dunyalivehd_2_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Falak TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://falak.rst.ae/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "God Stands TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://online.godstands.tv:5443/WebRTCApp/streams/mainlive.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "God Stands TV Arabic",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://online.godstands.tv:5443/WebRTCApp/streams/Arabic.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "God Stands TV Chinese",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://online.godstands.tv:5443/WebRTCApp/streams/chineselive.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "God Stands TV English",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://online.godstands.tv:5443/WebRTCApp/streams/EnglishStreaming.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "God Stands TV Hindi",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://online.godstands.tv:5443/WebRTCApp/streams/HindiStreaming.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "God Stands TV Punjabi",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://online.godstands.tv:5443/WebRTCApp/streams/PunjabiStreaming.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "God Stands TV Tagalog",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://online.godstands.tv:5443/WebRTCApp/streams/Tagalog.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "God Stands TV Urdu",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://online.godstands.tv:5443/WebRTCApp/streams/UrduStreaming.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Grace Network",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://livecdn.live247stream.com/grace/tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hum TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://g4wlkwx8l23a-hls-live.5centscdn.com/HUM/271ddf829afeece44d8732757fba1a66.sdp/playlist_dvr.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Isaac TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://livecdn.live247stream.com/isaac/tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "JooMusic",
+   "group": "Music",
+   "logo": "",
+   "url": "https://livecdn.live247stream.com/joomusic/tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Joshua TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://livecdn.live247stream.com/joshua/tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "King TV (720p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://streamer12.vdn.dstreamone.net/kingtv/kingtv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "KTN News",
+   "group": "News",
+   "logo": "",
+   "url": "https://vodzong.mjunoon.tv:8087/streamtest/KTNNews-151/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Lahore News (720p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://vcdn.dunyanews.tv/lahorelive/ngrp:lnews_1_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "M News",
+   "group": "News",
+   "logo": "",
+   "url": "https://cdn.rabta.stream/M-News/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "M Sports",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://cdn.rabta.stream/M-Sports/index.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

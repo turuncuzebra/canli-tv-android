@@ -1,1 +1,92 @@
-{"cc":"hr","updated":"2026-12-11T00:00:00Z","checked":12,"items":[{"name":"CMC TV","group":"Music","logo":"","url":"https://stream.cmctv.hr:49998/cmc/live.m3u8","rights":"public"},{"name":"Diadora TV","group":"General","logo":"","url":"https://diadoratv.stream/live/diadora/playlist.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Klape i Tambure TV","group":"Music","logo":"","url":"https://stream.cmctv.hr:49998/kit/live.m3u8","rights":"public"},{"name":"Radio Televizija Banovina (1080p) [Not 24/7]","group":"Undefined","logo":"","url":"https://pool.alter-media.hr:1936/live/myStream/playlist.m3u8?DVR=","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"SBTV (1080p) [Not 24/7]","group":"General","logo":"","url":"https://live.leveex.hr/hls/live.m3u8","rights":"public"},{"name":"Shift TV","group":"Auto","logo":"","url":"https://hls.shift.tv/live/shifttv/playlist.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"},{"name":"TV Jadran (720p) [Not 24/7]","group":"News","logo":"","url":"https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8","rights":"public"},{"name":"TV Nova","group":"Entertainment","logo":"","url":"https://stream.agatin.hr:3727/live/tvnovalive.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "hr",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "CMC TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://stream.cmctv.hr:49998/cmc/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Diadora TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://diadoratv.stream/live/diadora/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Klape i Tambure TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://stream.cmctv.hr:49998/kit/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Radio Televizija Banovina (1080p) [Not 24/7]",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://pool.alter-media.hr:1936/live/myStream/playlist.m3u8?DVR=",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "SBTV (1080p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.leveex.hr/hls/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Shift TV",
+   "group": "Auto",
+   "logo": "",
+   "url": "https://hls.shift.tv/live/shifttv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Jadran (720p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Nova",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://stream.agatin.hr:3727/live/tvnovalive.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

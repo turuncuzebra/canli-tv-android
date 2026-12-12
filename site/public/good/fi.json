@@ -1,1 +1,120 @@
-{"cc":"fi","updated":"2026-12-11T00:00:00Z","checked":16,"items":[{"name":"Eveo (720p) [Not 24/7]","group":"General","logo":"","url":"https://live-fi.tvkaista.net/eveo/live.m3u8?hd=true","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"JRTV Jarviradio","group":"Music","logo":"","url":"https://streamer.radiotaajuus.fi/memfs/47f113bf-04ea-493b-a9d4-52945fd9db31.m3u8","rights":"public"},{"name":"Nar-TV","group":"General","logo":"","url":"https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8","rights":"public"},{"name":"Navahang TV","group":"Music","logo":"","url":"https://hls.navahang.live/hls/stream.m3u8","rights":"public"},{"name":"Nelonen","group":"General","logo":"","url":"https://live-fi.tvkaista.net/nelonen/live.m3u8","rights":"public"},{"name":"Nopola News (1080p) [Not 24/7]","group":"News","logo":"","url":"https://virta2.nopolanews.fi:8443/live/smil:Stream1.smil/playlist.m3u8","rights":"public"},{"name":"Onni TV","group":"General","logo":"","url":"https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"STAR Channel","group":"Undefined","logo":"","url":"https://live-fi.tvkaista.net/star-channel/live.m3u8","rights":"public"},{"name":"Taivas TV7","group":"Religious","logo":"","url":"https://vod.tv7.fi/tv7-fi/smil:tv7-fi.smil/playlist.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"},{"name":"Yle Teema & Fem (1080p) [Not 24/7]","group":"Undefined","logo":"","url":"https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8","rights":"public"},{"name":"Yle TV1 (1080p) [Not 24/7]","group":"Undefined","logo":"","url":"https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8","rights":"public"},{"name":"Yle TV2 (1080p) [Not 24/7]","group":"Undefined","logo":"","url":"https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "fi",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Eveo (720p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://live-fi.tvkaista.net/eveo/live.m3u8?hd=true",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "JRTV Jarviradio",
+   "group": "Music",
+   "logo": "",
+   "url": "https://streamer.radiotaajuus.fi/memfs/47f113bf-04ea-493b-a9d4-52945fd9db31.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Nar-TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Navahang TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://hls.navahang.live/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Nelonen",
+   "group": "General",
+   "logo": "",
+   "url": "https://live-fi.tvkaista.net/nelonen/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Onni TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "STAR Channel",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://live-fi.tvkaista.net/star-channel/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Taivas TV7",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://vod.tv7.fi/tv7-fi/smil:tv7-fi.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Yle Teema & Fem (1080p) [Not 24/7]",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Yle TV1 (1080p) [Not 24/7]",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Yle TV2 (1080p) [Not 24/7]",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Nopola News (1080p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://virta2.nopolanews.fi:8443/live/smil:Stream1.smil/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

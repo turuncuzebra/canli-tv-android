@@ -1,1 +1,169 @@
-{"cc":"gr","updated":"2026-12-11T00:00:00Z","checked":24,"items":[{"name":"Acheloos TV","group":"General","logo":"","url":"https://acheloostv.streamings.gr/live/stream/index.m3u8","rights":"public"},{"name":"Aeolos TV","group":"General","logo":"","url":"https://cdn.istoikona.com/aeolostv/live/playlist.m3u8","rights":"public"},{"name":"Aigaio TV","group":"General","logo":"","url":"https://fr.crystalweb.net:1936/aigaiotv/aigaiotv/playlist.m3u8","rights":"public"},{"name":"Alert TV (576p) [Not 24/7]","group":"News","logo":"","url":"https://itv.streams.ovh/ALEERT/ALEERT/playlist.m3u8","rights":"public"},{"name":"Astra TV","group":"News","logo":"","url":"https://server.gointernet.gr/live/livestream.m3u8","rights":"public"},{"name":"Baraza TV","group":"Music","logo":"","url":"https://eco.streams.ovh:8081/barazatv/tracks-v1a1/mono.m3u8","rights":"public"},{"name":"Baraza TV Deep House","group":"Music","logo":"","url":"https://rtmp.streams.ovh:1936/barazarelax/barazazararelax/barazarelax/playlist.m3u8","rights":"public"},{"name":"Baraza TV Relaxing","group":"Music","logo":"","url":"https://rtmp.streams.ovh:1936/barazarelax/barazarelax/playlist.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Center TV","group":"General","logo":"","url":"https://eu1.streams.gr:8081/centertv/index.m3u8","rights":"public"},{"name":"Channel 8","group":"Undefined","logo":"","url":"https://gra1.crystalweb.net:1936/channel8/channel8/playlist.m3u8","rights":"public"},{"name":"Egnatia TV","group":"News","logo":"","url":"https://video.streams.ovh:1936/egnatiatv/egnatiatv/index.m3u8","rights":"public"},{"name":"Ellinikos FM","group":"Music","logo":"","url":"https://rtmp.win:3603/live/ellinikosfmlive.m3u8","rights":"public"},{"name":"Epiloges TV","group":"General","logo":"","url":"https://gra1.crystalweb.net:1936/epilogestv/epilogestv/playlist.m3u8","rights":"public"},{"name":"ERT Cosmos","group":"General","logo":"","url":"https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTCosmos/default/index.m3u8","rights":"public"},{"name":"ERT News HD","group":"News","logo":"","url":"https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTNews/default/index.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Gnomi TV","group":"General","logo":"","url":"https://live.streams.ovh:8081/gnomitv/index.m3u8","rights":"public"},{"name":"Hellenic Parliament TV","group":"Legislative","logo":"","url":"https://ert-ucdn.broadpeak-aas.com/bpk-tv/VOULITV/default/index.m3u8","rights":"public"},{"name":"Hellenic TV (720p) [Not 24/7]","group":"Undefined","logo":"","url":"https://l5.cloudskep.com/hellenictv/htv/playlist.m3u8","rights":"public"},{"name":"Lepanto TV","group":"General","logo":"","url":"https://fr.crystalweb.net:1936/lepantotv/lepantotv/playlist.m3u8","rights":"public"},{"name":"Messatida TV","group":"Music","logo":"","url":"https://rtmp.streams.ovh:8081/mtv/index.m3u8","rights":"public"},{"name":"Naftemporiki TV","group":"News","logo":"","url":"https://telmaco.ascdn.broadpeak.io/nafteboriki/default/index.m3u8","rights":"public"},{"name":"Nea TV","group":"General","logo":"","url":"https://live.neatv.gr:8888/hls/neatv.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "gr",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Acheloos TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://acheloostv.streamings.gr/live/stream/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aigaio TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://fr.crystalweb.net:1936/aigaiotv/aigaiotv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alert TV (576p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://itv.streams.ovh/ALEERT/ALEERT/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Astra TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://server.gointernet.gr/live/livestream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Baraza TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://eco.streams.ovh:8081/barazatv/tracks-v1a1/mono.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Baraza TV Deep House",
+   "group": "Music",
+   "logo": "",
+   "url": "https://rtmp.streams.ovh:1936/barazarelax/barazazararelax/barazarelax/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Baraza TV Relaxing",
+   "group": "Music",
+   "logo": "",
+   "url": "https://rtmp.streams.ovh:1936/barazarelax/barazarelax/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Center TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://eu1.streams.gr:8081/centertv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Channel 8",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://gra1.crystalweb.net:1936/channel8/channel8/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Ellinikos FM",
+   "group": "Music",
+   "logo": "",
+   "url": "https://rtmp.win:3603/live/ellinikosfmlive.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Epiloges TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://gra1.crystalweb.net:1936/epilogestv/epilogestv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ERT Cosmos",
+   "group": "General",
+   "logo": "",
+   "url": "https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTCosmos/default/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ERT News HD",
+   "group": "News",
+   "logo": "",
+   "url": "https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTNews/default/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Gnomi TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.streams.ovh:8081/gnomitv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hellenic Parliament TV",
+   "group": "Legislative",
+   "logo": "",
+   "url": "https://ert-ucdn.broadpeak-aas.com/bpk-tv/VOULITV/default/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hellenic TV (720p) [Not 24/7]",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://l5.cloudskep.com/hellenictv/htv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Lepanto TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://fr.crystalweb.net:1936/lepantotv/lepantotv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Messatida TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://rtmp.streams.ovh:8081/mtv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Naftemporiki TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://telmaco.ascdn.broadpeak.io/nafteboriki/default/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Nea TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.neatv.gr:8888/hls/neatv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aeolos TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn.istoikona.com/aeolostv/live/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

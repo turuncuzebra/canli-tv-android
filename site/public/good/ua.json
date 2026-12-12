@@ -1,1 +1,169 @@
-{"cc":"ua","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"1+1 Marafon","group":"General","logo":"","url":"https://dash2.antik.sk/live/1plus1_marathon/playlist.m3u8","rights":"public"},{"name":"24 Kanal","group":"News","logo":"","url":"https://cdn15.live-tv.cloud/ua_infinitas_tv/news24-abr/playlist.m3u8","rights":"public"},{"name":"36.6 TV","group":"Lifestyle","logo":"","url":"https://dash2.antik.sk/live/test_tridsatsest_hd_atktv/playlist.m3u8","rights":"public"},{"name":"Apostrophe TV","group":"News","logo":"","url":"https://ext.cdn.nashnet.tv/228.0.2.165/index.m3u8","rights":"public"},{"name":"Army TV","group":"News","logo":"","url":"https://api-tv.ipnet.ua/api/v1/manifest/2118742632.m3u8","rights":"public"},{"name":"Avers","group":"General","logo":"","url":"https://avers.pp.ua/hls/efir.m3u8","rights":"public"},{"name":"Black Sea TV","group":"General","logo":"","url":"https://ext.cdn.nashnet.tv/228.0.0.136/index.m3u8","rights":"public"},{"name":"Channel 8","group":"Undefined","logo":"","url":"https://ext.cdn.nashnet.tv/228.0.0.138/index.m3u8","rights":"public"},{"name":"Crimea 24","group":"News","logo":"","url":"https://streaming.televizor-24-tochka.ru/live/28.m3u8","rights":"public"},{"name":"Current Time TV","group":"News","logo":"","url":"https://rfe-ingest.akamaized.net/hls/live/2033043/tvmc05/master.m3u8","rights":"public"},{"name":"Dacha","group":"Undefined","logo":"","url":"https://dash2.antik.sk/live/test_dacha_tv_atktv/playlist.m3u8","rights":"public"},{"name":"Eko TV","group":"Science","logo":"","url":"https://ext.cdn.nashnet.tv/228.0.1.60/index.m3u8","rights":"public"},{"name":"Espreso TV","group":"News","logo":"","url":"https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8","rights":"public"},{"name":"EWTN Ukraine","group":"Religious","logo":"","url":"https://cdn3.wowza.com/1/WjduMm1tYnlwNXQx/M01NV3Uz/hls/live/playlist.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"FilmUA Live","group":"Movies","logo":"","url":"https://dash2.antik.sk/live/test_film_life_atktv/playlist.m3u8","rights":"public"},{"name":"FilmUADrama","group":"Movies;Series","logo":"","url":"https://dash2.antik.sk/live/test_film_drama_atktv/playlist.m3u8","rights":"public"},{"name":"FREEDOM","group":"News","logo":"","url":"https://dash4.antik.sk/live/test_uatv/playlist.m3u8","rights":"public"},{"name":"Happy Radio TV","group":"Music","logo":"","url":"https://tv.mediacp.eu:8081/happyradio/index.m3u8","rights":"public"},{"name":"Hope Channel Ukraine","group":"Religious","logo":"","url":"https://ext.cdn.nashnet.tv/228.0.0.172/index.m3u8","rights":"public"},{"name":"Inter+","group":"General","logo":"","url":"https://cdn15.live-tv.cloud/ua_infinitas_tv/inter-abr/playlist.m3u8","rights":"public"},{"name":"Islandia","group":"Undefined","logo":"","url":"https://cdn15.live-tv.cloud/ua_infinitas_tv/islandiya-abr/playlist.m3u8","rights":"public"},{"name":"Izmail TV","group":"General","logo":"","url":"https://cdn10.live-tv.cloud/izod/izod-abr-lq/playlist.m3u8","rights":"public"},{"name":"Kus-Kus","group":"Undefined","logo":"","url":"https://dash2.antik.sk/live/test_kuskus_tv_atktv/playlist.m3u8","rights":"public"},{"name":"Kyiv","group":"News","logo":"","url":"https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "ua",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "1+1 Marafon",
+   "group": "General",
+   "logo": "",
+   "url": "https://dash2.antik.sk/live/1plus1_marathon/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "24 Kanal",
+   "group": "News",
+   "logo": "",
+   "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/news24-abr/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "36.6 TV",
+   "group": "Lifestyle",
+   "logo": "",
+   "url": "https://dash2.antik.sk/live/test_tridsatsest_hd_atktv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Apostrophe TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://ext.cdn.nashnet.tv/228.0.2.165/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Army TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742632.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Avers",
+   "group": "General",
+   "logo": "",
+   "url": "https://avers.pp.ua/hls/efir.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Black Sea TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://ext.cdn.nashnet.tv/228.0.0.136/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Channel 8",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://ext.cdn.nashnet.tv/228.0.0.138/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Crimea 24",
+   "group": "News",
+   "logo": "",
+   "url": "https://streaming.televizor-24-tochka.ru/live/28.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Current Time TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://rfe-ingest.akamaized.net/hls/live/2033043/tvmc05/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dacha",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://dash2.antik.sk/live/test_dacha_tv_atktv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Eko TV",
+   "group": "Science",
+   "logo": "",
+   "url": "https://ext.cdn.nashnet.tv/228.0.1.60/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Espreso TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EWTN Ukraine",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn3.wowza.com/1/WjduMm1tYnlwNXQx/M01NV3Uz/hls/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FilmUADrama",
+   "group": "Movies;Series",
+   "logo": "",
+   "url": "https://dash2.antik.sk/live/test_film_drama_atktv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FREEDOM",
+   "group": "News",
+   "logo": "",
+   "url": "https://dash4.antik.sk/live/test_uatv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Happy Radio TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://tv.mediacp.eu:8081/happyradio/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hope Channel Ukraine",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://ext.cdn.nashnet.tv/228.0.0.172/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Inter+",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/inter-abr/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Izmail TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn10.live-tv.cloud/izod/izod-abr-lq/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Kus-Kus",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://dash2.antik.sk/live/test_kuskus_tv_atktv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Kyiv",
+   "group": "News",
+   "logo": "",
+   "url": "https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

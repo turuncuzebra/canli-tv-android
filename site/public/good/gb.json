@@ -1,1 +1,162 @@
-{"cc":"gb","updated":"2026-12-11T00:00:00Z","checked":22,"items":[{"name":"Aaj Tak","group":"News","logo":"","url":"https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-791258/master.m3u8","rights":"public"},{"name":"Aastha International","group":"Religious","logo":"","url":"https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8","rights":"public"},{"name":"Aastha UK","group":"Religious","logo":"","url":"https://aasthaott.akamaized.net/110923/smil:aasthauk.smil/playlist.m3u8","rights":"public"},{"name":"Aathavan TV","group":"Entertainment","logo":"","url":"https://yuppmumfta1.vgcdn.net/211125/athvantv/manifest.mpd","rights":"public"},{"name":"Adventure Earth","group":"Documentary","logo":"","url":"https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8","rights":"public"},{"name":"Afrobeat TV Entertainment","group":"Music","logo":"","url":"https://stream.ecable.tv/afrobeats/index.m3u8","rights":"public"},{"name":"Ahlulbayt TV","group":"Religious","logo":"","url":"https://cd198.anystream.uk:8082/hls/abtv3ng/index.m3u8","rights":"public"},{"name":"Al Hiwar TV (1080p) [Not 24/7]","group":"Education","logo":"","url":"https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8","rights":"public"},{"name":"Anand TV (United Kingdom) (720p) [Not 24/7]","group":"General","logo":"","url":"https://live-anandtv.anandmedia.net/anandtvapp/anandtv/index.m3u8","rights":"public"},{"name":"ATN Bangla UK","group":"General","logo":"","url":"https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8","rights":"public"},{"name":"Brit Asia TV","group":"Undefined","logo":"","url":"https://hls.autopo.st/hls/britasiatv/index.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Canaf54 TV","group":"General","logo":"","url":"https://5caf24a595d94.streamlock.net:1937/pvyugfkzkc/pvyugfkzkc/playlist.m3u8","rights":"public"},{"name":"Channel S","group":"Culture","logo":"","url":"https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8","rights":"public"},{"name":"Clubbing TV UK","group":"Music","logo":"","url":"https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8","rights":"public"},{"name":"Deadly Women","group":"Documentary","logo":"","url":"https://d1mgh147xpmgs8.cloudfront.net/DeadlyWomen_GB.m3u8","rights":"public"},{"name":"Deen TV","group":"General","logo":"","url":"https://cd198.anystream.uk:9092/iqapp/d33ntv/playlist.m3u8","rights":"public"},{"name":"Der TV","group":"General","logo":"","url":"https://stream.berosat.live/hls/der-tv/der-tv.m3u8","rights":"public"},{"name":"Dog the Bounty Hunter UK","group":"Series","logo":"","url":"https://amg00276-amg00276c11-rakuten-uk-3446.playouts.now.amagi.tv/playlist/amg00276-aetelevisionnetworksfast-dogthebountyhunterall-rakutenuk/playlist.m3u8","rights":"public"},{"name":"Dunya News UK (720p) [Not 24/7]","group":"News","logo":"","url":"https://ukintl.dunyanews.tv/liveuk/ngrp:dunyalive_all/playlist.m3u8","rights":"public"},{"name":"English Club TV","group":"Education","logo":"","url":"https://stream8.cinerama.uz/1442/tracks-v1a1/mono.m3u8","rights":"public"},{"name":"ENT Channel","group":"Entertainment","logo":"","url":"https://cdn.global.elektamedia.com/live/c7eds/ENT_Channel/SA_LIVE_hls_enc/master.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "gb",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Aaj Tak",
+   "group": "News",
+   "logo": "",
+   "url": "https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-791258/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aastha International",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aastha UK",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://aasthaott.akamaized.net/110923/smil:aasthauk.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aathavan TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://yuppmumfta1.vgcdn.net/211125/athvantv/manifest.mpd",
+   "rights": "public"
+  },
+  {
+   "name": "Adventure Earth",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Afrobeat TV Entertainment",
+   "group": "Music",
+   "logo": "",
+   "url": "https://stream.ecable.tv/afrobeats/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Ahlulbayt TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cd198.anystream.uk:8082/hls/abtv3ng/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Hiwar TV (1080p) [Not 24/7]",
+   "group": "Education",
+   "logo": "",
+   "url": "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Anand TV (United Kingdom) (720p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://live-anandtv.anandmedia.net/anandtvapp/anandtv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ATN Bangla UK",
+   "group": "General",
+   "logo": "",
+   "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Brit Asia TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://hls.autopo.st/hls/britasiatv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canaf54 TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://5caf24a595d94.streamlock.net:1937/pvyugfkzkc/pvyugfkzkc/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Channel S",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Clubbing TV UK",
+   "group": "Music",
+   "logo": "",
+   "url": "https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Deadly Women",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://d1mgh147xpmgs8.cloudfront.net/DeadlyWomen_GB.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Deen TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://cd198.anystream.uk:9092/iqapp/d33ntv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Der TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.berosat.live/hls/der-tv/der-tv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dog the Bounty Hunter UK",
+   "group": "Series",
+   "logo": "",
+   "url": "https://amg00276-amg00276c11-rakuten-uk-3446.playouts.now.amagi.tv/playlist/amg00276-aetelevisionnetworksfast-dogthebountyhunterall-rakutenuk/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dunya News UK (720p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://ukintl.dunyanews.tv/liveuk/ngrp:dunyalive_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "English Club TV",
+   "group": "Education",
+   "logo": "",
+   "url": "https://stream8.cinerama.uz/1442/tracks-v1a1/mono.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ENT Channel",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Channel/SA_LIVE_hls_enc/master.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

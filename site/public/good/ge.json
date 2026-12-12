@@ -1,1 +1,71 @@
-{"cc":"ge","updated":"2026-12-11T00:00:00Z","checked":9,"items":[{"name":"1TV","group":"General","logo":"","url":"https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8","rights":"public"},{"name":"2 TV","group":"General","logo":"","url":"https://tv.cdn.xsg.ge/gpb-2tv/index.m3u8","rights":"public"},{"name":"Abaza TV","group":"General","logo":"","url":"https://public.apsny.camera/tv_abaza_tv_to_site/index.m3u8","rights":"public"},{"name":"Apsua TV","group":"General","logo":"","url":"https://gcmx3v3owcj.a.trbcdn.net/livemaster/ba7pu_fgej0zelpw.smil/playlist.m3u8?blstid=null","rights":"public"},{"name":"Ertsulovneba","group":"Religious","logo":"","url":"https://stream.sstv.ge/live/sstv/playlist.m3u8","rights":"public"},{"name":"Formula","group":"News","logo":"","url":"https://c4635.cdn.xsg.ge/c4635/TVFormula/index.m3u8","rights":"public"},{"name":"Imedi TV","group":"General","logo":"","url":"https://tv.cdn.xsg.ge/imedihd/index.m3u8","rights":"public"},{"name":"Palitra News (480p) [Not 24/7]","group":"News","logo":"","url":"https://live.palitranews.ge/hls/palitratv/index.m3u8","rights":"public"},{"name":"Rioni TV (720p) [Not 24/7]","group":"Undefined","logo":"","url":"https://video.rionitv.com/hls/live/rioni.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "ge",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "1TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "2 TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv.cdn.xsg.ge/gpb-2tv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Abaza TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://public.apsny.camera/tv_abaza_tv_to_site/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Apsua TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://gcmx3v3owcj.a.trbcdn.net/livemaster/ba7pu_fgej0zelpw.smil/playlist.m3u8?blstid=null",
+   "rights": "public"
+  },
+  {
+   "name": "Ertsulovneba",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://stream.sstv.ge/live/sstv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Formula",
+   "group": "News",
+   "logo": "",
+   "url": "https://c4635.cdn.xsg.ge/c4635/TVFormula/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Imedi TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv.cdn.xsg.ge/imedihd/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Palitra News (480p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://live.palitranews.ge/hls/palitratv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Rioni TV (720p) [Not 24/7]",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://video.rionitv.com/hls/live/rioni.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

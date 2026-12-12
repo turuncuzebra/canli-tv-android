@@ -1,1 +1,43 @@
-{"cc":"om","updated":"2026-12-11T00:00:00Z","checked":5,"items":[{"name":"Alistiqama TV","group":"Religious","logo":"","url":"https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Oman Sports TV (1080p) [Not 24/7]","group":"Sports","logo":"","url":"https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8","rights":"public"},{"name":"Oman TV Cultural","group":"Culture","logo":"","url":"https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8","rights":"public"},{"name":"Oman TV Mubashir","group":"News","logo":"","url":"https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "om",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Alistiqama TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Oman Sports TV (1080p) [Not 24/7]",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Oman TV Cultural",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Oman TV Mubashir",
+   "group": "News",
+   "logo": "",
+   "url": "https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

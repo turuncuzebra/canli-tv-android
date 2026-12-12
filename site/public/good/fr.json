@@ -1,1 +1,183 @@
-{"cc":"fr","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"20 Minutes TV","group":"General","logo":"","url":"https://live-20minutestv.digiteka.com/1961167769/index.m3u8","rights":"public"},{"name":"6ter","group":"Entertainment","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/6ter_fr/live.livx/playlist.m3u8","rights":"public"},{"name":"AB1","group":"Entertainment","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/ab1/live.livx/playlist.m3u8","rights":"public"},{"name":"Action","group":"Movies","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/action/live.livx/playlist.m3u8","rights":"public"},{"name":"ADN TV+","group":"Animation","logo":"","url":"https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8","rights":"public"},{"name":"Africa 24","group":"News","logo":"","url":"https://africa24.vedge.infomaniak.com/livecast/ik:africa24/manifest.m3u8","rights":"public"},{"name":"Africa 24 English","group":"News","logo":"","url":"https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8","rights":"public"},{"name":"Africa 24 Sport","group":"News;Sports","logo":"","url":"https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8","rights":"public"},{"name":"Alpe d'Huez TV (720p) [Not 24/7]","group":"General","logo":"","url":"https://edge13.vedge.infomaniak.com/livecast/ik:adhtv/manifest.m3u8","rights":"public"},{"name":"Animaux","group":"Education","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/animaux/live.livx/playlist.m3u8","rights":"public"},{"name":"Antenne Reunion (720p) [Not 24/7]","group":"General","logo":"","url":"https://live-antenne-reunion.zeop.tv/live/c3eds/antreunihd/hls_fta/antreunihd.m3u8?location=ZEOP01","rights":"public"},{"name":"Automoto la chaine","group":"Auto","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/automoto/live.livx/playlist.m3u8","rights":"public"},{"name":"BFM TV","group":"News","logo":"","url":"https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/bfm_tv/live.livx/playlist.m3u8","rights":"public"},{"name":"BFM2","group":"News","logo":"","url":"https://d1ib1gsg71oarf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-scp7wda722jph/BFM2_FR.m3u8","rights":"public"},{"name":"Brionnais TV","group":"General","logo":"","url":"https://stream2.mandarine.media/brionnaistv/brionnaistv/playlist.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"C Star","group":"Entertainment","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cstar/live.livx/playlist.m3u8","rights":"public"},{"name":"Caillou","group":"Undefined","logo":"","url":"https://do7nccdsswstc.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1aso0bc668saa/a5233c83-f772-4a81-959a-45ec7877ef61/5.m3u8","rights":"public"},{"name":"Cannes Lerins TV","group":"General","logo":"","url":"https://vdo2.pro-fhi.net:3628/live/uppodsfqlive.m3u8","rights":"public"},{"name":"Chasse & Peche","group":"Outdoor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/chasse_et_peche/live.livx/playlist.m3u8","rights":"public"},{"name":"Cine Nanar","group":"Movies","logo":"","url":"https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8","rights":"public"},{"name":"Cine Western","group":"Movies","logo":"","url":"https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinewestern-rakutenuk/playlist.m3u8","rights":"public"},{"name":"CNews","group":"News","logo":"","url":"https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-dm.m3u8","rights":"public"},{"name":"CNEWS PRIME","group":"News","logo":"","url":"https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-prime-dm.m3u8","rights":"public"},{"name":"Crime District","group":"Series","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/crime_district/live.livx/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "fr",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "20 Minutes TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://live-20minutestv.digiteka.com/1961167769/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "6ter",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/6ter_fr/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "AB1",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/ab1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Action",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/action/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ADN TV+",
+   "group": "Animation",
+   "logo": "",
+   "url": "https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Africa 24",
+   "group": "News",
+   "logo": "",
+   "url": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24/manifest.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Africa 24 English",
+   "group": "News",
+   "logo": "",
+   "url": "https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Africa 24 Sport",
+   "group": "News;Sports",
+   "logo": "",
+   "url": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alpe d'Huez TV (720p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://edge13.vedge.infomaniak.com/livecast/ik:adhtv/manifest.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Animaux",
+   "group": "Education",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/animaux/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Antenne Reunion (720p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://live-antenne-reunion.zeop.tv/live/c3eds/antreunihd/hls_fta/antreunihd.m3u8?location=ZEOP01",
+   "rights": "public"
+  },
+  {
+   "name": "Automoto la chaine",
+   "group": "Auto",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/automoto/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BFM TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/bfm_tv/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BFM2",
+   "group": "News",
+   "logo": "",
+   "url": "https://d1ib1gsg71oarf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-scp7wda722jph/BFM2_FR.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Brionnais TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream2.mandarine.media/brionnaistv/brionnaistv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "C Star",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cstar/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Caillou",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://do7nccdsswstc.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1aso0bc668saa/a5233c83-f772-4a81-959a-45ec7877ef61/5.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cannes Lerins TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://vdo2.pro-fhi.net:3628/live/uppodsfqlive.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Chasse & Peche",
+   "group": "Outdoor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/chasse_et_peche/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cine Nanar",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cine Western",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinewestern-rakutenuk/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "CNews",
+   "group": "News",
+   "logo": "",
+   "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-dm.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "CNEWS PRIME",
+   "group": "News",
+   "logo": "",
+   "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-prime-dm.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Crime District",
+   "group": "Series",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/crime_district/live.livx/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

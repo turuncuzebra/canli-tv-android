@@ -1,1 +1,141 @@
-{"cc":"ae","updated":"2026-12-11T00:00:00Z","checked":19,"items":[{"name":"Ajman TV","group":"General","logo":"","url":"https://cdn1.logichost.in/ajmantv/live/playlist.m3u8","rights":"public"},{"name":"Al Shallal TV","group":"General","logo":"","url":"https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/playlist.m3u8","rights":"public"},{"name":"Al Sharqiya Min Kabla","group":"General","logo":"","url":"https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8","rights":"public"},{"name":"Al Wousta TV","group":"General","logo":"","url":"https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8","rights":"public"},{"name":"Al Yaum TV","group":"News","logo":"","url":"https://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"MBC Persia","group":"Entertainment","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8","rights":"public"},{"name":"Nour TV","group":"Religious","logo":"","url":"https://cdn.bestream.io:19360/elfaro4/elfaro4.m3u8","rights":"public"},{"name":"Peace TV Chinese","group":"Religious","logo":"","url":"https://dzkyvlfyge.erbvr.com/PeaceTvChinese/index.m3u8","rights":"public"},{"name":"Pulse95 Radio","group":"Undefined","logo":"","url":"https://svs.itworkscdn.net/pulse95live/pulse96/playlist.m3u8","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"Sharjah 2","group":"Religious","logo":"","url":"https://svs.itworkscdn.net/smc2live/smc2tv.smil/playlist.m3u8","rights":"public"},{"name":"Sharjah Radio","group":"General","logo":"","url":"https://svs.itworkscdn.net/smcradiolive/smcradiolive/playlist.m3u8","rights":"public"},{"name":"Sharjah Radio Quran","group":"Religious","logo":"","url":"https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8","rights":"public"},{"name":"Sharjah TV","group":"Religious","logo":"","url":"https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"},{"name":"Watar Radio","group":"Undefined","logo":"","url":"https://svs.itworkscdn.net/smcwatarlive/smcwatar/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "ae",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Ajman TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn1.logichost.in/ajmantv/live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Shallal TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Sharqiya Min Kabla",
+   "group": "General",
+   "logo": "",
+   "url": "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Wousta TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Yaum TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "MBC Persia",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Nour TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.bestream.io:19360/elfaro4/elfaro4.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Peace TV Chinese",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://dzkyvlfyge.erbvr.com/PeaceTvChinese/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Pulse95 Radio",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://svs.itworkscdn.net/pulse95live/pulse96/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sharjah 2",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://svs.itworkscdn.net/smc2live/smc2tv.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sharjah Radio",
+   "group": "General",
+   "logo": "",
+   "url": "https://svs.itworkscdn.net/smcradiolive/smcradiolive/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sharjah Radio Quran",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sharjah TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Watar Radio",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://svs.itworkscdn.net/smcwatarlive/smcwatar/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

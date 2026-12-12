@@ -1,1 +1,162 @@
-{"cc":"cn","updated":"2026-12-11T00:00:00Z","checked":24,"items":[{"name":"ABN China","group":"Religious","logo":"","url":"https://mediaserver.abnvideos.com/streams/abnchina.m3u8","rights":"public"},{"name":"Angel TV Chinese","group":"Religious","logo":"","url":"https://janya-digimix.akamaized.net/vglive-sk-999451/chinese/ngrp:angelchinese_all/playlist.m3u8","rights":"public"},{"name":"Anhui TV","group":"Undefined","logo":"","url":"https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8","rights":"public"},{"name":"Bread TV","group":"Undefined","logo":"","url":"https://video.bread-tv.com:8091/hls-live24/online/index.m3u8","rights":"public"},{"name":"CCTV+ 1 (600p) [Not 24/7]","group":"News","logo":"","url":"https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8","rights":"public"},{"name":"CCTV+ 2 (600p) [Not 24/7]","group":"News","logo":"","url":"https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8","rights":"public"},{"name":"CCTV-5+","group":"Sports","logo":"","url":"https://php.jdshipin.com/TVOD/iptv.php?id=cctv5p","rights":"public"},{"name":"CCTV-9","group":"Documentary","logo":"","url":"https://xykt-fix.github.io/Y77.m3u8","rights":"public"},{"name":"Guangdong Satellite TV","group":"Undefined","logo":"","url":"https://h5cul1yar48um3t.wcetv.com/hls/gdsatellite.m3u8","rights":"public"},{"name":"Guangzhou TV","group":"General","logo":"","url":"https://tencentplaybusiness.gztv.com/live/zonghes.m3u8","rights":"public"},{"name":"Harbin Comprehensive News Channel","group":"News","logo":"","url":"https://stream.hrbtv.net/xwzh/playlist.m3u8?_upt=ef41dd531755913594","rights":"public"},{"name":"Harbin Movie Channel","group":"Movies","logo":"","url":"https://stream.hrbtv.net/yspd/playlist.m3u8","rights":"public"},{"name":"Hebei TV","group":"General","logo":"","url":"https://event.pull.hebtv.com/live/live101.m3u8","rights":"public"},{"name":"Hunan Economy Channel","group":"General","logo":"","url":"https://p8.vzan.com/slowlive/415983998730568937/live.m3u8","rights":"public"},{"name":"Jingmen Comprehensive News Channel","group":"News","logo":"","url":"https://stream.jmtv.com.cn/xwzh/sd/live.m3u8?_upt=341f4b8e1791883036","rights":"public"},{"name":"Lanzhou Comprehensive News Channel","group":"News","logo":"","url":"https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8","rights":"public"},{"name":"Lanzhou Culture & Tourism Channel","group":"Culture","logo":"","url":"https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8","rights":"public"},{"name":"Nei Monggol TV","group":"Undefined","logo":"","url":"https://cdn4.skygo.mn/live/disk1/NeigMGL/HLSv3-FTA/NeigMGL.m3u8","rights":"public"},{"name":"TV BRICS Chinese","group":"General","logo":"","url":"https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8","rights":"public"},{"name":"VoA TV China","group":"Undefined","logo":"","url":"https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8","rights":"public"},{"name":"Xizang TV Chinese","group":"Undefined","logo":"","url":"https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8","rights":"public"},{"name":"Xizang TV Tibetan","group":"Undefined","logo":"","url":"https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8","rights":"public"},{"name":"Yichang Sanxia General Channel","group":"General","logo":"","url":"https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8","rights":"public"},{"name":"Yichang Sanxia Travel & Life Channel","group":"Travel","logo":"","url":"https://liveplay.ycrmt.cn/sxgd/lysh.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "cn",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "ABN China",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://mediaserver.abnvideos.com/streams/abnchina.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Angel TV Chinese",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://janya-digimix.akamaized.net/vglive-sk-999451/chinese/ngrp:angelchinese_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Anhui TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bread TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://video.bread-tv.com:8091/hls-live24/online/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "CCTV+ 1 (600p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "CCTV+ 2 (600p) [Not 24/7]",
+   "group": "News",
+   "logo": "",
+   "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "CCTV-5+",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://php.jdshipin.com/TVOD/iptv.php?id=cctv5p",
+   "rights": "public"
+  },
+  {
+   "name": "CCTV-9",
+   "group": "Documentary",
+   "logo": "",
+   "url": "https://xykt-fix.github.io/Y77.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Guangdong Satellite TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://h5cul1yar48um3t.wcetv.com/hls/gdsatellite.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Guangzhou TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Harbin Comprehensive News Channel",
+   "group": "News",
+   "logo": "",
+   "url": "https://stream.hrbtv.net/xwzh/playlist.m3u8?_upt=ef41dd531755913594",
+   "rights": "public"
+  },
+  {
+   "name": "Harbin Movie Channel",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://stream.hrbtv.net/yspd/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hebei TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://event.pull.hebtv.com/live/live101.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hunan Economy Channel",
+   "group": "General",
+   "logo": "",
+   "url": "https://p8.vzan.com/slowlive/415983998730568937/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Jingmen Comprehensive News Channel",
+   "group": "News",
+   "logo": "",
+   "url": "https://stream.jmtv.com.cn/xwzh/sd/live.m3u8?_upt=341f4b8e1791883036",
+   "rights": "public"
+  },
+  {
+   "name": "Lanzhou Comprehensive News Channel",
+   "group": "News",
+   "logo": "",
+   "url": "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Lanzhou Culture & Tourism Channel",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Nei Monggol TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://cdn4.skygo.mn/live/disk1/NeigMGL/HLSv3-FTA/NeigMGL.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV BRICS Chinese",
+   "group": "General",
+   "logo": "",
+   "url": "https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "VoA TV China",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Xizang TV Chinese",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Xizang TV Tibetan",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

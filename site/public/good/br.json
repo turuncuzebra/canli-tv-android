@@ -1,1 +1,176 @@
-{"cc":"br","updated":"2026-12-11T00:00:00Z","checked":24,"items":[{"name":"+MaisUm","group":"Entertainment;General;Movies;Music","logo":"","url":"https://stream.ichibansys.com:3230/hybrid/play.m3u8","rights":"public"},{"name":"1001 Noites","group":"Shop","logo":"","url":"https://cpbr.appflux.com.br:2000/hls/1001noites/1001noites.m3u8","rights":"public"},{"name":"Amazon Sat","group":"Undefined","logo":"","url":"https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8","rights":"public"},{"name":"Angel TV Portuguese","group":"Religious","logo":"","url":"https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8","rights":"public"},{"name":"Araruna TV","group":"General","logo":"","url":"https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8","rights":"public"},{"name":"Bem Mais TV","group":"Culture;Education","logo":"","url":"https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8","rights":"public"},{"name":"Canal 38","group":"News","logo":"","url":"https://cdn.jmvstream.com/w/LVW-8503/LVW8503_d0V5oduFlK/playlist.m3u8","rights":"public"},{"name":"Canal FDR","group":"Education;General","logo":"","url":"https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8","rights":"public"},{"name":"Canal Metropolitano de Noticias","group":"News","logo":"","url":"https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8","rights":"public"},{"name":"Canal UOL","group":"General","logo":"","url":"https://video24.mais.uol.com.br/live/6146.m3u8","rights":"public"},{"name":"Catve FM (720p) [Not 24/7]","group":"General","logo":"","url":"https://5b33b873179a2.streamlock.net:1443/radiocamera/livestream/playlist.m3u8","rights":"public"},{"name":"Catve Master TV (720p) [Not 24/7]","group":"General","logo":"","url":"https://5b33b873179a2.streamlock.net:1443/mastertv/livestream/playlist.m3u8","rights":"public"},{"name":"Catve2","group":"General","logo":"","url":"https://5b33b873179a2.streamlock.net:1443/catve2/catve2/playlist.m3u8","rights":"public"},{"name":"Chroma TV","group":"Entertainment","logo":"","url":"https://5c483b9d1019c.streamlock.net/8054/8054/playlist.m3u8","rights":"public"},{"name":"Cinturao Verde","group":"General","logo":"","url":"https://play.redecinturaoverde.com.br/playlist.m3u8","rights":"public"},{"name":"Classique TV","group":"Movies","logo":"","url":"https://stmv1.srvif.com/classique/classique/playlist.m3u8","rights":"public"},{"name":"COM Brasil","group":"General","logo":"","url":"https://dfr80qz435crc.cloudfront.net/EFGH/Amagi/NewCo/New_Brasil_BR/New_Brasil.m3u8","rights":"public"},{"name":"Conecta Mais TV","group":"Entertainment","logo":"","url":"https://adylnet.streampool.net/10324/live/hls/Conecta/index.m3u8","rights":"public"},{"name":"ConecTV Brasil","group":"General","logo":"","url":"https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8","rights":"public"},{"name":"Conexao TV","group":"General","logo":"","url":"https://5a57bda70564a.streamlock.net/conexaotv/conexaotv.sdp/playlist.m3u8","rights":"public"},{"name":"Cultura Fast","group":"General","logo":"","url":"https://fpa-gateway.tvcultura.com.br:8181/memfs/606caef0-a290-413d-9f1f-8fcdb3a73831.m3u8","rights":"public"},{"name":"Despertar TV","group":"Religious","logo":"","url":"https://br.conectmy.com.br/DespertarTV/index.m3u8","rights":"public"},{"name":"ElyTV","group":"Entertainment","logo":"","url":"https://stmv1.srvsite.com/ely/ely/playlist.m3u8","rights":"public"},{"name":"EUTV","group":"General","logo":"","url":"https://cdn.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "br",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "+MaisUm",
+   "group": "Entertainment;General;Movies;Music",
+   "logo": "",
+   "url": "https://stream.ichibansys.com:3230/hybrid/play.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "1001 Noites",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://cpbr.appflux.com.br:2000/hls/1001noites/1001noites.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Amazon Sat",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Angel TV Portuguese",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Araruna TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bem Mais TV",
+   "group": "Culture;Education",
+   "logo": "",
+   "url": "https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 38",
+   "group": "News",
+   "logo": "",
+   "url": "https://cdn.jmvstream.com/w/LVW-8503/LVW8503_d0V5oduFlK/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal FDR",
+   "group": "Education;General",
+   "logo": "",
+   "url": "https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal Metropolitano de Noticias",
+   "group": "News",
+   "logo": "",
+   "url": "https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal UOL",
+   "group": "General",
+   "logo": "",
+   "url": "https://video24.mais.uol.com.br/live/6146.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Catve FM (720p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://5b33b873179a2.streamlock.net:1443/radiocamera/livestream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Catve Master TV (720p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://5b33b873179a2.streamlock.net:1443/mastertv/livestream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Catve2",
+   "group": "General",
+   "logo": "",
+   "url": "https://5b33b873179a2.streamlock.net:1443/catve2/catve2/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Chroma TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://5c483b9d1019c.streamlock.net/8054/8054/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cinturao Verde",
+   "group": "General",
+   "logo": "",
+   "url": "https://play.redecinturaoverde.com.br/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Classique TV",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://stmv1.srvif.com/classique/classique/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "COM Brasil",
+   "group": "General",
+   "logo": "",
+   "url": "https://dfr80qz435crc.cloudfront.net/EFGH/Amagi/NewCo/New_Brasil_BR/New_Brasil.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Conecta Mais TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://adylnet.streampool.net/10324/live/hls/Conecta/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ConecTV Brasil",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Conexao TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://5a57bda70564a.streamlock.net/conexaotv/conexaotv.sdp/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cultura Fast",
+   "group": "General",
+   "logo": "",
+   "url": "https://fpa-gateway.tvcultura.com.br:8181/memfs/606caef0-a290-413d-9f1f-8fcdb3a73831.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Despertar TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://br.conectmy.com.br/DespertarTV/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ElyTV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "EUTV",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

@@ -1,1 +1,162 @@
-{"cc":"vn","updated":"2026-12-11T00:00:00Z","checked":23,"items":[{"name":"Can Tho TV","group":"General","logo":"","url":"https://live.canthotv.vn/live/tv/chunklist.m3u8","rights":"public"},{"name":"Can Tho TV 2","group":"Education;Science","logo":"","url":"https://live.canthotv.vn/cs2/live.stream/playlist.m3u8","rights":"public"},{"name":"Can Tho TV 3","group":"Undefined","logo":"","url":"https://live.canthotv.vn/cs3/tv/chunklist.m3u8","rights":"public"},{"name":"Cao Bang TV","group":"General","logo":"","url":"https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist.m3u8","rights":"public"},{"name":"Da Nang TV 1 (1080p) [Not 24/7]","group":"General","logo":"","url":"https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8","rights":"public"},{"name":"Da Nang TV2 (1080p) [Not 24/7]","group":"General","logo":"","url":"https://live.mediatech.vn/live/2859145290d0d7947ef88b6240123b62474/chunklist.m3u8","rights":"public"},{"name":"Dien Bien TV","group":"General","logo":"","url":"https://stream.langsontv.vn/live/2855dfeccb7f49a41a2b0441b3bfeda413c/playlist.m3u8","rights":"public"},{"name":"Dong Nai TV 1","group":"General;News","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=53","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"HTV1","group":"General","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=190","rights":"public"},{"name":"HTV4","group":"Education","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=9","rights":"public"},{"name":"HTV5","group":"Culture","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=151","rights":"public"},{"name":"HTV9","group":"General;News","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=194","rights":"public"},{"name":"Lao-Thai TV","group":"Shop","logo":"","url":"https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8","rights":"public"},{"name":"MNB World","group":"General","logo":"","url":"https://cdn4.skygo.mn/live/disk1/MNB_World/DASH-FTA/MNB_World.mpd","rights":"public"},{"name":"Nghe An TV","group":"General","logo":"","url":"https://67tz1gnwrvxic.cmccdn.net/hls/NGHEANTV/03.m3u8","rights":"public"},{"name":"ON Cine","group":"Series","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=176","rights":"public"},{"name":"ON E Channel","group":"Entertainment","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=182","rights":"public"},{"name":"ON Info TV","group":"Business;Entertainment","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=189","rights":"public"},{"name":"ON Life","group":"Lifestyle","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=188","rights":"public"},{"name":"ON Movies","group":"Movies","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=181","rights":"public"},{"name":"ON Music","group":"Music","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=185","rights":"public"},{"name":"ON Style TV","group":"Lifestyle","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=184","rights":"public"}],"filtered":true}
+{
+ "cc": "vn",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Can Tho TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.canthotv.vn/live/tv/chunklist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Can Tho TV 2",
+   "group": "Education;Science",
+   "logo": "",
+   "url": "https://live.canthotv.vn/cs2/live.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Cao Bang TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Da Nang TV 1 (1080p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Da Nang TV2 (1080p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.mediatech.vn/live/2859145290d0d7947ef88b6240123b62474/chunklist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dien Bien TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.langsontv.vn/live/2855dfeccb7f49a41a2b0441b3bfeda413c/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dong Nai TV 1",
+   "group": "General;News",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=53",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "HTV1",
+   "group": "General",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=190",
+   "rights": "public"
+  },
+  {
+   "name": "HTV4",
+   "group": "Education",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=9",
+   "rights": "public"
+  },
+  {
+   "name": "HTV5",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=151",
+   "rights": "public"
+  },
+  {
+   "name": "HTV9",
+   "group": "General;News",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=194",
+   "rights": "public"
+  },
+  {
+   "name": "Lao-Thai TV",
+   "group": "Shop",
+   "logo": "",
+   "url": "https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "MNB World",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn4.skygo.mn/live/disk1/MNB_World/DASH-FTA/MNB_World.mpd",
+   "rights": "public"
+  },
+  {
+   "name": "Nghe An TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://67tz1gnwrvxic.cmccdn.net/hls/NGHEANTV/03.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ON Cine",
+   "group": "Series",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=176",
+   "rights": "public"
+  },
+  {
+   "name": "ON E Channel",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=182",
+   "rights": "public"
+  },
+  {
+   "name": "ON Info TV",
+   "group": "Business;Entertainment",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=189",
+   "rights": "public"
+  },
+  {
+   "name": "ON Life",
+   "group": "Lifestyle",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=188",
+   "rights": "public"
+  },
+  {
+   "name": "ON Movies",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=181",
+   "rights": "public"
+  },
+  {
+   "name": "ON Music",
+   "group": "Music",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=185",
+   "rights": "public"
+  },
+  {
+   "name": "ON Style TV",
+   "group": "Lifestyle",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=184",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

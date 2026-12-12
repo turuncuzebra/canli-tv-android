@@ -1,1 +1,64 @@
-{"cc":"dz","updated":"2026-12-11T00:00:00Z","checked":8,"items":[{"name":"AL24 News","group":"News","logo":"","url":"https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8","rights":"public"},{"name":"CNA (Algeria) (360p) [Not 24/7]","group":"Religious","logo":"","url":"https://live.creacast.com/cna/stream/playlist.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Qudsuna TV","group":"General","logo":"","url":"https://qudsunatv-live.cdnnew.com/qudsunatv/qudsuna.m3u8","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"StoryChannel TV","group":"Culture","logo":"","url":"https://136044159.r.cdnsun.net/storychannel.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "dz",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "AL24 News",
+   "group": "News",
+   "logo": "",
+   "url": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "CNA (Algeria) (360p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://live.creacast.com/cna/stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Qudsuna TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://qudsunatv-live.cdnnew.com/qudsunatv/qudsuna.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "StoryChannel TV",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://136044159.r.cdnsun.net/storychannel.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

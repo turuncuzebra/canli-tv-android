@@ -1,1 +1,183 @@
-{"cc":"es","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"12tv","group":"General","logo":"","url":"https://cloud.streamingconnect.tv/hls/12tv/12tv2.m3u8","rights":"public"},{"name":"28 kanala","group":"General","logo":"","url":"https://streaming.28kanala.eus/hls/z.m3u8","rights":"public"},{"name":"3Cat Cameres del temps","group":"Public;Weather","logo":"","url":"https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8","rights":"public"},{"name":"3Cat Plats bruts","group":"Classic;Comedy;Public;Series","logo":"","url":"https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8","rights":"public"},{"name":"3CatInfo","group":"News;Public","logo":"","url":"https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8","rights":"public"},{"name":"7TV","group":"General","logo":"","url":"https://especial7tv.gestec-video.com/hls/regional.m3u8","rights":"public"},{"name":"7TV Cordoba","group":"General","logo":"","url":"https://streaming004.gestec-video.com/hls/7TVCORDOBA.m3u8","rights":"public"},{"name":"7TV Jaen","group":"General","logo":"","url":"https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8","rights":"public"},{"name":"7TV Jerez","group":"General","logo":"","url":"https://streaming004.gestec-video.com/hls/7TVJEREZ.m3u8","rights":"public"},{"name":"7TV Malaga","group":"General","logo":"","url":"https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8","rights":"public"},{"name":"7TV Sevilla","group":"General","logo":"","url":"https://especial7tv.gestec-video.com/hls/7TVSEVILLA.m3u8","rights":"public"},{"name":"8 La Marina TV","group":"General","logo":"","url":"https://streaming005.gestec-video.com/hls/canal24.m3u8","rights":"public"},{"name":"A Punt","group":"General;Public","logo":"","url":"https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NDY3NTY0Nzk0MDgzMDMwNDUifQ.o6wb_VA-TVxl3ERgr7FKLlaTjY7smErmsf73QAydySE/playlist-hls-dvr.m3u8","rights":"public"},{"name":"Activa TV","group":"Music","logo":"","url":"https://streamtv.mediasector.es/hls/activatv/index.m3u8","rights":"public"},{"name":"Alacanti TV (576p) [Not 24/7]","group":"General","logo":"","url":"https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8","rights":"public"},{"name":"Angel TV Spanish","group":"Religious","logo":"","url":"https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8","rights":"public"},{"name":"Arabi TV","group":"General","logo":"","url":"https://streamtv2.elitecomunicacion.cloud:3628/live/arabitv2025live.m3u8","rights":"public"},{"name":"BCN Gospel TV HD","group":"General","logo":"","url":"https://live1.ovalcast.com:3916/live/bcngospeltvlive.m3u8","rights":"public"},{"name":"Bom Cine","group":"Movies","logo":"","url":"https://cdn78-at.azotosolutions.com/cdnedge39/Canale3/master.m3u8","rights":"public"},{"name":"Bon Dia TV","group":"General;Public","logo":"","url":"https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Canal 3 TV Biar (480p) [Not 24/7]","group":"General","logo":"","url":"https://avantstreaming.es/hls/canal3.m3u8","rights":"public"},{"name":"Canal 33 Madrid","group":"Undefined","logo":"","url":"https://media2.streambrothers.com:1936/8140/8140/playlist.m3u8","rights":"public"},{"name":"Canal 4 Mancha Centro (720p) [Not 24/7]","group":"Undefined","logo":"","url":"https://5924d3ad0efcf.streamlock.net/canal4/canal4live/playlist.m3u8","rights":"public"},{"name":"Canal 45","group":"Undefined","logo":"","url":"https://nlb1-live.emitstream.com/hls/625csn5et2iszm9oze65/master.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "es",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "12tv",
+   "group": "General",
+   "logo": "",
+   "url": "https://cloud.streamingconnect.tv/hls/12tv/12tv2.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "28 kanala",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming.28kanala.eus/hls/z.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "3Cat Cameres del temps",
+   "group": "Public;Weather",
+   "logo": "",
+   "url": "https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "3Cat Plats bruts",
+   "group": "Classic;Comedy;Public;Series",
+   "logo": "",
+   "url": "https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "3CatInfo",
+   "group": "News;Public",
+   "logo": "",
+   "url": "https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "7TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://especial7tv.gestec-video.com/hls/regional.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "7TV Cordoba",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming004.gestec-video.com/hls/7TVCORDOBA.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "7TV Jaen",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "7TV Jerez",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming004.gestec-video.com/hls/7TVJEREZ.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "7TV Malaga",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "7TV Sevilla",
+   "group": "General",
+   "logo": "",
+   "url": "https://especial7tv.gestec-video.com/hls/7TVSEVILLA.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "8 La Marina TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming005.gestec-video.com/hls/canal24.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "A Punt",
+   "group": "General;Public",
+   "logo": "",
+   "url": "https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NDY3NTY0Nzk0MDgzMDMwNDUifQ.o6wb_VA-TVxl3ERgr7FKLlaTjY7smErmsf73QAydySE/playlist-hls-dvr.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Activa TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://streamtv.mediasector.es/hls/activatv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alacanti TV (576p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Angel TV Spanish",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Arabi TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://streamtv2.elitecomunicacion.cloud:3628/live/arabitv2025live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BCN Gospel TV HD",
+   "group": "General",
+   "logo": "",
+   "url": "https://live1.ovalcast.com:3916/live/bcngospeltvlive.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bon Dia TV",
+   "group": "General;Public",
+   "logo": "",
+   "url": "https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 3 TV Biar (480p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://avantstreaming.es/hls/canal3.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 33 Madrid",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://media2.streambrothers.com:1936/8140/8140/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 4 Mancha Centro (720p) [Not 24/7]",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://5924d3ad0efcf.streamlock.net/canal4/canal4live/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal 45",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://nlb1-live.emitstream.com/hls/625csn5et2iszm9oze65/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bom Cine",
+   "group": "Movies",
+   "logo": "",
+   "url": "https://cdn78-at.azotosolutions.com/cdnedge39/Canale3/master.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

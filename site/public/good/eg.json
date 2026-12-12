@@ -1,1 +1,127 @@
-{"cc":"eg","updated":"2026-12-11T00:00:00Z","checked":18,"items":[{"name":"Aghapy TV (1080p) [Not 24/7]","group":"Religious","logo":"","url":"https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8","rights":"public"},{"name":"Al Ghad TV","group":"News","logo":"","url":"https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8","rights":"public"},{"name":"ATVSat (1080p) [Not 24/7]","group":"Religious","logo":"","url":"https://stream.atvsat.com/atvsatlive/smil:atvsatlive.smil/playlist.m3u8","rights":"public"},{"name":"Coptic TV (720p) [Not 24/7]","group":"Religious","logo":"","url":"https://ctv.icopts.app/CTV/index.fmp4.m3u8","rights":"public"},{"name":"El Radio 9090 FM","group":"Music","logo":"","url":"https://9090video.mobtada.com/hls/stream.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Huda TV (720p) [Not 24/7]","group":"Religious","logo":"","url":"https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8","rights":"public"},{"name":"Hya TV","group":"Entertainment","logo":"","url":"https://freem3u.xyz/api/live/play.m3u8?vid=187","rights":"public"},{"name":"MBC 1 Egypt","group":"General","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8","rights":"public"},{"name":"MBC Masr","group":"General","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8","rights":"public"},{"name":"MBC Masr 2","group":"General","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8","rights":"public"},{"name":"MBC Masr Drama","group":"Series","logo":"","url":"https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8","rights":"public"},{"name":"Mekameleen TV","group":"News","logo":"","url":"https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8","rights":"public"},{"name":"Mix Hollywood","group":"Movies","logo":"","url":"https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"},{"name":"Watan TV","group":"General","logo":"","url":"https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "eg",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Aghapy TV (1080p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Al Ghad TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "ATVSat (1080p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://stream.atvsat.com/atvsatlive/smil:atvsatlive.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Coptic TV (720p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://ctv.icopts.app/CTV/index.fmp4.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "El Radio 9090 FM",
+   "group": "Music",
+   "logo": "",
+   "url": "https://9090video.mobtada.com/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Huda TV (720p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Hya TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://freem3u.xyz/api/live/play.m3u8?vid=187",
+   "rights": "public"
+  },
+  {
+   "name": "MBC 1 Egypt",
+   "group": "General",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "MBC Masr",
+   "group": "General",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "MBC Masr 2",
+   "group": "General",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "MBC Masr Drama",
+   "group": "Series",
+   "logo": "",
+   "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Mekameleen TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Watan TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

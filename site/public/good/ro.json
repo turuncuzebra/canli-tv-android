@@ -1,1 +1,176 @@
-{"cc":"ro","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"A7TV","group":"General","logo":"","url":"https://a7tvlive.ro/A7TV/A7TV/playlist.m3u8","rights":"public"},{"name":"Acces Direct","group":"Entertainment","logo":"","url":"https://live77cdn2.antenaplay.ro/live2_fast/ch6/stream.m3u8","rights":"public"},{"name":"Agro TV (Romania) (360p) [Not 24/7]","group":"Outdoor","logo":"","url":"https://agrotv.streamnet.ro/mobile_tv/agrotv.m3u8","rights":"public"},{"name":"Aleph News","group":"News","logo":"","url":"https://stream-aleph.m.ro/Aleph/ngrp:Alephnewsmain.stream_all/playlist.m3u8","rights":"public"},{"name":"Alfa Omega TV (1080p) [Not 24/7]","group":"Religious","logo":"","url":"https://aom-live.maghost.ro/aomTV/streams/OOztu5o9Fx6dh9mD1711027803849.m3u8","rights":"public"},{"name":"Angelus TV","group":"Religious","logo":"","url":"https://video.angelustv.ro/hls/angelustv.m3u8","rights":"public"},{"name":"Antena 1 (Romania) HD","group":"General","logo":"","url":"https://live77cdn2.antenaplay.ro/live2_aws4_sdi01/live2_aws4_sdi01_5000k.m3u8","rights":"public"},{"name":"Antena 3 Constanta","group":"News","logo":"","url":"https://streaming.eforie.city/memfs/7223115a-4f22-4e2c-86f5-354552acab7f.m3u8","rights":"public"},{"name":"Antena 3 Suceava","group":"News","logo":"","url":"https://livestream.a3sv.ro/master.m3u8","rights":"public"},{"name":"Antena International","group":"General","logo":"","url":"https://live77cdn2.antenaplay.ro/live2_sdi06/live2_sdi06.m3u8","rights":"public"},{"name":"Antena Monden","group":"Lifestyle","logo":"","url":"https://stream1.antenaplay.ro/live/AntenaMonden/playlist.m3u8","rights":"public"},{"name":"Antena Stars HD","group":"Entertainment","logo":"","url":"https://live77cdn2.antenaplay.ro/live2_aws4_sdi10/live2_aws4_sdi10_5000k.m3u8","rights":"public"},{"name":"AntenaPlay Events (576p) [Not 24/7]","group":"Sports","logo":"","url":"https://live77cdn2.antenaplay.ro/live2_sdi03/live2_sdi03_3000k.m3u8","rights":"public"},{"name":"AntenaSport","group":"Sports","logo":"","url":"https://stream1.antenaplay.ro/as/AS.ro/chunklist.m3u8","rights":"public"},{"name":"Arges TV","group":"General","logo":"","url":"https://btutzctahuf0wjoq.cdn.streamingserver.io/hls/yjvam8hlp2g3u08z02tv0yz66rq3cy.m3u8","rights":"public"},{"name":"AS TV","group":"General","logo":"","url":"https://s2.netstreaming.eu/astv.m3u8","rights":"public"},{"name":"Atomic Academy TV","group":"Music","logo":"","url":"https://atomic.streamnet.ro/academia.m3u8","rights":"public"},{"name":"Atomic TV","group":"Music","logo":"","url":"https://atomic.streamnet.ro/atomictv.m3u8","rights":"public"},{"name":"B1","group":"News","logo":"","url":"https://hls02ns.antenaplay.ro/hls/b1-tv-hd/index.m3u8","rights":"public"},{"name":"Banat TV","group":"General","logo":"","url":"https://www.btv.ro/hls/banat-tv.m3u8","rights":"public"},{"name":"Bihor TV","group":"General","logo":"","url":"https://bihor-tv.ro/hls/bihortv.m3u8","rights":"public"},{"name":"Bollywood Classic Romania","group":"Classic;Movies","logo":"","url":"https://hls02ns.antenaplay.ro/hls/bollywood-sd/index.m3u8","rights":"public"},{"name":"Boom TV","group":"Music","logo":"","url":"https://tvboom.ro/live-tv/live.m3u8","rights":"public"},{"name":"Bucovina TV","group":"Undefined","logo":"","url":"https://www.bucovinatv.ro/proxy/video/playlist.m3u8","rights":"public"},{"name":"Chefi.ro","group":"Cooking","logo":"","url":"https://live77cdn2.antenaplay.ro/live2_aws4_sdi13/live2_aws4_sdi13.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "ro",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "A7TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://a7tvlive.ro/A7TV/A7TV/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Acces Direct",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://live77cdn2.antenaplay.ro/live2_fast/ch6/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Agro TV (Romania) (360p) [Not 24/7]",
+   "group": "Outdoor",
+   "logo": "",
+   "url": "https://agrotv.streamnet.ro/mobile_tv/agrotv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Aleph News",
+   "group": "News",
+   "logo": "",
+   "url": "https://stream-aleph.m.ro/Aleph/ngrp:Alephnewsmain.stream_all/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Alfa Omega TV (1080p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://aom-live.maghost.ro/aomTV/streams/OOztu5o9Fx6dh9mD1711027803849.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Angelus TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://video.angelustv.ro/hls/angelustv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Antena 1 (Romania) HD",
+   "group": "General",
+   "logo": "",
+   "url": "https://live77cdn2.antenaplay.ro/live2_aws4_sdi01/live2_aws4_sdi01_5000k.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Antena 3 Constanta",
+   "group": "News",
+   "logo": "",
+   "url": "https://streaming.eforie.city/memfs/7223115a-4f22-4e2c-86f5-354552acab7f.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Antena 3 Suceava",
+   "group": "News",
+   "logo": "",
+   "url": "https://livestream.a3sv.ro/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Antena International",
+   "group": "General",
+   "logo": "",
+   "url": "https://live77cdn2.antenaplay.ro/live2_sdi06/live2_sdi06.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Antena Monden",
+   "group": "Lifestyle",
+   "logo": "",
+   "url": "https://stream1.antenaplay.ro/live/AntenaMonden/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Antena Stars HD",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://live77cdn2.antenaplay.ro/live2_aws4_sdi10/live2_aws4_sdi10_5000k.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "AntenaPlay Events (576p) [Not 24/7]",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://live77cdn2.antenaplay.ro/live2_sdi03/live2_sdi03_3000k.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Arges TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://btutzctahuf0wjoq.cdn.streamingserver.io/hls/yjvam8hlp2g3u08z02tv0yz66rq3cy.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "AS TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://s2.netstreaming.eu/astv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Atomic Academy TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://atomic.streamnet.ro/academia.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Atomic TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://atomic.streamnet.ro/atomictv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "B1",
+   "group": "News",
+   "logo": "",
+   "url": "https://hls02ns.antenaplay.ro/hls/b1-tv-hd/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Banat TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://www.btv.ro/hls/banat-tv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bihor TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://bihor-tv.ro/hls/bihortv.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bollywood Classic Romania",
+   "group": "Classic;Movies",
+   "logo": "",
+   "url": "https://hls02ns.antenaplay.ro/hls/bollywood-sd/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Boom TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://tvboom.ro/live-tv/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bucovina TV",
+   "group": "Undefined",
+   "logo": "",
+   "url": "https://www.bucovinatv.ro/proxy/video/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Chefi.ro",
+   "group": "Cooking",
+   "logo": "",
+   "url": "https://live77cdn2.antenaplay.ro/live2_aws4_sdi13/live2_aws4_sdi13.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

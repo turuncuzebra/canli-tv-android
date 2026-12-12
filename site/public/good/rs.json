@@ -1,1 +1,176 @@
-{"cc":"rs","updated":"2026-12-11T00:00:00Z","checked":25,"items":[{"name":"IDJTV","group":"Music","logo":"","url":"https://best-str.umn.cdn.united.cloud/stream?channel=idjhd&p=In$trum300na765ta&player=m3u8&sp=idjtv&stream=hp1400&u=idjtv","rights":"public"},{"name":"Kurir TV","group":"News","logo":"","url":"https://static.am.mediaoutcast.com/storage/nQJnjJkO/nQJnjJkO/stream/O68x4o8g/720p/720p.m3u8","rights":"public"},{"name":"Nova","group":"General","logo":"","url":"https://best-str.umn.cdn.united.cloud/stream?channel=novashd&p=n0v43!23t001&player=m3u8&sp=novas&stream=hp7000&u=novas","rights":"public"},{"name":"Novosadska TV","group":"General","logo":"","url":"https://live.novosadska.tv/hls/mystream.m3u8","rights":"public"},{"name":"Pannon TV","group":"General","logo":"","url":"https://stream.nmih.hu:4102/live.m3u8","rights":"public"},{"name":"Radio Hit FM TV","group":"Music","logo":"","url":"https://peer2.tdiradio.com/static/streaming-playlists/hls/bab99862-ec1c-474f-9a02-4f8c8677d565/0.m3u8","rights":"public"},{"name":"Radio Karolina TV","group":"Music","logo":"","url":"https://peer2.tdiradio.com/static/streaming-playlists/hls/4207de1d-52e8-4591-ad9e-218069b864d1/0.m3u8","rights":"public"},{"name":"Radio Lola TV (720p) [Not 24/7]","group":"Music","logo":"","url":"https://peer2.tdiradio.com/static/streaming-playlists/hls/7c3ea8d3-49dc-4e1b-8b1e-dc6fab71f5cf/0.m3u8","rights":"public"},{"name":"RTS 2 (720p) [Not 24/7]","group":"Culture","logo":"","url":"https://webtvstream.bhtelecom.ba/rts2.m3u8","rights":"public"},{"name":"RTS Svet","group":"General","logo":"","url":"https://webtvstream.bhtelecom.ba/rts_svet.m3u8","rights":"public"},{"name":"RTV Bap","group":"General","logo":"","url":"https://53be5ef2d13aa.streamlock.net/rtvbap/uzivo/playlist.m3u8","rights":"public"},{"name":"RTV Novi Pazar","group":"General","logo":"","url":"https://tv.rtvnp.rs/stream.m3u8","rights":"public"},{"name":"Sandzak TV","group":"General","logo":"","url":"https://streaming.iptv.nextfiber.rs/nxt004/master.m3u8","rights":"public"},{"name":"Sci Fi","group":"Series","logo":"","url":"https://webtvstream.bhtelecom.ba/sci-fi.m3u8","rights":"public"},{"name":"SOS Kanal Plus","group":"Sports","logo":"","url":"https://53be5ef2d13aa.streamlock.net/soskanalplus/soskanalplus.stream/playlist.m3u8","rights":"public"},{"name":"Super TV Smederevo","group":"General","logo":"","url":"https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8","rights":"public"},{"name":"TDI Radio TV","group":"Music","logo":"","url":"https://peer2.tdiradio.com/static/streaming-playlists/hls/8f5d84ce-e8ac-4109-9975-9665f5605557/master.m3u8","rights":"public"},{"name":"TV Arta","group":"News","logo":"","url":"https://gjirafa-video-live.gjirafa.net/gjvideo-live/mps-vgx-u9p-qv1/index.m3u8","rights":"public"},{"name":"TV AS","group":"General","logo":"","url":"https://stream.toobimedia.org/public/assabac.m3u8","rights":"public"},{"name":"TV Hram (576p) [Not 24/7]","group":"Religious","logo":"","url":"https://vod1.laki.eu/live/hram/index.m3u8","rights":"public"},{"name":"TV Jefimija","group":"General","logo":"","url":"https://live.jefimija.eu/hls/stream.m3u8","rights":"public"},{"name":"TV Kragujevac","group":"General","logo":"","url":"https://edge-rs-03.maksnet.tv/rtvkg/uzivo/playlist.m3u8","rights":"public"},{"name":"TV Panon","group":"General","logo":"","url":"https://stream2.nmih.hu:4102/live.m3u8","rights":"public"},{"name":"TV Pi Kanal (576p) [Not 24/7]","group":"General","logo":"","url":"https://stream.pikanal.rs/pikanal/pgm.m3u8","rights":"public"},{"name":"TV Pirot (576p) [Not 24/7]","group":"General","logo":"","url":"https://edge-rs-01.maksnet.tv/tvpirot/uzivo/playlist.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "rs",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "IDJTV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://best-str.umn.cdn.united.cloud/stream?channel=idjhd&p=In$trum300na765ta&player=m3u8&sp=idjtv&stream=hp1400&u=idjtv",
+   "rights": "public"
+  },
+  {
+   "name": "Kurir TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://static.am.mediaoutcast.com/storage/nQJnjJkO/nQJnjJkO/stream/O68x4o8g/720p/720p.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Nova",
+   "group": "General",
+   "logo": "",
+   "url": "https://best-str.umn.cdn.united.cloud/stream?channel=novashd&p=n0v43!23t001&player=m3u8&sp=novas&stream=hp7000&u=novas",
+   "rights": "public"
+  },
+  {
+   "name": "Novosadska TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.novosadska.tv/hls/mystream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Radio Hit FM TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://peer2.tdiradio.com/static/streaming-playlists/hls/bab99862-ec1c-474f-9a02-4f8c8677d565/0.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Radio Karolina TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://peer2.tdiradio.com/static/streaming-playlists/hls/4207de1d-52e8-4591-ad9e-218069b864d1/0.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Radio Lola TV (720p) [Not 24/7]",
+   "group": "Music",
+   "logo": "",
+   "url": "https://peer2.tdiradio.com/static/streaming-playlists/hls/7c3ea8d3-49dc-4e1b-8b1e-dc6fab71f5cf/0.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "RTS 2 (720p) [Not 24/7]",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://webtvstream.bhtelecom.ba/rts2.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "RTS Svet",
+   "group": "General",
+   "logo": "",
+   "url": "https://webtvstream.bhtelecom.ba/rts_svet.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "RTV Novi Pazar",
+   "group": "General",
+   "logo": "",
+   "url": "https://tv.rtvnp.rs/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sandzak TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://streaming.iptv.nextfiber.rs/nxt004/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sci Fi",
+   "group": "Series",
+   "logo": "",
+   "url": "https://webtvstream.bhtelecom.ba/sci-fi.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Super TV Smederevo",
+   "group": "General",
+   "logo": "",
+   "url": "https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TDI Radio TV",
+   "group": "Music",
+   "logo": "",
+   "url": "https://peer2.tdiradio.com/static/streaming-playlists/hls/8f5d84ce-e8ac-4109-9975-9665f5605557/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Arta",
+   "group": "News",
+   "logo": "",
+   "url": "https://gjirafa-video-live.gjirafa.net/gjvideo-live/mps-vgx-u9p-qv1/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV AS",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.toobimedia.org/public/assabac.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Hram (576p) [Not 24/7]",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://vod1.laki.eu/live/hram/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Jefimija",
+   "group": "General",
+   "logo": "",
+   "url": "https://live.jefimija.eu/hls/stream.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Kragujevac",
+   "group": "General",
+   "logo": "",
+   "url": "https://edge-rs-03.maksnet.tv/rtvkg/uzivo/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Panon",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream2.nmih.hu:4102/live.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Pi Kanal (576p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.pikanal.rs/pikanal/pgm.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Pirot (576p) [Not 24/7]",
+   "group": "General",
+   "logo": "",
+   "url": "https://edge-rs-01.maksnet.tv/tvpirot/uzivo/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "RTV Bap",
+   "group": "General",
+   "logo": "",
+   "url": "https://53be5ef2d13aa.streamlock.net/rtvbap/uzivo/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "SOS Kanal Plus",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://53be5ef2d13aa.streamlock.net/soskanalplus/soskanalplus.stream/playlist.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

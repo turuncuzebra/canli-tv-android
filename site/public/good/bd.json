@@ -1,1 +1,149 @@
-{"cc":"bd","updated":"2026-12-11T00:00:00Z","checked":23,"items":[{"name":"Ananda TV","group":"Entertainment","logo":"","url":"https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8","rights":"public"},{"name":"Azan TV","group":"Religious","logo":"","url":"https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8","rights":"public"},{"name":"Bangla Vision","group":"General","logo":"","url":"https://tvsen5.aynaott.com/banglavision/index.m3u8","rights":"public"},{"name":"Boishakhi TV","group":"General","logo":"","url":"https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8","rights":"public"},{"name":"BTL TV","group":"Religious","logo":"","url":"https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8","rights":"public"},{"name":"Channel S","group":"Culture","logo":"","url":"https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/channels.stream/live-orgin/channels.stream/playlist.m3u8","rights":"public"},{"name":"Channel S","group":"Culture","logo":"","url":"https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8","rights":"public"},{"name":"Deshi TV","group":"General","logo":"","url":"https://deshitv.deshitv24.net/live/myStream/playlist.m3u8","rights":"public"},{"name":"Ekushey TV","group":"News","logo":"","url":"https://ekusheyserver.com/etvlivesn.m3u8","rights":"public"},{"name":"FIFA+","group":"Spor","logo":"","url":"https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8","rights":"public"},{"name":"Jalsha Movies","group":"Movies","logo":"","url":"https://box.bbaria.net:8083/Jalsha_Movie/tracks-v1a1/mono.m3u8","rights":"public"},{"name":"M3U World 4K","group":"General","logo":"","url":"https://m3uworld4k.paid4k.workers.dev/index.m3u8","rights":"public"},{"name":"My TV","group":"General","logo":"","url":"https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8","rights":"public"},{"name":"NAN TV","group":"News","logo":"","url":"https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/nantv.stream/live-orgin/nantv.stream/playlist.m3u8","rights":"public"},{"name":"Nexus TV","group":"General","logo":"","url":"https://tvsen6.aynaott.com/Epm7WrFa/index.m3u8","rights":"public"},{"name":"NTV","group":"General","logo":"","url":"https://tvsen5.aynaott.com/xV4jEKf3D9zc/index.m3u8","rights":"public"},{"name":"Peace TV Bangla","group":"Religious","logo":"","url":"https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8","rights":"public"},{"name":"Rajdhani TV SD","group":"General","logo":"","url":"https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8","rights":"public"},{"name":"Red Bull TV","group":"Spor","logo":"","url":"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8","rights":"public"},{"name":"Sport1","group":"Spor","logo":"","url":"https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8","rights":"public"},{"name":"Star Jalsha HD","group":"Entertainment","logo":"","url":"https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8","rights":"public"},{"name":"Trace Sport Stars","group":"Spor","logo":"","url":"https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8","rights":"public"},{"name":"Zee Bangla HD","group":"Entertainment","logo":"","url":"https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeBanglaHD.m3u8","rights":"public"}],"filtered":true}
+{
+ "cc": "bd",
+ "updated": "2026-12-12T21:17:58Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Ananda TV",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Azan TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Boishakhi TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "BTL TV",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Channel S",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/channels.stream/live-orgin/channels.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Channel S",
+   "group": "Culture",
+   "logo": "",
+   "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Deshi TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://deshitv.deshitv24.net/live/myStream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Ekushey TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://ekusheyserver.com/etvlivesn.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "FIFA+",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "M3U World 4K",
+   "group": "General",
+   "logo": "",
+   "url": "https://m3uworld4k.paid4k.workers.dev/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "My TV",
+   "group": "General",
+   "logo": "",
+   "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "NAN TV",
+   "group": "News",
+   "logo": "",
+   "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/nantv.stream/live-orgin/nantv.stream/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "NTV",
+   "group": "General",
+   "logo": "",
+   "url": "https://protokolldns.xyz/ntv.l.i.v.e5547892023/index.m3u8",
+   "rights": "public",
+   "tamir": "https://tvsen5.aynaott.com/xV4jEKf3D9zc/index.m3u8"
+  },
+  {
+   "name": "Peace TV Bangla",
+   "group": "Religious",
+   "logo": "",
+   "url": "https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Rajdhani TV SD",
+   "group": "General",
+   "logo": "",
+   "url": "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Red Bull TV",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Sport1",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Star Jalsha HD",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Trace Sport Stars",
+   "group": "Spor",
+   "logo": "",
+   "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Zee Bangla HD",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeBanglaHD.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}
