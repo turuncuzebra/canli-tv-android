@@ -63,6 +63,7 @@ public class MultiActivity extends android.app.Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        registerBackHandler();
         list = new ArrayList<Channel>(ChannelRepo.all(this));   // ülke değişse de bu ekran etkilenmesin
         // HATA (tur 1): boş listede idx % list.size() ArithmeticException veriyordu.
         if (list.isEmpty()) {
@@ -1346,6 +1347,23 @@ public class MultiActivity extends android.app.Activity {
     @Override
     public void onBackPressed() {
         goHome();
+    }
+
+    /**
+     * v10.57: Android 16 (targetSdk 36) geri tuşu.
+     *
+     * <p>Android 16'da geri tuşu {@link #onBackPressed()} metodunu çağırmıyor.
+     * Çoklu ekran bu yüzden geri tuşunda kapanıp ses çalmaya devam ediyordu.
+     */
+    private void registerBackHandler() {
+        if (android.os.Build.VERSION.SDK_INT < 33) return;
+        try {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    new android.window.OnBackInvokedCallback() {
+                        @Override public void onBackInvoked() { goHome(); }
+                    });
+        } catch (Throwable ignored) { }
     }
 
     private void goHome() {

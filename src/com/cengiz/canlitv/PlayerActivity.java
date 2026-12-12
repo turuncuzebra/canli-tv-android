@@ -550,6 +550,7 @@ public class PlayerActivity extends android.app.Activity {
         });
         setContentView(outer);
         buildPipBar();   // v10.57: turuncu PiP düğmeleri (hep gizli, yalnız PiP'te görünür)
+        registerBackHandler();
         watchNetwork();
 
         // Ekonomi modu: ekran kapanınca video indirmeyi durdur, sadece sesi sürdür.
@@ -1891,6 +1892,24 @@ public class PlayerActivity extends android.app.Activity {
      */
     @Override
     public void onBackPressed() { goHome(); }
+
+    /**
+     * v10.57: Android 16 (targetSdk 36) geri tuşu.
+     *
+     * <p>Android 16'da geri tuşu {@link #onBackPressed()} metodunu çağırmıyor;
+     * bu yüzden oynatıcıda geri tuşu ana sayfaya dönmüyordu. Geri çağrısı
+     * ayrıca kayıt edilir; eski sürümlerde bu adım sessizce atlanır.
+     */
+    private void registerBackHandler() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        try {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    new android.window.OnBackInvokedCallback() {
+                        @Override public void onBackInvoked() { goHome(); }
+                    });
+        } catch (Throwable ignored) { }
+    }
 
     private void goHome() {
         AudioService.stop(this);

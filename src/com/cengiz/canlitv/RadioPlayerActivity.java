@@ -34,7 +34,17 @@ public class RadioPlayerActivity extends Activity {
     private static boolean loaded = false;
 
     private int index = 0;
-    private TextView nameView, metaView, statusView, sleepLabel, numView;
+    private TextView nameView, metaView, statusView, sleepLabel, numView, favBtn;
+
+    /** v10.57: favori düğmesi, o an çalan istasyona göre turuncu ya da soluk görünür. */
+    private void paintFav() {
+        if (favBtn == null) return;
+        try {
+            boolean on = Prefs.favs(this).contains(urls.get(index));
+            favBtn.setText(I18n.t(this, on ? "★ Favori" : "⭐ Favori"));
+            favBtn.setTextColor(on ? 0xFFFF8A00 : TEXT);
+        } catch (Exception ignored) { }
+    }
     private TextView dataView;   // v10.53: TV + radyo verisi ve kota yüzdesi
     private int tickCount = 0;
     private RingGauge ringGauge;
@@ -116,6 +126,51 @@ public class RadioPlayerActivity extends Activity {
             @Override public void onClick(View v) { sleepDialog(); }
         });
         head.addView(sleepBtn);
+
+        // v10.57: favori + paylaş (kullanıcı isteği).
+        favBtn = chip(I18n.t(this, "⭐ Favori"));
+        favBtn.setTextSize(12);
+        favBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                try {
+                    String u = urls.get(index);
+                    Prefs.toggleFav(RadioPlayerActivity.this, u);
+                    boolean on = Prefs.favs(RadioPlayerActivity.this).contains(u);
+                    paintFav();
+                    Toast.makeText(RadioPlayerActivity.this,
+                            I18n.t(RadioPlayerActivity.this,
+                                    on ? "Favorilere eklendi" : "Favorilerden çıkarıldı"),
+                            Toast.LENGTH_SHORT).show();
+                } catch (Exception e) {
+                    Toast.makeText(RadioPlayerActivity.this, "Favori kaydedilemedi",
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        head.addView(favBtn);
+
+        TextView shareBtn = chip(I18n.t(this, "🔗 Paylaş"));
+        shareBtn.setTextSize(12);
+        shareBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                try {
+                    String nm = names.get(index);
+                    String u = urls.get(index);
+                    android.content.Intent s = new android.content.Intent(
+                            android.content.Intent.ACTION_SEND);
+                    s.setType("text/plain");
+                    s.putExtra(android.content.Intent.EXTRA_SUBJECT, nm);
+                    s.putExtra(android.content.Intent.EXTRA_TEXT, nm + "\n" + u
+                            + "\n\nUMAY Multi TV · https://play.google.com/store/apps/details?id=com.cengiz.canlitv");
+                    startActivity(android.content.Intent.createChooser(s,
+                            I18n.t(RadioPlayerActivity.this, "Paylaş")));
+                } catch (Exception e) {
+                    Toast.makeText(RadioPlayerActivity.this, "Paylaşım açılamadı",
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        head.addView(shareBtn);
         TextView stopBtn = chip(I18n.t(this, "Durdur"));
         stopBtn.setTextSize(12);
         stopBtn.setOnClickListener(new View.OnClickListener() {
@@ -551,6 +606,7 @@ public class RadioPlayerActivity extends Activity {
         customStatus = false;
         if (sleepLabel != null)
             sleepLabel.setText(AudioService.sleepLeft() > 0 ? I18n.t(this, "Uyku ✓") : I18n.t(this, "Uyku"));
+        paintFav();
         // ilk denemede ses gelince durum yazisi "bağlanıyor…" da kalıyordu (9.83)
         ui.removeCallbacks(statusSync);
         ui.post(statusSync);
