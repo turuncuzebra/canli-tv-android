@@ -110,7 +110,7 @@ public class RadioPlayerActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         // v10.60: alt şerit (veri + reklam) sabit durduğu için son satır
         // düğmeleri onun altında kalıyordu. Altta boşluk bırakılır.
-        root.setPadding(dp(16), dp(6), dp(16), dp(120));
+        root.setPadding(dp(16), dp(6), dp(16), dp(100));
 
         // v10.59: düğmeler iki satıra bölündü. Önceki tek satırda 7 düğme ekrana
         // sığmıyordu; geri/kapat ve kayıt düğmeleri görünmez oluyordu.
@@ -356,7 +356,7 @@ public class RadioPlayerActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         // v10.44: halka kutusu 214dp → 150dp; ekran tek sayfaya sığsın.
         glass.addView(ringBox, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(136)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(112)));
 
         // v10.46: halkanın altındaki küçük ekolayzır kaldırıldı.
         // Ekranda iki ekolayzır vardı; asıl (ayarlanabilir) olan alttaki kart.
@@ -378,6 +378,33 @@ public class RadioPlayerActivity extends Activity {
         dataView.setPadding(0, 0, 0, dp(2));
         glass.addView(dataView);
         updateDataLine();
+
+        // v10.62: önceki / oynat / sonraki düğmeleri büyük kartın İÇİNE alındı.
+        // Sayfanın en altında yarım kalıyorlardı; artık kartın parçası.
+        LinearLayout nav = new LinearLayout(this);
+        nav.setGravity(Gravity.CENTER);
+        nav.setPadding(0, dp(6), 0, 0);
+        TextView prev = bigButton("⏮");
+        prev.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { changeStation(-1); }
+        });
+        TextView play = bigButton("⏸");
+        play.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                AudioService.toggleStatic();
+                playing = !playing;
+                ((TextView) v).setText(playing ? "⏸" : "▶");
+                Toast.makeText(RadioPlayerActivity.this,
+                        I18n.t(RadioPlayerActivity.this, playing ? "Devam ediyor" : "Duraklatıldı"),
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+        TextView next = bigButton("⏭");
+        next.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { changeStation(1); }
+        });
+        nav.addView(prev); nav.addView(play); nav.addView(next);
+        glass.addView(nav);
         root.addView(glass);
 
         // v10.44: "Tekrar dene / Sonraki kanal" satırı kaldırıldı (ekran tek sayfaya sığsın).
@@ -431,7 +458,7 @@ public class RadioPlayerActivity extends Activity {
         bands.setOrientation(LinearLayout.HORIZONTAL);
         bands.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(92));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(80));
         blp.topMargin = dp(4);
         eqCard.addView(bands, blp);
 
@@ -462,11 +489,11 @@ public class RadioPlayerActivity extends Activity {
         eqNote.setGravity(Gravity.CENTER);
         eqNote.setPadding(0, dp(6), 0, 0);
         eqCard.addView(eqNote);
-        root.addView(eqCard);
-
+        // v10.62: hazır ayarlar (Konuşma/Müzik/Bas/Düz) kartın İÇİNE alındı.
+        // Sayfanın altına taşıp kesiliyorlardı.
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
-        row.setPadding(0, dp(8), 0, 0);
+        row.setPadding(0, dp(6), 0, 0);
         TextView speech = chip(I18n.t(this, "🎙 Konuşma"));
         speech.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { applyPreset(faders, "speech"); }
@@ -484,29 +511,8 @@ public class RadioPlayerActivity extends Activity {
             @Override public void onClick(View v) { applyPreset(faders, "flat"); }
         });
         row.addView(speech); row.addView(music); row.addView(bass); row.addView(flat);
-        root.addView(row);
-
-        LinearLayout nav = new LinearLayout(this);
-        nav.setGravity(Gravity.CENTER);
-        nav.setPadding(0, dp(6), 0, dp(2));
-        TextView prev = bigButton("⏮");
-        prev.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { changeStation(-1); }
-        });
-        TextView play = bigButton("⏸");
-        play.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                AudioService.toggleStatic();
-                playing = !playing;
-                ((TextView) v).setText(playing ? "⏸" : "▶");
-            }
-        });
-        TextView next = bigButton("⏭");
-        next.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { changeStation(1); }
-        });
-        nav.addView(prev); nav.addView(play); nav.addView(next);
-        root.addView(nav);
+        eqCard.addView(row);
+        root.addView(eqCard);
 
         scroll.addView(root);
         AdManager.wrap(this, scroll, urls.get(index));

@@ -1058,10 +1058,10 @@ public class MainActivity extends android.app.Activity
             // Radyo çalarken kayan yazı açılır.
             brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
             brandTitle.setSelected(true);
-            // v10.59: küçük harf + emoji yok; yazı ekrana sığsın.
-            String txt = ("♪ " + nm + " " + I18n.t(this, "çalıyor")
-                    + "  ·  " + I18n.t(this, "umay canlı multi tv ve radyo") + "  ♫")
-                    .toLowerCase(new java.util.Locale("tr"));
+            // v10.62: istasyon adının HARFLERİ korunur (TRT Radyo büyük kalır).
+            // Yalnız kendi sloganımız küçük harf yazılır; emoji yok.
+            String txt = "♪ " + nm + " " + I18n.t(this, "çalıyor")
+                    + "  ·  " + I18n.t(this, "umay canlı multi tv ve radyo") + "  ♫";
             // Aynı yazı yeniden yazılırsa kayan yazı baştan başlıyordu ("bir anda geliyor").
             if (!txt.equals(marka)) {
                 marka = txt;
