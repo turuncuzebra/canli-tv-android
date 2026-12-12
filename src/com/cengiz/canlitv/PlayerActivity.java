@@ -116,6 +116,14 @@ public class PlayerActivity extends android.app.Activity {
     static PlayerActivity CURRENT;
     /** v10.57: yüzen pencerede turuncu düğme şeridi. */
     private android.widget.LinearLayout pipBar;
+    /** v10.58: gizli düğmeleri geri getiren görünmez şerit. */
+    private View pipHot;
+    /** v10.58: düğme şeridi 4 saniye sonra kendiliğinden gizlenir (videoyu kapatmasın). */
+    private final Runnable hidePipBar = new Runnable() {
+        @Override public void run() {
+            if (pipBar != null) pipBar.setVisibility(View.GONE);
+        }
+    };
 
     /** PiP düğmelerinden kanal değiştirme. */
     void pipStep(int d) { try { step(d); } catch (Throwable ignored) { } }
@@ -1610,7 +1618,29 @@ public class PlayerActivity extends android.app.Activity {
                     FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                     Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
             addContentView(pipBar, lp);
+
+            // v10.58: düğmeler gizlendikten sonra aynı yere dokununca geri gelir.
+            // Görünmez şerit yalnız pencerenin alt kısmını kaplar; videoyu kapatmaz.
+            pipHot = new View(this);
+            pipHot.setBackgroundColor(0x00000000);
+            pipHot.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { showPipBar(); }
+            });
+            FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, dp(48),
+                    Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+            addContentView(pipHot, hp);
+            pipBar.bringToFront();
         } catch (Throwable ignored) { }
+    }
+
+    /** Düğme şeridini gösterir, 4 saniyelik gizlenme sayacını baştan başlatır. */
+    private void showPipBar() {
+        if (pipBar == null) return;
+        pipBar.setVisibility(View.VISIBLE);
+        pipBar.bringToFront();
+        ui.removeCallbacks(hidePipBar);
+        ui.postDelayed(hidePipBar, 4000);
     }
 
     private android.widget.TextView pipBtn(String text, final int step) {
@@ -1632,6 +1662,7 @@ public class PlayerActivity extends android.app.Activity {
         b.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 try {
+                    showPipBar();
                     if (step == 0) finish(); else pipStep(step);
                 } catch (Throwable ignored) { }
             }
@@ -1803,8 +1834,13 @@ public class PlayerActivity extends android.app.Activity {
         super.onPictureInPictureModeChanged(inPip, cfg);
         pipMode = inPip;
         // v10.57: turuncu düğme şeridi yalnız yüzen pencerede görünür.
+        // v10.58: 4 saniye sonra gizlenir; videoya dokununca geri gelir.
         try {
-            if (pipBar != null) pipBar.setVisibility(inPip ? View.VISIBLE : View.GONE);
+            if (inPip) showPipBar();
+            else {
+                ui.removeCallbacks(hidePipBar);
+                if (pipBar != null) pipBar.setVisibility(View.GONE);
+            }
         } catch (Throwable ignored) { }
         // v10.30: pencere boyutu değişti — inset boşlukları yeniden hesaplanır.
         if (outer != null) {
