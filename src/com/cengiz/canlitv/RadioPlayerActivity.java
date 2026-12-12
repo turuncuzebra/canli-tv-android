@@ -45,6 +45,19 @@ public class RadioPlayerActivity extends Activity {
             favBtn.setTextColor(on ? 0xFFFF8A00 : TEXT);
         } catch (Exception ignored) { }
     }
+    /** Üst şeritteki düğmeler eşit genişlikte: hepsi ekrana sığar (v10.59). */
+    private void fit(TextView v) {
+        try {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            lp.setMargins(dp(3), 0, dp(3), dp(2));
+            v.setLayoutParams(lp);
+            v.setGravity(Gravity.CENTER);
+            v.setSingleLine(true);
+            v.setTextSize(11);
+        } catch (Throwable ignored) { }
+    }
+
     private TextView dataView;   // v10.53: TV + radyo verisi ve kota yüzdesi
     private int tickCount = 0;
     private RingGauge ringGauge;
@@ -95,15 +108,22 @@ public class RadioPlayerActivity extends Activity {
         scroll.setFitsSystemWindows(true);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(16), dp(6), dp(16), dp(8));
+        // v10.60: alt şerit (veri + reklam) sabit durduğu için son satır
+        // düğmeleri onun altında kalıyordu. Altta boşluk bırakılır.
+        root.setPadding(dp(16), dp(6), dp(16), dp(120));
 
+        // v10.59: düğmeler iki satıra bölündü. Önceki tek satırda 7 düğme ekrana
+        // sığmıyordu; geri/kapat ve kayıt düğmeleri görünmez oluyordu.
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView close = chip(I18n.t(this, "◀ Liste"));
+        LinearLayout head2 = new LinearLayout(this);
+        head2.setGravity(Gravity.CENTER_VERTICAL);
+        TextView close = chip(I18n.t(this, "◀ Geri"));
         close.setTextSize(12);
         close.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }
         });
+        fit(close);
         head.addView(close);
         // Ana sayfa: radyo calmaya devam eder (arka plan), liste ekrani kapanir
         TextView home = chip(I18n.t(this, "🏠 Ana"));
@@ -116,16 +136,18 @@ public class RadioPlayerActivity extends Activity {
                 startActivity(m);
             }
         });
-        head.addView(home);
+        fit(home);
+        head2.addView(home);
 
         // uyku zamanlayici: gece dinlerken belirli sure sonra durdur
-        final TextView sleepBtn = chip(I18n.t(this, "Uyku"));
+        final TextView sleepBtn = chip(I18n.t(this, "⏰ Uyku"));
         sleepLabel = sleepBtn;
         sleepBtn.setTextSize(12);
         sleepBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { sleepDialog(); }
         });
-        head.addView(sleepBtn);
+        fit(sleepBtn);
+        head2.addView(sleepBtn);
 
         // v10.57: favori + paylaş (kullanıcı isteği).
         favBtn = chip(I18n.t(this, "⭐ Favori"));
@@ -147,7 +169,8 @@ public class RadioPlayerActivity extends Activity {
                 }
             }
         });
-        head.addView(favBtn);
+        fit(favBtn);
+        head2.addView(favBtn);
 
         TextView shareBtn = chip(I18n.t(this, "🔗 Paylaş"));
         shareBtn.setTextSize(12);
@@ -170,20 +193,25 @@ public class RadioPlayerActivity extends Activity {
                 }
             }
         });
-        head.addView(shareBtn);
-        TextView stopBtn = chip(I18n.t(this, "Durdur"));
+        fit(shareBtn);
+        head2.addView(shareBtn);
+        TextView stopBtn = chip(I18n.t(this, "⏹ Durdur"));
         stopBtn.setTextSize(12);
         stopBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 AudioService.stop(RadioPlayerActivity.this);
                 statusView.setText(I18n.t(RadioPlayerActivity.this, "durduruldu"));
                 playing = false;
+                Toast.makeText(RadioPlayerActivity.this,
+                        I18n.t(RadioPlayerActivity.this, "Radyo durduruldu"),
+                        Toast.LENGTH_SHORT).show();
             }
         });
+        fit(stopBtn);
         head.addView(stopBtn);
 
         // Radyo kaydı: her ülkede, her istasyonda. Dosya Music/UMay-Radyo'ya gider.
-        final String recLabel = I18n.t(this, "\u23FA Kaydet");
+        final String recLabel = I18n.t(this, "⏺ Kayıt");
         final TextView recBtn = chip(recLabel);
         recBtn.setTextSize(12);
         recBtn.setOnClickListener(new View.OnClickListener() {
@@ -237,8 +265,27 @@ public class RadioPlayerActivity extends Activity {
                         Toast.LENGTH_SHORT).show();
             }
         });
+        fit(recBtn);
         head.addView(recBtn);
+
+        // v10.59: tek dokunuşla kapat — sesi durdurur ve bu ekranı kapatır.
+        TextView quitBtn = chip(I18n.t(this, "✕ Kapat"));
+        quitBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                try {
+                    if (rec.isRunning()) rec.stop();
+                    AudioService.stop(RadioPlayerActivity.this);
+                    Toast.makeText(RadioPlayerActivity.this,
+                            I18n.t(RadioPlayerActivity.this, "Radyo kapatıldı"),
+                            Toast.LENGTH_SHORT).show();
+                    finish();
+                } catch (Throwable ignored) { }
+            }
+        });
+        fit(quitBtn);
+        head.addView(quitBtn);
         root.addView(head);
+        root.addView(head2);
 
         // ---------- v10.02: radyo paneli (tasarım 2 — cam + neon halka) ----------
         LinearLayout glass = new LinearLayout(this);
@@ -605,7 +652,7 @@ public class RadioPlayerActivity extends Activity {
         stationRetries = 0;
         customStatus = false;
         if (sleepLabel != null)
-            sleepLabel.setText(AudioService.sleepLeft() > 0 ? I18n.t(this, "Uyku ✓") : I18n.t(this, "Uyku"));
+            sleepLabel.setText(AudioService.sleepLeft() > 0 ? I18n.t(this, "⏰ Uyku ✓") : I18n.t(this, "⏰ Uyku"));
         paintFav();
         // ilk denemede ses gelince durum yazisi "bağlanıyor…" da kalıyordu (9.83)
         ui.removeCallbacks(statusSync);

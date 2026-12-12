@@ -53,6 +53,8 @@ public class MainActivity extends android.app.Activity
     private TextView dataBar;
     // v10.44: radyo çalarken marka kartındaki kayan yazı + durdur düğmesi
     private TextView brandTitle;
+    /** v10.59: kayan yazıda son kurulan metin — aynı metin yeniden yazılmaz. */
+    private String marka = "";
     private TextView brandStop;
     private TextView brandToggle;
     private TextView emptyView;
@@ -157,11 +159,13 @@ public class MainActivity extends android.app.Activity
             // v10.47: gerçek ışıldama — renk turuncu tonlarında dolaşır ve
             // arkasındaki hale büyüyüp küçülür (sadece renk değişimi değil).
             final android.animation.ArgbEvaluator ev = new android.animation.ArgbEvaluator();
-            final int c1 = Color.parseColor("#FF8A00");   // turuncu
-            final int c2 = Color.parseColor("#FFD27A");   // açık altın
+            // v10.59: renk YALNIZ turuncu ailesinde dolaşır (beyaza kaçmıyor) ve
+            // hale daha belirgin; böylece ışıldama ilk bakışta görülür.
+            final int c1 = Color.parseColor("#E86A00");   // koyu turuncu
+            final int c2 = Color.parseColor("#FFC46A");   // açık turuncu
             android.animation.ValueAnimator glow =
                     android.animation.ValueAnimator.ofFloat(0f, 1f);
-            glow.setDuration(1300);
+            glow.setDuration(900);
             glow.setRepeatCount(android.animation.ValueAnimator.INFINITE);
             glow.setRepeatMode(android.animation.ValueAnimator.REVERSE);
             glow.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
@@ -169,8 +173,8 @@ public class MainActivity extends android.app.Activity
                     float f = (Float) an.getAnimatedValue();
                     brandTitle.setTextColor((Integer) ev.evaluate(f, c1, c2));
                     // hale yarıçapı 3dp ↔ 12dp, rengi turuncu
-                    float r = dp(3) + (dp(9) * f);
-                    brandTitle.setShadowLayer(r, 0, 0, Color.parseColor("#99FF7A00"));
+                    float r = dp(5) + (dp(10) * f);
+                    brandTitle.setShadowLayer(r, 0, 0, Color.parseColor("#CCFF8A00"));
                 }
             });
             glow.start();
@@ -335,7 +339,9 @@ public class MainActivity extends android.app.Activity
         listView = list;
         list.setLayoutManager(new LinearLayoutManager(this));
         list.setHasFixedSize(true);
-        list.setPadding(dp(12), dp(4), dp(12), dp(12));
+        // v10.61: alt şerit (veri + reklam) sabit; son kanal satırı onun altında
+        // kalmasın diye listenin altına boşluk bırakılır.
+        list.setPadding(dp(12), dp(4), dp(12), dp(96));
         list.setClipToPadding(false);
         list.setBackgroundColor(Color.TRANSPARENT);
         final int gap = dp(6);
@@ -1019,7 +1025,8 @@ public class MainActivity extends android.app.Activity
         for (int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
             if (ch == '♪' || ch == '♫' || ch == '♬') {
-                sp.setSpan(new android.text.style.ForegroundColorSpan(Color.parseColor("#FFD27A")),
+                // v10.59: nota işaretleri bizim turuncumuzda (#FF8A00).
+                sp.setSpan(new android.text.style.ForegroundColorSpan(Color.parseColor("#FF8A00")),
                         i, i + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 sp.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
                         i, i + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -1040,7 +1047,10 @@ public class MainActivity extends android.app.Activity
                 // v10.49: radyo çalmıyorken yazı KAYMAZ, sabit durur.
                 brandTitle.setSelected(false);
                 brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                brandTitle.setText(notes(I18n.t(this, "♪ UMAY CANLI MULTI TV VE RADYO ♫")));
+                if (!marka.equals(brandTitle.getText().toString())) {
+                    marka = I18n.t(this, "♪ umay canlı multi tv ve radyo ♫");
+                    brandTitle.setText(notes(marka));
+                }
                 if (brandStop != null) brandStop.setVisibility(View.GONE);
                 if (brandToggle != null) brandToggle.setVisibility(View.GONE);
                 return;
@@ -1048,9 +1058,15 @@ public class MainActivity extends android.app.Activity
             // Radyo çalarken kayan yazı açılır.
             brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
             brandTitle.setSelected(true);
-            String txt = "🎧 " + nm + " " + I18n.t(this, "çalıyor")
-                    + "  ♪  " + I18n.t(this, "UMAY CANLI MULTI TV VE RADYO") + "  ♫";
-            brandTitle.setText(notes(txt));
+            // v10.59: küçük harf + emoji yok; yazı ekrana sığsın.
+            String txt = ("♪ " + nm + " " + I18n.t(this, "çalıyor")
+                    + "  ·  " + I18n.t(this, "umay canlı multi tv ve radyo") + "  ♫")
+                    .toLowerCase(new java.util.Locale("tr"));
+            // Aynı yazı yeniden yazılırsa kayan yazı baştan başlıyordu ("bir anda geliyor").
+            if (!txt.equals(marka)) {
+                marka = txt;
+                brandTitle.setText(notes(txt));
+            }
             if (brandStop != null) brandStop.setVisibility(View.VISIBLE);
             if (brandToggle != null) brandToggle.setVisibility(View.VISIBLE);
         } catch (Throwable ignored) { }
