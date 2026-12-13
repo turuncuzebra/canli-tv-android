@@ -459,7 +459,8 @@ public class Prefs {
      * v10.45: günlük toplamın yanında TV ve radyo payı ayrı tutulur.
      * Ana ekrandaki veri şeridi "TV + radyo = toplam" yazar.
      */
-    public static void addUsage(Context c, String url, long bytes, int seconds, boolean radio) {
+    /** v10.73: ayni anda iki iş parçacığı çağırınca güncelleme kaybolmasın (oku-yaz yarışı). */
+    public static synchronized void addUsage(Context c, String url, long bytes, int seconds, boolean radio) {
         SharedPreferences.Editor e = sp(c).edit();
         e.putLong("use:" + url, usage(c, url) + bytes);
         e.putInt("useS:" + url, secs(c, url) + seconds);

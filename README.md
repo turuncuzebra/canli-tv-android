@@ -1,11 +1,11 @@
 # UMAY Multi TV (Android)
 
-Ücretsiz, reklam destekli **canlı TV + radyo** uygulaması. Türkiye için 124 kanal ve 31 radyo
-uygulamanın içinde hazır gelir; 54 ülkenin doğrulanmış listesi istenirse sunucudan indirilir.
+Ücretsiz, reklam destekli **canlı TV + radyo** uygulaması. Türkiye için 117 kanal ve 31 radyo
+uygulamanın içinde hazır gelir; 56 ülkenin doğrulanmış listesi istenirse sunucudan indirilir.
 **Hesap, üyelik, kredi kartı yoktur**; hiçbir özellik için giriş istenmez.
 
 - Android 8.0+ (minSdk 26), hedef SDK 36
-- Son APK/AAB: **releases/v10.41** (`CanliTV.apk`, `CanliTV.aab`)
+- Son APK/AAB: **releases/v10.72** (`CanliTV.apk`, `CanliTV.aab`)
 - Sürüm geçmişi: [`RELEASES.md`](RELEASES.md)
 
 ## Özellikler
@@ -21,11 +21,11 @@ uygulamanın içinde hazır gelir; 54 ülkenin doğrulanmış listesi istenirse 
 - **Çoklu ekran** – 1–4 pencere; her pencerenin sesi ayrı, kayıtlı setler, aranabilir kanal seçici.
 - **Kayıt** – yalnız kamu yayıncılarında (TRT, TBMM, Diyanet); `.ts` olarak `Movies/TV-Kayitlari`.
 - **Uyku zamanlayıcısı**, **mobil veri uyarısı**, **veri sayacı + günlük limit**, **kanal sağlık taraması**.
-- **🌍 Ülke seçimi (54 ülke)** – liste **yalnız kendi sunucumuzdan** iner ve yalnız doğrulanmış kanalları içerir; `files/country_<cc>.m3u` olarak saklanır.
+- **🌍 Ülke seçimi (56 ülke)** – liste **yalnız kendi sunucumuzdan** iner ve yalnız doğrulanmış kanalları içerir; `files/country_<cc>.m3u` olarak saklanır.
 - **Arayüz dilleri** – Türkçe, English, Русский, العربية.
 - **🐞 Hata günlüğü** – açılmayan kanal, oynatıcı hata kodu, bağlantı kopması, reklam dolmama nedeni
   zaman damgasıyla cihazda tutulur; Ayarlar → *Hata günlüğü*'nden okunur, e-postayla gönderilir veya
-  günde bir kez sunucuya gönderilir (varsayılan **açık**, Ayarlar'dan kapatılabilir; kimlik olarak
+  istenirse sunucuya gönderilir (varsayılan **kapalı**, Ayarlar'dan açılabilir; kimlik olarak
   Android ID değil, uygulamanın ürettiği rastgele değer gönderilir).
 
 ## Reklamlar (AdMob) ve gelir

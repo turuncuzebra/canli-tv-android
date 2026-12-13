@@ -27,6 +27,18 @@ Bu araç şunları yazar ve karşılaştırır:
   fark oradan da izlenebilir.
 - "Güncelleme sonrası veri kaybı" şüphesinde ilk bakılacak yer bu defterdir.
 
+## 1b. Yayın kuralı — KESİN (13 Aralık 2026'dan itibaren)
+
+Play Console'da **10.72 (181) incelemesi yayınlanana kadar** yeni bir inceleme gönderimi
+YAPILMAZ. Yeni sürüm yüklenirse inceleme baştan başlar.
+
+İnceleme yayınlanana kadar sürümün yapılacağı yerler yalnız ikisi:
+
+1. **GitHub'a yükle** (commit + push).
+2. **Telefona yükle** (`adb install -r -d CanliTV.apk`).
+
+Play Console'a yükleme, "incelemeye gönder" veya "yayınla" adımı **kapalıdır**.
+
 ## 2. Her sürümde: dört parça birlikte
 
 1. `releases/vX.YY/` → `CanliTV.apk`, `app-release.aab`, `SURUM-NOTLARI.md`,

@@ -90,7 +90,8 @@ public class StreamRecorder {
                         fail(I18n.t(ctx, "Yayın adresi açılmadı") + " (HTTP " + code + ")");
                         return;
                     }
-                    String type = c.getContentType() == null ? "" : c.getContentType().toLowerCase();
+                    String type = c.getContentType() == null ? ""
+                            : c.getContentType().toLowerCase(java.util.Locale.ROOT);
                     boolean aac = type.contains("aac") || type.contains("mp4a");
                     String ext = audioOnly ? (aac ? ".aac" : ".mp3") : ".ts";
                     String mime = audioOnly ? (aac ? "audio/aac" : "audio/mpeg") : "video/mp2t";

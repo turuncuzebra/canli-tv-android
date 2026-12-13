@@ -55,6 +55,9 @@ public class GlowTicker extends TextView {
 
     // Önbellek (yazı bir kez çizilir)
     private Bitmap body;
+    /** v10.73: onDraw icinde her karede nesne uretmemek icin yeniden kullanilan boyalar. */
+    private final Paint haloPaint = new Paint();
+    private final Paint notePaint = new Paint();
     private Bitmap halo;            // (kullanılmıyor) eski büyütülmüş hale kopyası
     private float bodyPad;          // halenin taşma payı (px)
     private int[] noteX;            // notanın gövde içindeki x konumu
@@ -283,15 +286,14 @@ public class GlowTicker extends TextView {
 
         // Neon "nefes": yazının tamamı hafifçe parlayıp söner (alpha ile, ucuz).
         double breath = 0.5 + 0.5 * Math.sin(2 * Math.PI * (now / 1e6) / BREATH_MS);
-        Paint alphaPaint = null;
-        if (scroll && noteBmp != null) alphaPaint = new Paint();
+        Paint alphaPaint = (scroll && noteBmp != null) ? notePaint : null;
 
         c.save();
         c.clipRect(padL, 0, getWidth() - getPaddingRight(), h);
 
         // 1) Neon hale: yumuşatılmış kopya, nefes alan saydamlıkla arkada durur.
         if (halo != null) {
-            Paint hp = new Paint();
+            Paint hp = haloPaint;
             hp.setFilterBitmap(true);
             hp.setAlpha((int) (90 + 110 * breath));
             c.drawBitmap(halo, x0, y, hp);
@@ -318,7 +320,7 @@ public class GlowTicker extends TextView {
                         / (double) noteBmp.length;
                 float f = (float) (0.5 + 0.5 * Math.cos(2 * Math.PI * phase));
                 float a = (float) (40 + 215 * f * (0.75 + 0.25 * breath));
-                Paint p = alphaPaint == null ? new Paint() : alphaPaint;
+                Paint p = alphaPaint == null ? notePaint : alphaPaint;
                 p.setAlpha((int) Math.max(0, Math.min(255, a)));
                 c.drawBitmap(noteBmp[i], x0 + noteX[i] - dp(20), y, p);
             }
