@@ -27,10 +27,17 @@
 - [ ] Play incelemesi sonucu. Yayınlanınca mağaza sayfasını aç ve kontrol et.
 - [ ] Yayınlanınca: 10.73 (182) yükleme kararını kullanıcıya sor.
 
-### B. Telefon (bağlanınca)
-- [ ] `adb devices` ile cihazı gör (`Z5R87DU8V4LBSOVG`).
-- [ ] `adb install -r -d guncelleme/10.73/CanliTV.apk`
-- [ ] Açılış testi, geri tuşu testi (`enableOnBackInvokedCallback`), kayıt testi.
+### B. Telefon — **TAMAM (13 Aralık, 2 tur)**
+- [x] Cihaz görüldü: `Z5R87DU8V4LBSOVG` (2506BPN68G).
+- [x] Kurulum: `adb install -r -d guncelleme/10.74/CanliTV.apk` → Success, telefonda **10.74 (183)**.
+- [x] 1. tur: soğuk açılış, ana liste dolu (kanal adları + boyut/süre), çökme yok.
+- [x] 1. tur: geri tuşu ana ekranda uygulamayı kapatıyor (launcher'a dönüyor), çökme yok.
+- [x] 1. tur: yeniden açılış sorunsuz.
+- [x] 2. tur: oynatıcı açıldı (Show TV, Star TV) — görüntü geldi, alt şerit sayaçları çalışıyor.
+- [x] 2. tur: oynatıcıdan geri → ana listeye dönüyor (doğru sıra).
+- [x] 2. tur: Ayarlar açıldı, "Sürüm 10.74" yazıyor, geri → ana liste.
+- [x] Reklam alanı boş göründü (AdMob askısı: NO_FILL) — beklenen durum.
+- [ ] Kayıt (kayıt düğmesi) denenmedi — dosya yazma izni ve servis testi ayrı tur ister.
 
 ### C. Derleme gerektirmeyen düzeltmeler (bugün yapılabilir)
 - [x] `docs/KOD-INCELEME-BILGI.md` sayıları düzeltildi: minSdk **26**, targetSdk **36**,

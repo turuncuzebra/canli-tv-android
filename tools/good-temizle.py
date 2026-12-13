@@ -18,6 +18,11 @@ Kurallar (tr.json HARIC — Turkiye listesi elden gecirilmis, dokunulmaz):
 Kullanim:
     python tools/good-temizle.py            # temizle ve yaz
     python tools/good-temizle.py --kuru     # yalniz rapor, dosyaya dokunma
+    python tools/good-temizle.py --dry-run  # ayni sey (eski aliskanlik icin)
+
+UYARI (v10.74): 13 Aralik 2026'ya kadar bilinmeyen secenek sessizce yok sayiliyordu;
+`--dry-run` yazan kisi farkinda olmadan dosyalari YAZIYORDU. Artik bilinmeyen
+secenek hata verir ve kip ekrana acikca yazilir.
 """
 import glob
 import io
@@ -119,7 +124,17 @@ def temizle(dosya, kuru):
 
 
 def main():
-    kuru = "--kuru" in sys.argv
+    args = [a for a in sys.argv[1:] if a.strip()]
+    bilinen = {"--kuru", "--dry-run", "--dry", "-n"}
+    bilinmeyen = [a for a in args if a not in bilinen]
+    if bilinmeyen:
+        print("HATA: bilinmeyen seçenek:", " ".join(bilinmeyen))
+        print("      Yalniz rapor için: --kuru   (eski ad: --dry-run)")
+        print("      Hiçbir dosya değiştirilmedi.")
+        return 2
+    kuru = any(a in bilinen for a in args)
+    print("kip    :", "YALNIZ RAPOR (dosyaya dokunulmaz)" if kuru else
+          "YAZMA (site/public/good/*.json güncellenecek)")
     print("cc    önce  sonra  atılanlar")
     hazir = []
     for f in sorted(glob.glob(os.path.join(GOOD, "*.json"))):
