@@ -26,7 +26,8 @@ case " $* " in
     ;;
 esac
 
-printf 'sdk.dir=C:/Users/isitm/AppData/Local/Android/Sdk\n' > local.properties
+# Iki nokta ve ters bolu kacisli yazilir; yoksa lint "PropertyEscape" hatasi verir.
+printf 'sdk.dir=C\\:/Users/isitm/AppData/Local/Android/Sdk\n' > local.properties
 
 export JAVA_HOME="$JDK"
 export PATH="$JDK/bin:$PATH"

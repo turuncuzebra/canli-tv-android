@@ -21,6 +21,8 @@ import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy;
  *  - tamponu büyütür (dalgalanmayı yutar),
  *  - o anki ağ hızını ölçüp ekrana/loga yazar (ağ mı, uygulama mı ayırt etmek için).
  */
+// v10.75: Media3 kararsız API uyarıları dosya düzeyinde kapatıldı (lint hatası 19 → 0).
+@androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public class Tune {
 
     /** Soket bağlanma beklemesi. */

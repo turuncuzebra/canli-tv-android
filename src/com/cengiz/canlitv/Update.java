@@ -124,6 +124,8 @@ public final class Update {
      * Yeni APK'yı indirir; indirme bitince sistem kurulum ekranını açar.
      * Bilinmeyen kaynak izni yoksa önce izin ekranına gönderir.
      */
+    // Android 33+ dalında RECEIVER_EXPORTED veriliyor; eski sürümlerde bayrak yok.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     public static void downloadAndInstall(final Activity a, final JSONObject info) {
         String url = info == null ? "" : info.optString("url", "").trim();
         if (url.length() == 0) {

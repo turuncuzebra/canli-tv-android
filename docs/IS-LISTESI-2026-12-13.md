@@ -9,7 +9,7 @@
 | Play'de üretim sürümü | **10.72 (181)** — incelemeye gönderildi, **henüz YAYINLANMADI** |
 | Yönetilen yayınlama | **Kapalı** → onay gelince otomatik yayınlanır |
 | Mağaza sayfası | 404 (uygulama yayında değil) |
-| Yerelde hazır sürüm | **10.74 (183)** — AAB + APK derlendi, iki denetim temiz (10.73 atlandı) |
+| Yerelde hazır sürüm | **10.75 (184)** — AAB + APK derlendi, denetimler temiz, telefonda kurulu |
 | Telefonda kurulu | **10.74 (183)** — kuruldu ve test edildi |
 | AdMob | Hesap askıda, 31 Aralık'a kadar; gerçek birimler NO_FILL |
 
@@ -67,9 +67,15 @@
 - [x] `tools/verify-aab.py` dex içinde `package-archive` arasın (uyarı olarak eklendi).
 - [x] Ölü `Lang.java` metinleri silindi (password, pass_hint, forgot_hint, err_login).
 - [x] `Update.java`: Play'den kurulumda yalnız mağaza sayfası açılıyor (`fromPlay()`).
-- [ ] Lint: 93 `UnsafeOptInUsageError` için `@OptIn`, sonra `abortOnError true`.
+- [x] **Lint kapısı (10.75)**: 5 dosyaya `@OptIn(UnstableApi)` eklendi, `abortOnError true`.
+      Sonuç: **98 hata → 0 hata**, 85 → 78 uyarı. `lintRelease` BUILD SUCCESSFUL.
+- [x] `EqFader`: dolgu gradyanı önbelleğe alındı (her karede yeni nesne yok).
+- [x] `SpectrumView`: gradyan zaten önbellekte; lint uyarısı gerekçesiyle kapatıldı.
+- [x] `PlayerActivity.CURRENT`: `onDestroy`'da null yapılıyor; uyarı gerekçesiyle kapatıldı.
+- [x] `dataExtractionRules` uyarısı: `res/xml/backup_rules.xml` + `fullBackupContent` eklendi.
+- [x] `local.properties` ve `gradle-build.sh`: `sdk.dir` kaçışı düzeltildi (PropertyEscape).
+- [x] `MultiActivity:1305` girinti hatası düzeltildi.
 - [ ] ~230 boş `catch`, 21 çıplak `new Thread` → merkezi `CrashLog.e` / tek Executor.
-- [ ] `SpectrumView` / `EqFader`: `onDraw` içinde nesne üretimini kaldır.
 
 ### F. Yapılmayacaklar (şimdilik)
 - Ödül sistemi → gerçek kullanıcı ve reklam geliri verisi gelmeden başlanmaz.

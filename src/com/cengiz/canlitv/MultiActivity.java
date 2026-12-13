@@ -30,6 +30,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** 1-3 pencere canli TV. Her pencerenin sesi ayri acilip kapanabilir, istenen pencere kaydedilebilir. */
+// v10.75: Media3 kararsız API uyarıları dosya düzeyinde kapatıldı (lint hatası 12 → 0).
+@androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public class MultiActivity extends android.app.Activity {
 
     private static final int ACCENT = Color.parseColor("#FF7A18");
@@ -1302,7 +1304,7 @@ public class MultiActivity extends android.app.Activity {
                             && !Lang.fold(c.name).contains(q)
                             && !Lang.fold(c.group).contains(q)
                             && !String.valueOf(c.no).equals(q)) continue;
-                                                rows.add("№" + c.no + "  " + c.name + "   ·  " + Lang.group(MultiActivity.this, c.group));
+                    rows.add("№" + c.no + "  " + c.name + "   ·  " + Lang.group(MultiActivity.this, c.group));
                     idxx.add(i);
                 }
                 ad.notifyDataSetChanged();
@@ -1344,6 +1346,9 @@ public class MultiActivity extends android.app.Activity {
      * MP-13: geri tuşu rastgele bir ekrana değil, her zaman ana kanal listesine dönsün.
      * (Önceden varsayılan davranış uygulamadan çıkabiliyordu.)
      */
+    // Geri tuşu Android 16'da onBackPressed yerine OnBackInvokedCallback ile geliyor
+    // (aşağıda kayıtlı). Bu metot eski Android sürümleri için duruyor.
+    @android.annotation.SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         goHome();

@@ -27,6 +27,9 @@ import java.util.List;
  * Ekran kapaliyken / kilitliyken sesli devam eden on plan servisi.
  * Kilit ekranindaki medya bildiriminden durdurma ve kanal degistirme yapilabilir.
  */
+// v10.75: Media3'ün "kararsız API" uyarıları dosya düzeyinde kapatıldı (lint hatası 41 → 0).
+// Bu sınıflar Media3 1.4.1 ile sabit sürümde; yükseltmede tekrar bakılacak.
+@androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public class AudioService extends Service {
 
     public static final String CHANNEL_ID = "umay_audio";

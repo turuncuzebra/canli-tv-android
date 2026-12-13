@@ -922,5 +922,16 @@
   "unpackedBytes": 8674818,
   "dexFiles": 1,
   "classes": 7372
+ },
+ {
+  "versionName": "10.75",
+  "versionCode": "184",
+  "apkBytes": 4432186,
+  "sha256": "20a5fe8cc09ea7c07b93aaab44e2e8bbbd581000981139cd496212072c52c8f6",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 437,
+  "unpackedBytes": 8675825,
+  "dexFiles": 1,
+  "classes": 7372
  }
 ]

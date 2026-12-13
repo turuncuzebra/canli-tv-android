@@ -11,6 +11,8 @@ import androidx.media3.datasource.DataSpec;
  * Artık oynatıcının ağdan okuduğu her bayt burada sayılıyor: ekran, ayarlar ve limit
  * aynı sayıyı gösteriyor.
  */
+// v10.75: Media3 kararsız API uyarıları dosya düzeyinde kapatıldı (lint hatası 16 → 0).
+@androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public final class CountingDataSource implements DataSource {
 
     public interface Sink {

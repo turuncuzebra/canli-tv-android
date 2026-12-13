@@ -31,6 +31,8 @@ import android.widget.Toast;
 
 import java.util.List;
 
+// v10.75: Media3 kararsız API uyarıları dosya düzeyinde kapatıldı (lint hatası 5 → 0).
+@androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public class PlayerActivity extends android.app.Activity {
 
     private static final int ACCENT = Color.parseColor("#FF7A18");
@@ -113,6 +115,9 @@ public class PlayerActivity extends android.app.Activity {
     /** v10.60: widget'tan "PiP'te aç" istendi mi. */
     private boolean pipOnStart = false;
     /** v10.60: PiP düğmeleri (önceki/sonraki/kapat) için açık oynatıcı. */
+    // onDestroy içinde null yapılıyor (sızıntı yok). Lint statik alanı görüp uyarıyor;
+    // bu yüzden uyarı bilerek kapatıldı.
+    @android.annotation.SuppressLint("StaticFieldLeak")
     static PlayerActivity CURRENT;
     /** v10.57: yüzen pencerede turuncu düğme şeridi. */
     private android.widget.LinearLayout pipBar;
@@ -1930,6 +1935,9 @@ public class PlayerActivity extends android.app.Activity {
      * arka plandaki ses servisini durdurmuyordu; ayrıca oynatıcı PiP/başka bir
      * ekrandan açıldıysa geri tuşu listeye değil, rastgele bir ekrana dönüyordu.
      */
+    // Geri tuşu Android 16'da OnBackInvokedCallback ile geliyor (aşağıda kayıtlı).
+    // Bu metot eski Android sürümleri için duruyor.
+    @android.annotation.SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() { goHome(); }
 

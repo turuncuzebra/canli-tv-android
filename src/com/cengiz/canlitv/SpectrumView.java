@@ -34,6 +34,9 @@ public class SpectrumView extends View {
 
     public SpectrumView(Context c) { super(c); }
 
+    // Gradyanlar zaten önbellekte (grads[]); yalnız yükseklik 6 pikselden fazla
+    // değişince yeniden kurulur. Lint bunu ayırt edemiyor, uyarı bilerek kapatıldı.
+    @android.annotation.SuppressLint("DrawAllocation")
     @Override protected void onDraw(Canvas canvas) {
         float[] target = AudioService.spectrum();
         boolean active = AudioService.isPlayingStatic();

@@ -28,6 +28,12 @@ public class EqFader extends View {
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF r = new RectF();
 
+    // v10.75: dolgu gradyanı her karede yeniden üretilmiyor (lint: DrawAllocation).
+    // Yalnız yükseklik 1 pikselden fazla değişince yeniden kurulur.
+    private LinearGradient fillShader;
+    private float shaderTop = Float.NaN;
+    private float shaderBottom = Float.NaN;
+
     private final int band;
     private final int min;
     private final int max;
@@ -96,8 +102,17 @@ public class EqFader extends View {
         float knobY = bottom - frac * (bottom - top);
         float zeroY = bottom - (0f - min) / Math.max(1, max - min) * (bottom - top);
         int orange = colorOf("#FF7A18");
-        p.setShader(new LinearGradient(0, Math.min(knobY, zeroY), 0, Math.max(knobY, zeroY),
-                colorOf("#FFA24A"), colorOf("#C74E00"), Shader.TileMode.CLAMP));
+        float gTop = Math.min(knobY, zeroY);
+        float gBottom = Math.max(knobY, zeroY);
+        if (fillShader == null
+                || Math.abs(gTop - shaderTop) > 1f
+                || Math.abs(gBottom - shaderBottom) > 1f) {
+            fillShader = new LinearGradient(0, gTop, 0, gBottom,
+                    colorOf("#FFA24A"), colorOf("#C74E00"), Shader.TileMode.CLAMP);
+            shaderTop = gTop;
+            shaderBottom = gBottom;
+        }
+        p.setShader(fillShader);
         r.set(cx - trackWidth() / 2, Math.min(knobY, zeroY),
                 cx + trackWidth() / 2, Math.max(knobY, zeroY));
         canvas.drawRoundRect(r, trackWidth() / 2, trackWidth() / 2, p);
