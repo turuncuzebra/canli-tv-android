@@ -33,12 +33,11 @@
 - [ ] Açılış testi, geri tuşu testi (`enableOnBackInvokedCallback`), kayıt testi.
 
 ### C. Derleme gerektirmeyen düzeltmeler (bugün yapılabilir)
-- [ ] `docs/KOD-INCELEME-BILGI.md` sayıları yanlış: minSdk **26**, targetSdk **36**,
-      kanal **971 / 54 ülke**, geçiş reklamı **3 kanalda bir**, banner **5 dk açık / 5 dk kapalı**.
-- [ ] `PlayerActivity.java:511` yorumu yanlış: "her kanal değişiminde ve 15 dakikada bir"
-      → gerçek: 3 kanalda bir, zamanlayıcı yok.
-- [ ] `channels.m3u` içinde KRT kaydı `raw.githubusercontent` kaynaklı → değiştir veya çıkar.
-      (`python tools/check-lists.py` ile doğrula)
+- [x] `docs/KOD-INCELEME-BILGI.md` sayıları düzeltildi: minSdk **26**, targetSdk **36**,
+      kanal **970 / 54 ülke**, geçiş reklamı **3 kanalda bir**, banner **5/5**.
+- [x] `PlayerActivity.java:511` yorumu koda uyduruldu: 3 kanalda bir, zamanlayıcı yok.
+- [x] KRT kaydı çıkarıldı (`raw.githubusercontent`). `check-lists.py` → **temiz**.
+- [x] `verify-aab.py` artık dex içinde `package-archive` arıyor (uyarı olarak).
 
 ### D. 31 Aralık'tan önce — reklam riski
 - [ ] Kapalı test kanalı için `Ads.CLOSED_TEST = true` derlemesi hazırla (test reklamı).

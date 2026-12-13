@@ -509,7 +509,9 @@ public class PlayerActivity extends android.app.Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         outer.addView(root);
         // Reklam kuralı (v9.25): kanal başına "20 dk reklamsız" şeridi kaldırıldı.
-        // Banner her zaman görünür; geçiş reklamı her kanal değişiminde ve 15 dakikada bir.
+        // Gerçek davranış (v10.73): geçiş reklamı yalnızca her 3. kanal değişiminde
+        // (AdManager.ZAPS_BEFORE_INTERSTITIAL); zamanlayıcı reklam yok. Banner 5 dk
+        // görünür, 5 dk gizli (startPlayerAdCycle / PLAYER_AD_ON_MS, OFF_MS).
         // v10.00: turuncu "reklamsız" şeridi banner'ın ÜSTÜNDE ayrı durur; böylece şerit
         // reklam yerine geçmez ve izlerken alttaki banner hep görünür kalır.
         android.view.View adBar = AdManager.bannerWithStrip(this);

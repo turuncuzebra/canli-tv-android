@@ -13,14 +13,16 @@ Resim, video, APK, AAB, keystore ve şifre dosyaları **yoktur**.
 | Ad | UMAY Multi TV: Canlı TV Radyo |
 | Paket | `com.cengiz.canlitv` |
 | Sürüm | 10.73 (versionCode 182) |
-| Dil | Java, Android SDK 34 (minSdk 21, targetSdk 34) |
+| Dil | Java, Android SDK 36 (minSdk 26, targetSdk 36, compileSdk 36) |
 | Yapı | Gradle 8.14.3, tek modül (`app`) |
 | Kütüphaneler | Media3 (ExoPlayer) 1.4.1, AppCompat, RecyclerView 1.3.2, Google UMP 3.0.1, AdMob |
 | Play durumu | 10.72 (181) incelemede; 10.73 (182) yerelde hazır |
 
 ## Ne yapar
 
-- 117 canlı TV kanalı + radyo. Liste `assets/` içindeki M3U/JSON'dan gelir.
+- 970 canlı TV kanalı + radyo, 54 hazır ülke. Liste `assets/` içindeki M3U/JSON'dan gelir.
+- Reklam davranışı: geçiş reklamı her **3. kanal değişiminde** (zamanlayıcı reklam yok);
+  oynatıcı bannerı **5 dk görünür / 5 dk gizli**.
 - Sunucudan güncel liste çeker (site ve CDN bu zip'te yok).
 - ExoPlayer ile HLS/TS oynatır: PiP, tam ekran, kayıt, çoklu pencere.
 - AdMob banner/geçiş/ödüllü reklam. Ödüllü izleyince 15 dakika reklamsız.

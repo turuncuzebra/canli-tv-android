@@ -60,6 +60,14 @@ def main():
             return 1
         blob = b"".join(z.read(n) for n in man)
         found = [k.decode() for k in FORBIDDEN if k in blob]
+        dex_hits = []
+        for n in names:
+            if not n.endswith(".dex"):
+                continue
+            dblob = z.read(n)
+            if (b"application/vnd.android.package-archive" in dblob
+                    or "application/vnd.android.package-archive".encode("utf-16-le") in dblob):
+                dex_hits.append(n)
 
     print("AAB        :", os.path.basename(path))
     print("boyut      :", os.path.getsize(path), "bayt |", len(names), "dosya")
@@ -71,6 +79,16 @@ def main():
         ok = False
     else:
         print("izin       : REQUEST_INSTALL_PACKAGES yok · FileProvider yok · APK kurulum akisi yok")
+
+    # Bilgi (hata degil): izinler manifest filtresiyle cikarilsa da APK indirme kodu
+    # dex icinde kalabilir. Play taramasinda soru cikmasin diye her derlemede raporlanir.
+    if dex_hits:
+        print("UYARI      : dex icinde APK kurulum akisi (package-archive) var:",
+              ", ".join(dex_hits))
+        print("             manifest filtresi izni cikariyor; kod 10.74'te Play'de"
+              " yalniz magaza sayfasini acacak sekilde sadeleştirilecek.")
+    else:
+        print("kod        : dex icinde APK kurulum akisi yok")
 
     # Surum tek kaynak: app/build.gradle
     g = io.open(os.path.join(ROOT, "app", "build.gradle"), encoding="utf-8").read()
