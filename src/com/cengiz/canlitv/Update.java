@@ -130,6 +130,13 @@ public final class Update {
             Toast.makeText(a, "Güncelleme adresi tanımlı değil", Toast.LENGTH_LONG).show();
             return;
         }
+        // v10.74: Play'den kurulan sürümde indirme akışına HİÇ girilmez; yalnız
+        // mağaza sayfası açılır (Play politikası: uygulama kendi APK'sını indirip kuramaz).
+        if (fromPlay(a)) {
+            Toast.makeText(a, "Yeni sürüm Play'de · mağaza sayfası açılıyor", Toast.LENGTH_LONG).show();
+            openPlay(a);
+            return;
+        }
         // Play paketinde REQUEST_INSTALL_PACKAGES izni bilinçli olarak YOK
         // (Play politikası: Play'den dagitilan uygulama kendi APK'sını kuramaz).
         // O sürümde tek dokunuşla Play sayfası açılır.
@@ -195,6 +202,24 @@ public final class Update {
             Toast.makeText(a, "İndirme başladı · bitince kurulum ekranı açılacak", Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(a, "İndirilemedi: " + e.getClass().getSimpleName(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Uygulama Play'den mi kuruldu? Kurulum kaynağı com.android.vending ise evet. */
+    static boolean fromPlay(Context c) {
+        try {
+            android.content.pm.PackageManager pm = c.getPackageManager();
+            String installer = null;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.content.pm.InstallSourceInfo info =
+                        pm.getInstallSourceInfo(c.getPackageName());
+                installer = info == null ? null : info.getInstallingPackageName();
+            } else {
+                installer = pm.getInstallerPackageName(c.getPackageName());
+            }
+            return installer != null && installer.startsWith("com.android.vending");
+        } catch (Exception e) {
+            return false;
         }
     }
 

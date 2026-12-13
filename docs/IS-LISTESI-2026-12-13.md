@@ -9,7 +9,7 @@
 | Play'de üretim sürümü | **10.72 (181)** — incelemeye gönderildi, **henüz YAYINLANMADI** |
 | Yönetilen yayınlama | **Kapalı** → onay gelince otomatik yayınlanır |
 | Mağaza sayfası | 404 (uygulama yayında değil) |
-| Yerelde hazır sürüm | **10.73 (182)** — AAB + APK derlendi, denetim temiz |
+| Yerelde hazır sürüm | **10.74 (183)** — AAB + APK derlendi, iki denetim temiz (10.73 atlandı) |
 | Telefonda kurulu | Hayır (telefon bağlı değildi) |
 | AdMob | Hesap askıda, 31 Aralık'a kadar; gerçek birimler NO_FILL |
 
@@ -39,7 +39,10 @@
 - [x] KRT kaydı çıkarıldı (`raw.githubusercontent`). `check-lists.py` → **temiz**.
 - [x] `verify-aab.py` artık dex içinde `package-archive` arıyor (uyarı olarak).
 
-### D. 31 Aralık'tan önce — reklam riski
+### D. Reklam işi — **listenin SONUNA alındı** (kullanıcı kararı, 13 Aralık)
+> Kullanıcı: "12 kişi yüzünden risk almayalım, sonra açarız reklamları." Yayın gerçekleşirse
+> risk yok. Risk yalnız uygulama kapalı testte kalır ve 31 Aralık'tan sonra aynı kişiler
+> reklama tıklarsa geri gelir. Aşağıdaki maddeler yayın sonrasına bırakıldı.
 - [ ] Kapalı test kanalı için `Ads.CLOSED_TEST = true` derlemesi hazırla (test reklamı).
 - [ ] Üretim sürümü gerçek reklamla kalsın.
 - [ ] 12 test kullanıcısına uyarı: "Reklamlara dokunmayın."
@@ -48,12 +51,13 @@
       mekanizma yok, sıfırdan ağ katmanı gerekir. Yukarıdaki iki derleme yolu yeterli.
 
 ### E. 10.74 sürümüne (acele yok)
-- [ ] `dataExtractionRules` ekle (Android 12+ uyarısı).
-- [ ] `tools/verify-aab.py` AAB içinde `package-archive` / `DownloadManager` arasın.
+- [x] `dataExtractionRules` ekle (Android 12+ uyarısı) — `res/xml/data_extraction_rules.xml`.
+- [x] `tools/verify-aab.py` dex içinde `package-archive` arasın (uyarı olarak eklendi).
+- [x] Ölü `Lang.java` metinleri silindi (password, pass_hint, forgot_hint, err_login).
+- [x] `Update.java`: Play'den kurulumda yalnız mağaza sayfası açılıyor (`fromPlay()`).
 - [ ] Lint: 93 `UnsafeOptInUsageError` için `@OptIn`, sonra `abortOnError true`.
-- [ ] Ölü `Lang.java` metinleri (password, err_login…) sil.
-- [ ] `Update.java`: Play'de yalnız mağaza sayfası açsın.
 - [ ] ~230 boş `catch`, 21 çıplak `new Thread` → merkezi `CrashLog.e` / tek Executor.
+- [ ] `SpectrumView` / `EqFader`: `onDraw` içinde nesne üretimini kaldır.
 
 ### F. Yapılmayacaklar (şimdilik)
 - Ödül sistemi → gerçek kullanıcı ve reklam geliri verisi gelmeden başlanmaz.

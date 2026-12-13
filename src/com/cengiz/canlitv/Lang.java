@@ -129,9 +129,6 @@ public class Lang {
         if ("signup".equals(key)) return pick(c, "Üye ol", "Create account", "Регистрация", "إنشاء حساب");
         if ("fullname".equals(key)) return pick(c, "Ad Soyad", "Full name", "Имя и фамилия", "الاسم الكامل");
         if ("email".equals(key)) return pick(c, "E-posta", "E-mail", "Эл. почта", "البريد الإلكتروني");
-        if ("password".equals(key)) return pick(c, "Şifre (en az 6 karakter)", "Password (min 6 characters)", "Пароль (мин. 6 символов)", "كلمة المرور (٦ أحرف على الأقل)");
-        if ("pass_hint".equals(key)) return pick(c, "Şifren cihazda PBKDF2 ile özetlenir; düz metin saklanmaz.", "Your password is hashed with PBKDF2 on the device; plain text is never stored.", "Пароль хешируется PBKDF2 на устройстве; открытый текст не хранится.", "تُشفّر كلمة المرور بـ PBKDF2 على الجهاز؛ لا يُحفظ النص الصريح.");
-        if ("forgot_hint".equals(key)) return pick(c, "Şifreni mi unuttun? Yeni bir hesapla devam edebilirsin; misafir modu her zaman açık.", "Forgot your password? You can continue with a new account; guest mode is always available.", "Забыли пароль? Можно продолжить с новым аккаунтом; режим гостя всегда доступен.", "نسيت كلمة المرور؟ يمكنك المتابعة بحساب جديد؛ وضع الزائر متاح دائمًا.");
         if ("verified".equals(key)) return pick(c, "E-posta doğrulandı", "E-mail verified", "Почта подтверждена", "تم تأكيد البريد");
         if ("unverified".equals(key)) return pick(c, "E-posta doğrulanmadı", "E-mail not verified", "Почта не подтверждена", "البريد غير مؤكد");
         if ("verified_note".equals(key)) return pick(c, "Doğrulama isteğe bağlıdır; uygulamanın tüm özellikleri doğrulanmadan da açık.", "Verification is optional; every feature works without it.", "Подтверждение необязательно; все функции доступны и без него.", "التأكيد اختياري؛ كل الميزات تعمل بدونه.");
@@ -152,7 +149,6 @@ public class Lang {
         if ("err_pass".equals(key)) return pick(c, "Şifre en az 6 karakter olmalı.", "Password must be at least 6 characters.", "Пароль не короче 6 символов.", "كلمة المرور ٦ أحرف على الأقل.");
         if ("err_code".equals(key)) return pick(c, "Kod hatalı veya süresi geçmiş.", "Wrong or expired code.", "Неверный или истёкший код.", "رمز خاطئ أو منتهي.");
         if ("err_generic".equals(key)) return pick(c, "İşlem tamamlanamadı, sonra tekrar dene.", "Could not complete, try again later.", "Не удалось, попробуйте позже.", "تعذّر الإتمام، حاول لاحقًا.");
-        if ("err_login".equals(key)) return pick(c, "E-posta veya şifre hatalı.", "Wrong e-mail or password.", "Неверная почта или пароль.", "البريد أو كلمة المرور خطأ.");
         if ("code_sent".equals(key)) return pick(c, "Kod e-postana gönderildi.", "Code sent to your e-mail.", "Код отправлен на почту.", "أُرسل الرمز إلى بريدك.");
         if ("offline_saved".equals(key)) return pick(c, "Sunucuya ulaşılamadı: hesap bu telefonda oluşturuldu, internet gelince doğrula.", "Server unreachable: account created on this phone, verify once you are online.", "Сервер недоступен: аккаунт создан на телефоне, подтвердите при связи.", "تعذّر الوصول للخادم: أُنشئ الحساب على هذا الهاتف، أكّده عند الاتصال.");
         if ("offline_login".equals(key)) return pick(c, "Çevrimdışı giriş yapıldı.", "Signed in offline.", "Вход выполнен офлайн.", "تم الدخول دون اتصال.");
@@ -227,9 +223,6 @@ public class Lang {
             case "signup": return "Konto erstellen";
             case "fullname": return "Vor- und Nachname";
             case "email": return "E-Mail";
-            case "password": return "Passwort (mind. 6 Zeichen)";
-            case "pass_hint": return "Das Passwort wird auf dem Gerät mit PBKDF2 gehasht; Klartext wird nie gespeichert.";
-            case "forgot_hint": return "Passwort vergessen? Du kannst mit einem neuen Konto fortfahren; der Gastmodus ist immer verfügbar.";
             case "verified": return "E-Mail bestätigt";
             case "unverified": return "E-Mail nicht bestätigt";
             case "verified_note": return "Die Bestätigung ist optional; alle Funktionen gehen auch ohne.";
@@ -250,7 +243,6 @@ public class Lang {
             case "err_pass": return "Das Passwort muss mindestens 6 Zeichen haben.";
             case "err_code": return "Code falsch oder abgelaufen.";
             case "err_generic": return "Vorgang fehlgeschlagen, bitte später erneut versuchen.";
-            case "err_login": return "E-Mail oder Passwort falsch.";
             case "code_sent": return "Code an deine E-Mail gesendet.";
             case "offline_saved": return "Server nicht erreichbar: Konto auf diesem Gerät erstellt, bitte online bestätigen.";
             case "offline_login": return "Offline angemeldet.";
