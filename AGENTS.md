@@ -2,6 +2,9 @@
 
 Bu dosya, bu klasörde çalışan herkes (insan veya ajan) için **zorunlu** kuralları yazar.
 
+> **Önce iş listesini oku:** `docs/IS-LISTESI-2026-12-13.md`
+> Durum, bekleyen işler ve kural orada yazar. Yeni liste açmadan önce onu güncelle.
+
 ## 1. Her güncellemede: kapasite (bit/bayt) denetimi — KESİN KURAL
 
 Sürüm derledikten sonra, yayınlamadan **önce** şu komut çalıştırılır:
