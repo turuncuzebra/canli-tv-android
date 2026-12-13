@@ -10,7 +10,7 @@
 | Yönetilen yayınlama | **Kapalı** → onay gelince otomatik yayınlanır |
 | Mağaza sayfası | 404 (uygulama yayında değil) |
 | Yerelde hazır sürüm | **10.74 (183)** — AAB + APK derlendi, iki denetim temiz (10.73 atlandı) |
-| Telefonda kurulu | Hayır (telefon bağlı değildi) |
+| Telefonda kurulu | **10.74 (183)** — kuruldu ve test edildi |
 | AdMob | Hesap askıda, 31 Aralık'a kadar; gerçek birimler NO_FILL |
 
 ## 2. Kural (değişmez)
@@ -37,7 +37,12 @@
 - [x] 2. tur: oynatıcıdan geri → ana listeye dönüyor (doğru sıra).
 - [x] 2. tur: Ayarlar açıldı, "Sürüm 10.74" yazıyor, geri → ana liste.
 - [x] Reklam alanı boş göründü (AdMob askısı: NO_FILL) — beklenen durum.
-- [ ] Kayıt (kayıt düğmesi) denenmedi — dosya yazma izni ve servis testi ayrı tur ister.
+- [x] **Kayıt testi (2 tur)**: Star TV açıkken "Kayıt" düğmesine basıldı.
+  - 1. kayıt: `Star_TV_1797195403035.ts` — 7.838.096 bayt, 59,9 sn.
+  - 2. kayıt: `Star_TV_1797195508497.ts` — 6.364.176 bayt, 49,9 sn.
+  - Yer: `Movies/TV-Kayitlari`, `is_pending=0` → galeride görünüyor.
+  - Durdurma sonrası donma/ANR yok, oynatıcı açık kaldı (10.72 düzeltmesi tuttu).
+  - Not: kayıt `.ts` (MPEG-TS) olarak yazılıyor; süre ve boyut doğru.
 
 ### C. Derleme gerektirmeyen düzeltmeler (bugün yapılabilir)
 - [x] `docs/KOD-INCELEME-BILGI.md` sayıları düzeltildi: minSdk **26**, targetSdk **36**,
