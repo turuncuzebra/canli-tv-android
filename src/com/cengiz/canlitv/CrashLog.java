@@ -24,9 +24,13 @@ public final class CrashLog {
     private static final String FILE = "crash.txt";
     private static Thread.UncaughtExceptionHandler previous;
 
+    /** Uygulama baglami: yutulan istisnalari istege bagli gunluge yazmak icin. */
+    private static Context appCtx;
+
     private CrashLog() { }
 
     public static void install(Context c) {
+        if (c != null) appCtx = c.getApplicationContext();
         if (previous != null) return;
         previous = Thread.getDefaultUncaughtExceptionHandler();
         final Context app = c.getApplicationContext();
@@ -62,6 +66,28 @@ public final class CrashLog {
 
     private static final String EVENTS = "events.txt";
     private static final String TAG_EVENT = "UmayEvent";
+
+    /**
+     * v10.76: Yutulan (sessizce gecilen) istisnayi kaydeder.
+     *
+     * <p>Eskiden {@code catch (...) { }} bloklari hatayi tamamen gizliyordu; "kanal
+     * acilmadi", "kayit baslamadi" gibi sikayetlerde elde hic iz kalmiyordu.
+     * Artik her yutulan hata logcat'e ({@code adb logcat -s UmayEvent}) dusuyor.
+     * Dosyaya yazmak yalniz kullanici hata gunlugu gonderimini actiysa yapilir;
+     * ayni yer en fazla dakikada bir yazilir (dosya sismesin).
+     */
+    public static void swallowed(String where, Throwable t) {
+        try {
+            String msg = where + " · " + (t == null ? "?"
+                    : t.getClass().getSimpleName()
+                    + (t.getMessage() == null ? "" : ": " + t.getMessage()));
+            Log.w(TAG_EVENT, msg);
+            Context c = appCtx;
+            if (c != null && Prefs.autoLogSend(c)) {
+                eventThrottled(c, "yutulan", where, msg, 60000);
+            }
+        } catch (Throwable ignored) { }
+    }
 
     /**
      * Ölümcül olmayan olayları da yaz (bağlantı hatası, yeniden bağlanma...).

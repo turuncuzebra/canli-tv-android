@@ -131,7 +131,7 @@ public class PlayerActivity extends android.app.Activity {
     };
 
     /** PiP düğmelerinden kanal değiştirme. */
-    void pipStep(int d) { try { step(d); } catch (Throwable ignored) { } }
+    void pipStep(int d) { try { step(d); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); } }
     /** İlk karenin doğrulandığı an ve kontrolün kapandığı an. */
     private long frameFirstAt = 0, frameStartAt = 0;
     private boolean framesOk = false, framesChecked = false;
@@ -565,13 +565,13 @@ public class PlayerActivity extends android.app.Activity {
                     AudioService.start(PlayerActivity.this, q != null ? q : ch.url, ch.name);
                     screenOffAudio = true;
                     player.pause();
-                } catch (Exception ignored) { }
+                } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             }
         };
         try {
             registerReceiver(screenOff,
                     new android.content.IntentFilter(android.content.Intent.ACTION_SCREEN_OFF));
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
 
         player.addListener(new androidx.media3.common.Player.Listener() {
             @Override public void onPlaybackStateChanged(int state) {
@@ -603,7 +603,7 @@ public class PlayerActivity extends android.app.Activity {
                     videoH = size.height;          // v10.09: kare ölçümü için gerçek video izi
                     videoW = size.width;           // v10.30: PiP pencere oranı
                     // v10.29: TextureView'ı gerçek orana göre ölçekle (PiP düzeltmesi).
-                    try { video.setVideoSize(size.width, size.height); } catch (Throwable ignored) { }
+                    try { video.setVideoSize(size.width, size.height); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
                     showRealQuality(size.height);
                     noteVariantGap(size.height);
                 }
@@ -662,7 +662,7 @@ public class PlayerActivity extends android.app.Activity {
                 if (!adPaused) {
                     adPaused = true;
                     adPausedAt = System.currentTimeMillis();
-                    try { player.pause(); } catch (Throwable ignored) { }
+                    try { player.pause(); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
                     ui.removeCallbacks(watchdog);
                 } else if (System.currentTimeMillis() - adPausedAt > 180000L) {
                     // v10.11: reklam bayrağı takılı kaldıysa (reklam kapandı ama durum
@@ -792,13 +792,13 @@ public class PlayerActivity extends android.app.Activity {
                                 player.prepare();
                                 player.play();
                                 ui.postDelayed(watchdog, 15000);
-                            } catch (Throwable ignored) { }
+                            } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
                         }
                     });
                 }
             };
             cm.registerDefaultNetworkCallback(netCb);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
     // Reklam açıkken yayın duraklatılır; kapanınca canlı kenara yeniden bağlanılır.
     private boolean adPaused = false;
@@ -845,7 +845,7 @@ public class PlayerActivity extends android.app.Activity {
                     player.prepare();
                     player.play();
                     ui.postDelayed(watchdog, 15000);
-                } catch (Throwable ignored) { }
+                } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             }
         }, delay);
     }
@@ -905,7 +905,7 @@ public class PlayerActivity extends android.app.Activity {
                 player.prepare();
                 player.play();
                 return;
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         }
         // İnternet/DNS sorunu kanalın suçu değil: ölü işaretleme, kullanıcıya doğru mesajı ver.
         if (!Net.online(this) || isDnsError()) {
@@ -924,7 +924,7 @@ public class PlayerActivity extends android.app.Activity {
      */
     private void markDead(String neden) {
         String nm = "?", u = "";
-        try { nm = list.get(index).name; u = list.get(index).url; } catch (Exception ignored) { }
+        try { nm = list.get(index).name; u = list.get(index).url; } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         // Hata günlüğü: kanal neden ve ne kadar sürede ölü sayıldı.
         CrashLog.event(this, "tv", "ölü: " + nm + " · " + neden
                 + (lastError.length() > 0 ? " · son hata=" + lastError : "")
@@ -937,16 +937,16 @@ public class PlayerActivity extends android.app.Activity {
                         isDnsError() ? "dns" : "offline",
                         I18n.t(this, "İnternet bağlantısı kurulamadı.") + "\n\n" + neden
                                 + I18n.t(this, " · Wi-Fi / mobil veriyi kontrol edip dokun → tekrar dene"));
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             return;
         }
-        try { Prefs.addFail(this, list.get(index).url); } catch (Exception ignored) { }
+        try { Prefs.addFail(this, list.get(index).url); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         try {
             progress.setVisibility(View.GONE);
             showError(diag(), neden + (lastError.length() > 0 ? " · " + lastError : ""),
                     errorText(I18n.t(this, "Bu kanal şu an açılamadı.") + "\n\n" + neden
                             + I18n.t(this, " · Dokun → tekrar dene\nveya ⏭ ile sonraki kanal")));
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         autoNext();
     }
 
@@ -985,7 +985,7 @@ public class PlayerActivity extends android.app.Activity {
             CrashLog.event(this, "tv", "60 sn içinde ilk kare gelmedi · "
                     + list.get(index).name);
             markDead("İlk kare 60 sn içinde gelmedi");
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     private void checkStall() {
@@ -1020,18 +1020,18 @@ public class PlayerActivity extends android.app.Activity {
                 showNotice(Lang.t(this, "tv_ad_break"));
             }
             play();
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     private void showNotice(String text) {
         try {
             noticeView.setText(text);
             noticeView.setVisibility(View.VISIBLE);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     private void hideNotice() {
-        try { noticeView.setVisibility(View.GONE); } catch (Exception ignored) { }
+        try { noticeView.setVisibility(View.GONE); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     /** Limit dolduysa sorar: devam edilsin mi? */
@@ -1139,7 +1139,7 @@ public class PlayerActivity extends android.app.Activity {
                     player.getTrackSelectionParameters().buildUpon();
             b.clearOverridesOfType(androidx.media3.common.C.TRACK_TYPE_VIDEO);
             player.setTrackSelectionParameters(b.build());
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         Toast.makeText(this, String.format(java.util.Locale.ROOT,
                 I18n.t(this, "Bu kanalda %dp yok · en düşük %dp oynatılıyor (veri artabilir)"),
                 pref, h), Toast.LENGTH_LONG).show();
@@ -1165,8 +1165,8 @@ public class PlayerActivity extends android.app.Activity {
         Toast.makeText(this, I18n.t(this, "Kayıt durduruluyor..."), Toast.LENGTH_SHORT).show();
         new Thread(new Runnable() {
             @Override public void run() {
-                try { if (streamRec.isRunning()) streamRec.stop(); } catch (Throwable ignored) { }
-                try { if (recorder.isRunning()) recorder.stop(); } catch (Throwable ignored) { }
+                try { if (streamRec.isRunning()) streamRec.stop(); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
+                try { if (recorder.isRunning()) recorder.stop(); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             }
         }, "kayit-durdur").start();
     }
@@ -1248,7 +1248,7 @@ public class PlayerActivity extends android.app.Activity {
         }
         AudioService.start(this, c.url, c.name);
         // ayni anda iki ses olmasin: TV goruntusunu sessize al
-        try { player.setVolume(0f); } catch (Exception ignored) { }
+        try { player.setVolume(0f); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         muted = true;
         muteBtn.setText("🔇");
         Toast.makeText(this, String.format(java.util.Locale.ROOT,
@@ -1387,7 +1387,7 @@ public class PlayerActivity extends android.app.Activity {
         frameFirstAt = 0;
         frameStartAt = 0;
         diagKind = StreamDiag.UNKNOWN;
-        try { player.stop(); player.clearMediaItems(); } catch (Exception ignored) { }
+        try { player.stop(); player.clearMediaItems(); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         // Tarayıcı UA'sı: TV8 gibi CDN'ler aksi hâlde reklam kuşağı klibi döndürüyor.
         try {
             // A/V senkron: master playlist + track sınırı (varyant URL'i değil).
@@ -1395,7 +1395,7 @@ public class PlayerActivity extends android.app.Activity {
             player.setMediaItem(androidx.media3.common.MediaItem.fromUri(url));
             player.prepare();
             player.play();
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         video.requestFocus();
         lastPos = -1;
         lastPosAt = System.currentTimeMillis();
@@ -1429,20 +1429,20 @@ public class PlayerActivity extends android.app.Activity {
         try {
             errorView.setText(text == null ? "" : text);
             errorView.setVisibility(View.VISIBLE);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         try {
             boolean gorunur = StreamDiag.reportable(kind) && !reported;
             reportBtn.setVisibility(gorunur ? View.VISIBLE : View.GONE);
             reportBtn.setText(I18n.t(this, "📣 Bu kanal çalışmıyor · bildir"));
             reportBtn.bringToFront();
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         CrashLog.eventThrottled(this, "diag", StreamDiag.code(kind) + "#" + index,
                 "teşhis: " + StreamDiag.code(kind) + " · " + detail, 60000);
     }
 
     private void hideError() {
-        try { errorView.setVisibility(View.GONE); } catch (Throwable ignored) { }
-        try { reportBtn.setVisibility(View.GONE); } catch (Throwable ignored) { }
+        try { errorView.setVisibility(View.GONE); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
+        try { reportBtn.setVisibility(View.GONE); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     /** "Bu kanal çalışmıyor" — kullanıcı düğmeye bastığında. */
@@ -1476,7 +1476,7 @@ public class PlayerActivity extends android.app.Activity {
                     });
                 }
             });
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     /**
@@ -1518,7 +1518,7 @@ public class PlayerActivity extends android.app.Activity {
                 reportBtn.setVisibility(View.VISIBLE);
                 reportBtn.bringToFront();
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     private static String safe(String s) {
@@ -1528,7 +1528,7 @@ public class PlayerActivity extends android.app.Activity {
     private void toggleMute() {
         muted = !muted;
         try { player.setVolume(muted ? 0f : 1f); }
-        catch (Exception ignored) { }
+        catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         muteBtn.setText(muted ? "🔇" : "🔊");
         Toast.makeText(this, muted ? I18n.t(this, "TV sesi kapalı (radyo/müzik dinleyebilirsin)")
                 : I18n.t(this, "TV sesi açık"), Toast.LENGTH_SHORT).show();
@@ -1566,7 +1566,7 @@ public class PlayerActivity extends android.app.Activity {
                             player.setMediaItem(androidx.media3.common.MediaItem.fromUri(cur));
                             player.prepare();
                             player.play();
-                        } catch (Throwable ignored) { }
+                        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
                         ui.removeCallbacks(this);
                         ui.postDelayed(this, 15000);
                         return;
@@ -1576,7 +1576,7 @@ public class PlayerActivity extends android.app.Activity {
                     markDead("Bağlantı kurulamadı");
                     return;
                 }
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         }
     };
 
@@ -1601,7 +1601,7 @@ public class PlayerActivity extends android.app.Activity {
         if (isInPictureInPictureMode()) { pipOnStart = false; return; }
         try {
             if (player != null && player.isPlaying() && enterPip()) pipOnStart = false;
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     /**
@@ -1640,7 +1640,7 @@ public class PlayerActivity extends android.app.Activity {
                     Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
             addContentView(pipHot, hp);
             pipBar.bringToFront();
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     /** Düğme şeridini gösterir, 4 saniyelik gizlenme sayacını baştan başlatır. */
@@ -1673,7 +1673,7 @@ public class PlayerActivity extends android.app.Activity {
                 try {
                     showPipBar();
                     if (step == 0) finish(); else pipStep(step);
-                } catch (Throwable ignored) { }
+                } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             }
         });
         return b;
@@ -1711,7 +1711,7 @@ public class PlayerActivity extends android.app.Activity {
                         pipAction(R.drawable.ic_pip_prev, "Önceki", PipReceiver.A_PREV, 11),
                         pipAction(R.drawable.ic_pip_next, "Sonraki", PipReceiver.A_NEXT, 12),
                         pipAction(R.drawable.ic_pip_close, "Kapat", PipReceiver.A_CLOSE, 13)));
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             if (Build.VERSION.SDK_INT >= 31) {
                 // Otomatik giriş KAPALI: MIUI'de elle enterPictureInPictureMode() ile
                 // otomatik giriş birlikte çalışınca yüzen pencerede görüntü siyah
@@ -1745,7 +1745,7 @@ public class PlayerActivity extends android.app.Activity {
                     step(1);
                 }
             }, 2200);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     private void step(int d) {
@@ -1850,7 +1850,7 @@ public class PlayerActivity extends android.app.Activity {
                 ui.removeCallbacks(hidePipBar);
                 if (pipBar != null) pipBar.setVisibility(View.GONE);
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         // v10.30: pencere boyutu değişti — inset boşlukları yeniden hesaplanır.
         if (outer != null) {
             outer.requestApplyInsets();
@@ -1864,14 +1864,14 @@ public class PlayerActivity extends android.app.Activity {
             // yalnız reklam bandı sığıyor ve görüntü siyah kalıyordu.
             try {
                 if (adBarView != null) adBarView.setVisibility(View.GONE);
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             // Kullanıcı isteği: yüzen pencere küçülürken video da ikinci kez
             // küçülüp kenarda boşluk bırakmasın; pencereyi tam doldursun.
             try {
                 if (video != null) {
                     video.setResizeMode(VideoSurfaceView.MODE_FILL);
                 }
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             top.setVisibility(View.GONE);
             bottom.setVisibility(View.GONE);
             errorView.setVisibility(View.GONE);
@@ -1893,12 +1893,12 @@ public class PlayerActivity extends android.app.Activity {
         } else {
             try {
                 if (adBarView != null) adBarView.setVisibility(View.VISIBLE);
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             try {
                 if (video != null) {
                     video.setResizeMode(VideoSurfaceView.MODE_FIT);
                 }
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             showBars();
             clockBar.setVisibility(View.VISIBLE);
             muteBtn.setVisibility(View.VISIBLE);
@@ -1926,7 +1926,7 @@ public class PlayerActivity extends android.app.Activity {
             CrashLog.event(this, "tv", "PiP yüzey " + video.getWidth() + "x" + video.getHeight()
                     + " · video " + videoW + "x" + videoH
                     + " · pencere " + rootWidth() + "x" + rootHeight());
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     // ---------- ana sayfa / buyuk dugmeler ----------
@@ -1956,7 +1956,7 @@ public class PlayerActivity extends android.app.Activity {
                     new android.window.OnBackInvokedCallback() {
                         @Override public void onBackInvoked() { goHome(); }
                     });
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     private void goHome() {
@@ -2047,7 +2047,7 @@ public class PlayerActivity extends android.app.Activity {
         if (isFinishing()) return;   // ✕ Kapat / geri: arkada ses devam etmesin
         if (suppressBgAudio) {
             suppressBgAudio = false;
-            try { player.pause(); } catch (Exception ignored) { }
+            try { player.pause(); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             return;
         }
         if (Build.VERSION.SDK_INT >= 26 && isInPictureInPictureMode()) return;
@@ -2062,8 +2062,8 @@ public class PlayerActivity extends android.app.Activity {
                 AudioService.start(this, q != null ? q : c.url, c.name);
                 screenOffAudio = true;
             }
-        } catch (Exception ignored) { }
-        try { player.pause(); } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
+        try { player.pause(); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     @Override
@@ -2072,7 +2072,7 @@ public class PlayerActivity extends android.app.Activity {
         if (screenOffAudio) {
             screenOffAudio = false;
             AudioService.stop(this);
-            try { player.play(); } catch (Exception ignored) { }
+            try { player.play(); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         }
         // v10.29: ağ kesintisinden sonra uygulamaya dönüldüğünde hata ekranında
         // kalmasın; internet varsa kanal kendiliğinden yeniden açılır.
@@ -2084,7 +2084,7 @@ public class PlayerActivity extends android.app.Activity {
                 CrashLog.event(this, "tv", "uygulamaya dönüldü · kanal yeniden açılıyor");
                 show();
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
     private void setLocked(boolean v) {
@@ -2131,18 +2131,18 @@ public class PlayerActivity extends android.app.Activity {
         try {
             adCycle.removeCallbacksAndMessages(null);
             AdManager.setPlayerBannerHidden(false);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         finishUsage();
         try {
             android.net.ConnectivityManager cm =
                     (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
             if (netCb != null) cm.unregisterNetworkCallback(netCb);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         ui.removeCallbacksAndMessages(null);
         if (recorder.isRunning()) recorder.stop();
         if (streamRec.isRunning()) streamRec.stop();
-        try { if (screenOff != null) unregisterReceiver(screenOff); } catch (Throwable ignored) { }
-        try { player.release(); } catch (Exception ignored) { }
+        try { if (screenOff != null) unregisterReceiver(screenOff); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
+        try { player.release(); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         super.onDestroy();
     }
 }

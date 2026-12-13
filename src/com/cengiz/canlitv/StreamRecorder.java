@@ -83,7 +83,7 @@ public class StreamRecorder {
                                 }
                             }
                         }
-                    } catch (Throwable ignored) { }
+                    } catch (Throwable ignored) { CrashLog.swallowed("StreamRecorder", ignored); }
                     c.connect();
                     int code = c.getResponseCode();
                     if (code < 200 || code >= 300) {
@@ -129,14 +129,14 @@ public class StreamRecorder {
                         out.write(buf, 0, n);
                         total += n;
                     }
-                    try { in.close(); } catch (Throwable ignored) { }
+                    try { in.close(); } catch (Throwable ignored) { CrashLog.swallowed("StreamRecorder", ignored); }
                     closeOut();
                     publish(ctx, pendingUri);
                     running = false;
                     try {
                         Prefs.saveRecordingSeconds(ctx, fname,
                                 (System.currentTimeMillis() - recStart) / 1000L);
-                    } catch (Throwable ignored) { }
+                    } catch (Throwable ignored) { CrashLog.swallowed("StreamRecorder", ignored); }
                     if (listener != null) listener.onStopped(savedPath, total);
                 } catch (Throwable e) {
                     closeOut();
@@ -144,7 +144,7 @@ public class StreamRecorder {
                         running = false;
                         try {
                             if (pendingUri != null) cr.delete(pendingUri, null, null);
-                        } catch (Throwable ignored) { }
+                        } catch (Throwable ignored) { CrashLog.swallowed("StreamRecorder", ignored); }
                         if (listener != null) {
                             listener.onError(I18n.t(ctx, "Kayıt kesildi: ")
                                     + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()));
@@ -167,7 +167,7 @@ public class StreamRecorder {
                     ContentValues cv = new ContentValues();
                     cv.put(MediaStore.MediaColumns.IS_PENDING, 0);
                     ctx.getContentResolver().update(pendingUri, cv, null, null);
-                } catch (Throwable ignored) { }
+                } catch (Throwable ignored) { CrashLog.swallowed("StreamRecorder", ignored); }
             }
         }, "stream-recorder");
         worker.start();
@@ -176,11 +176,11 @@ public class StreamRecorder {
     private void closeOut() {
         OutputStream o = out;
         out = null;
-        try { if (o != null) o.close(); } catch (Throwable ignored) { }
+        try { if (o != null) o.close(); } catch (Throwable ignored) { CrashLog.swallowed("StreamRecorder", ignored); }
     }
 
     public void stop() {
         running = false;
-        try { if (conn != null) conn.disconnect(); } catch (Throwable ignored) { }
+        try { if (conn != null) conn.disconnect(); } catch (Throwable ignored) { CrashLog.swallowed("StreamRecorder", ignored); }
     }
 }

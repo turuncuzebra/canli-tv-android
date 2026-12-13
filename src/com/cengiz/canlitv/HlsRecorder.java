@@ -187,17 +187,17 @@ public class HlsRecorder {
                     fail("Kayit hatasi: " + e.getMessage());
                     return;
                 } finally {
-                    try { if (out != null) out.close(); } catch (Exception ignored) { }
+                    try { if (out != null) out.close(); } catch (Exception ignored) { CrashLog.swallowed("HlsRecorder", ignored); }
                     if (pendingUri != null) {
                         ContentValues fin = new ContentValues();
                         fin.put(MediaStore.Video.Media.IS_PENDING, 0);
-                        try { ctx.getContentResolver().update(pendingUri, fin, null, null); } catch (Exception ignored) { }
+                        try { ctx.getContentResolver().update(pendingUri, fin, null, null); } catch (Exception ignored) { CrashLog.swallowed("HlsRecorder", ignored); }
                     }
                 }
                 try {
                     long sec = (System.currentTimeMillis() - recStart) / 1000L;
                     Prefs.saveRecordingSeconds(ctx, fname, sec);
-                } catch (Throwable ignored) { }
+                } catch (Throwable ignored) { CrashLog.swallowed("HlsRecorder", ignored); }
                 if (listener != null) listener.onStopped(savedPath, total, true);
             }
         }, "hls-recorder");

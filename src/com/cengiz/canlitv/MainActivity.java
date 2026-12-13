@@ -134,7 +134,7 @@ public class MainActivity extends android.app.Activity
             if (wDp > 560) {
                 sidePad = (int) ((wDp - 560) / 2f * getResources().getDisplayMetrics().density);
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("MainActivity", ignored); }
 
         // v10.08: üst çubuk (marka + 6 ikon) MainHeader sınıfında kurulur.
         // v10.44: radyo durumu artık marka kartındaki kayan yazıda gösterilir; ayrı şerit yok.
@@ -383,7 +383,7 @@ public class MainActivity extends android.app.Activity
             for (String code : Lang.CODES) {
                 if (code.equals(lang)) { Prefs.setUiLang(this, code); break; }
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("MainActivity", ignored); }
 
         // --- 2) Ülke (IP kullanılmaz; SIM/ağ + cihaz yereli) ---
         String cc = null;
@@ -394,11 +394,11 @@ public class MainActivity extends android.app.Activity
                 cc = tm.getNetworkCountryIso();
                 if (cc == null || cc.length() != 2) cc = tm.getSimCountryIso();
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("MainActivity", ignored); }
         if (cc == null || cc.length() != 2) {
             try {
                 cc = getResources().getConfiguration().getLocales().get(0).getCountry();
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("MainActivity", ignored); }
         }
         if (cc == null || cc.length() != 2) return;
         final String found = cc.toLowerCase(java.util.Locale.US);
@@ -537,7 +537,7 @@ public class MainActivity extends android.app.Activity
                 if (im != null) im.hideSoftInputFromWindow(f.getWindowToken(), 0);
                 f.clearFocus();
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("MainActivity", ignored); }
     }
 
     private void gotoNumber(int no) {
@@ -832,7 +832,7 @@ public class MainActivity extends android.app.Activity
                 if (im != null) im.hideSoftInputFromWindow(f.getWindowToken(), 0);
                 f.clearFocus();
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("MainActivity", ignored); }
         // 4. kanal acilisinda bir, en fazla 10 dakikada 1 gecis reklami
         AdManager.maybeInterstitial(this, new Runnable() {
             @Override public void run() {
@@ -985,7 +985,7 @@ public class MainActivity extends android.app.Activity
             }
             if (brandStop != null) brandStop.setVisibility(View.VISIBLE);
             if (brandToggle != null) brandToggle.setVisibility(View.VISIBLE);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("MainActivity", ignored); }
     }
 
     @Override
@@ -1180,7 +1180,7 @@ public class MainActivity extends android.app.Activity
     private final Runnable digitOpen = new Runnable() {
         @Override public void run() {
             int no = 0;
-            try { no = Integer.parseInt(digits.toString()); } catch (Exception ignored) { }
+            try { no = Integer.parseInt(digits.toString()); } catch (Exception ignored) { CrashLog.swallowed("MainActivity", ignored); }
             digits.setLength(0);
             if (no > 0) openByNumber(no);
         }
@@ -1227,7 +1227,7 @@ public class MainActivity extends android.app.Activity
             new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable dataTick = new Runnable() {
         @Override public void run() {
-            try { updateDataBar(); } catch (Throwable ignored) { }
+            try { updateDataBar(); } catch (Throwable ignored) { CrashLog.swallowed("MainActivity", ignored); }
             tickHandler.postDelayed(this, 5000);
         }
     };

@@ -90,7 +90,7 @@ public final class AdManager {
                     .format(new java.util.Date());
             events.addLast(t + "  " + what);
             while (events.size() > EVENT_MAX) events.removeFirst();
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
     }
 
     /** Son olaylar (yeniden eskiye değil, eskiden yeniye). */
@@ -199,7 +199,7 @@ public final class AdManager {
                                             .DebugGeography.DEBUG_GEOGRAPHY_EEA)
                                     .addTestDeviceHashedId(Ads.TEST_DEVICE)
                                     .build());
-                } catch (Throwable ignored) { }
+                } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
             }
             ci.requestConsentInfoUpdate(activity, params.build(),
                     new com.google.android.ump.ConsentInformation.OnConsentInfoUpdateSuccessListener() {
@@ -266,11 +266,11 @@ public final class AdManager {
                         pendingBanners.clear();
                     }
                     for (Runnable r : copy) {
-                        try { r.run(); } catch (Throwable ignored) { }
+                        try { r.run(); } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
                     }
                 }
             });
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
     }
 
     /** Ayarlar → "Reklam gizlilik tercihleri": rıza formunu yeniden açar. */
@@ -372,7 +372,7 @@ public final class AdManager {
                             bottom = Math.max(bottom,
                                     v.getResources().getDimensionPixelSize(id));
                         }
-                    } catch (Throwable ignored) { }
+                    } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
                     if (top > 0 || bottom > 0) v.setPadding(0, top, 0, bottom);
                     return insets;
                 }
@@ -540,7 +540,7 @@ public final class AdManager {
                 holder.postDelayed(new Runnable() {
                     @Override public void run() { loadBanner(slot, attempt, wait + 1); }
                 }, 120L);
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
             return;
         }
         try {
@@ -549,7 +549,7 @@ public final class AdManager {
                 View c = holder.getChildAt(i);
                 if (c instanceof AdView) {
                     holder.removeView(c);
-                    try { ((AdView) c).destroy(); } catch (Throwable ignored) { }
+                    try { ((AdView) c).destroy(); } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
                 }
             }
             final AdView view = new AdView(activity);
@@ -593,7 +593,7 @@ public final class AdManager {
                     try {
                         holder.removeView(view);
                         view.destroy();
-                    } catch (Throwable ignored) { }
+                    } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
                     // v10.04 (A-01): NO_FILL'de 56dp'lik bos gri kutu BIRAKMA.
                     // Ilk denemede yer tutucu kalsin (reklam geliyor olabilir); ikinci
                     // başarısızlıktan sonra alan tamamen gizlenir, doluluk gelince geri acilir.
@@ -630,7 +630,7 @@ public final class AdManager {
         try {
             slot.holder.setMinimumHeight(0);
             slot.holder.setVisibility(View.GONE);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
     }
 
     /** v10.04: reklam gelince gizlenmiş alanı eski yüksekliğiyle geri aç. */
@@ -640,7 +640,7 @@ public final class AdManager {
         try {
             slot.holder.setMinimumHeight(dp(activity, 56));
             slot.holder.setVisibility(View.VISIBLE);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
     }
 
     /**
@@ -670,16 +670,16 @@ public final class AdManager {
                     if (a == null || a.isFinishing() || a.isDestroyed()) return;
                     if (slot.paused || !adsAllowed()) return;
                     loadBanner(slot, attempt, 0);
-                } catch (Throwable ignored) { }
+                } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
             }
         };
         slot.retry = r;
-        try { retryHandler.postDelayed(r, delay); } catch (Throwable ignored) { }
+        try { retryHandler.postDelayed(r, delay); } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
     }
 
     private static void cancelRetry(BannerSlot slot) {
         if (slot == null || slot.retry == null) return;
-        try { retryHandler.removeCallbacks(slot.retry); } catch (Throwable ignored) { }
+        try { retryHandler.removeCallbacks(slot.retry); } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
         slot.retry = null;
     }
 
@@ -694,7 +694,7 @@ public final class AdManager {
             if (cm == null) return;
             cm.registerDefaultNetworkCallback(new android.net.ConnectivityManager.NetworkCallback() {
                 @Override public void onAvailable(android.net.Network n) {
-                    try { cm.unregisterNetworkCallback(this); } catch (Throwable ignored) { }
+                    try { cm.unregisterNetworkCallback(this); } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
                     retryHandler.post(new Runnable() {
                         @Override public void run() {
                             Activity act = slot.activity.get();
@@ -705,7 +705,7 @@ public final class AdManager {
                     });
                 }
             });
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
     }
 
     /** Ekran arkaya gitti: bekleyen denemeler iptal, yuva işaretlenir. */
@@ -773,7 +773,7 @@ public final class AdManager {
                 Activity a = s.activity.get();
                 if (a != activity) continue;
                 if (s.loaded || s.paused) continue;
-                try { loadBanner(s, 0, 0); } catch (Throwable ignored) { }
+                try { loadBanner(s, 0, 0); } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
             }
         }
     }
@@ -972,7 +972,7 @@ public final class AdManager {
                         "Reklam sırasında radyo duraklatıldı · reklamı kapatınca devam eder",
                         android.widget.Toast.LENGTH_LONG).show();
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
     }
 
     /** "15 dakika reklamsız" odullu reklami hazir mi? */
@@ -1056,10 +1056,10 @@ public final class AdManager {
                     try {
                         if (a == null || a.isFinishing()) return;
                         if (rewardedType) loadRewarded(a); else loadInterstitial(a);
-                    } catch (Throwable ignored) { }
+                    } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
                 }
             }, delay);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
     }
 
     private static void loadInterstitial(final Activity activity) {
@@ -1134,7 +1134,7 @@ public final class AdManager {
                                         new com.google.android.gms.ads.rewarded.ServerSideVerificationOptions.Builder()
                                                 .setCustomData("u=" + CrashLog.deviceId(activity))
                                                 .build());
-                            } catch (Throwable ignored) { }
+                            } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
                             rewarded = ad;
                             rewardedBackoff = 30000L;
                             lastRewardedError = "";
@@ -1197,7 +1197,7 @@ public final class AdManager {
                         liveBanners.clear();
                     }
                 });
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
         }
         Log.i(TAG, off ? "reklamlar kapatildi" : "reklamlar acildi");
     }

@@ -79,7 +79,7 @@ public class AudioService extends Service {
                 short[] r = eq.getBandLevelRange();
                 return new int[]{r[0], r[1]};
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
         return new int[]{-1500, 1500};
     }
 
@@ -91,7 +91,7 @@ public class AudioService extends Service {
                 for (short i = 0; i < n; i++) f[i] = (short) (eq.getCenterFreq(i) / 1000);
                 return f;
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
         return new short[]{60, 230, 910, 3600, 14000};
     }
 
@@ -102,7 +102,7 @@ public class AudioService extends Service {
         LEVELS[band] = level;
         try {
             if (eq != null && band < eq.getNumberOfBands()) eq.setBandLevel((short) band, level);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     // --- yayin durumu (ekran bunu okuyup "caliyor mu" anlar) ---
@@ -198,7 +198,7 @@ public class AudioService extends Service {
         // Bildirimdeki Durdur: PendingIntent "action=stop" gonderir (eskiden yalniz
         // boolean extra "stop" bekleniyordu, dugme bu yuzden calismiyordu)
         if ("stop".equals(action) || intent.getBooleanExtra("stop", false)) {
-            try { if (player != null) player.stop(); } catch (Throwable ignored) { }
+            try { if (player != null) player.stop(); } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -313,7 +313,7 @@ public class AudioService extends Service {
         try {
             if (player == null) return;
             if (player.isPlaying()) pause(); else resume();
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     private void pause() {
@@ -324,7 +324,7 @@ public class AudioService extends Service {
             state = S_PAUSED;
             updateState();
             startForeground(NOTIF_ID, notification());
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     private void resume() {
@@ -336,7 +336,7 @@ public class AudioService extends Service {
             state = S_PLAYING;
             updateState();
             startForeground(NOTIF_ID, notification());
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     /** Ses odağı ister: arama/başka uygulama sesi öne geçebilsin. */
@@ -371,19 +371,19 @@ public class AudioService extends Service {
                                                     if (resumeOnFocus) { resumeOnFocus = false; resume(); }
                                                     break;
                                             }
-                                        } catch (Exception ignored) { }
+                                        } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
                                     }
                                 }).build();
             }
             audioManager.requestAudioFocus(focusRequest);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     private void abandonFocus() {
         try {
             if (audioManager != null && focusRequest != null)
                 audioManager.abandonAudioFocusRequest(focusRequest);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     /** Kulaklık çıkınca yayını duraklat (hoparlörden yüksek sesle devam etmesin). */
@@ -400,7 +400,7 @@ public class AudioService extends Service {
         try {
             registerReceiver(noisyReceiver,
                     new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     private int attempt = 0;
@@ -445,7 +445,7 @@ public class AudioService extends Service {
         @Override public void run() {
             sleepAt = 0;
             notifyText("Uyku zamanlayıcı: yayın durduruldu");
-            try { if (player != null) player.stop(); } catch (Throwable ignored) { }
+            try { if (player != null) player.stop(); } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
             stopSelf();
         }
     };
@@ -498,7 +498,7 @@ public class AudioService extends Service {
                     stallTicks = 0;
                     lastPos = -1;
                 }
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
             ui.postDelayed(this, 4000L);
         }
     };
@@ -508,7 +508,7 @@ public class AudioService extends Service {
             androidx.media3.exoplayer.ExoPlayer p = player;
             if (p == null) return;
             boolean playing = false;
-            try { playing = p.isPlaying(); } catch (Exception ignored) { }
+            try { playing = p.isPlaying(); } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
             if (playing) { preparedOk = true; return; }
             long waited = android.os.SystemClock.elapsedRealtime() - playStartedAt;
             // Yavaş internet: yayın henüz hazırlanıyorsa hemen "başarısız" sayma.
@@ -543,9 +543,9 @@ public class AudioService extends Service {
         try {
             if ((bytes > 0 || sec > 2) && usageUrl != null)
                 Prefs.addUsage(this, usageUrl, bytes, sec, true);   // v10.45: radyo payı ayrı sayılır
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
         // v10.47: widget'taki "çalıyor" yazısı güncel kalsın.
-        try { UmayWidget.refreshAll(this); } catch (Throwable ignored) { }
+        try { UmayWidget.refreshAll(this); } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
         checkLimit();
     }
 
@@ -558,10 +558,10 @@ public class AudioService extends Service {
             limitWarned = true;
             CrashLog.event(this, "limit", "radyo: günlük veri limiti doldu (" + lim + " MB)");
             notifyText("Günlük veri limiti doldu · radyo durduruldu");
-            try { if (player != null) player.pause(); } catch (Throwable ignored) { }
+            try { if (player != null) player.pause(); } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
             paused = true;
             state = S_PAUSED;
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     private void playUrl(String url) {
@@ -729,7 +729,7 @@ public class AudioService extends Service {
         stallTicks = 0;
         armSleep();
         updateState();
-        try { startForeground(NOTIF_ID, notification()); } catch (Exception ignored) { }
+        try { startForeground(NOTIF_ID, notification()); } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
         ui.removeCallbacks(monitor);
         ui.postDelayed(monitor, 4000L);
         CrashLog.event(this, "radio", "hazir: " + currentUrl);
@@ -742,7 +742,7 @@ public class AudioService extends Service {
         @Override public void run() {
             try {
                 if (pendingBytes > 0) flushUsage();
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
             ui.postDelayed(this, 5000L);
         }
     };
@@ -766,7 +766,7 @@ public class AudioService extends Service {
                     wifiLock.acquire();   // servis kapanınca onDestroy'da bırakılır
                 }
             }
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     private void createChannel() {
@@ -857,7 +857,7 @@ public class AudioService extends Service {
                 nm.notify(NOTIF_ID, b.setContentTitle(name)
                         .setContentText(text)
                         .setSmallIcon(R.mipmap.ic_launcher).build());
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
         }
     }
 
@@ -867,7 +867,7 @@ public class AudioService extends Service {
             // v10.02: oturum 0 (cihaz miksi) yerine KENDI yayinimizin oturumuna bagla;
             // boylece fader'lar gercekten radyonun sesini degistirir.
             int session = 0;
-            try { if (player != null) session = player.getAudioSessionId(); } catch (Throwable ignored) { }
+            try { if (player != null) session = player.getAudioSessionId(); } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
             eq = new android.media.audiofx.Equalizer(0, session);
             eq.setEnabled(true);
             short n = eq.getNumberOfBands();
@@ -875,13 +875,13 @@ public class AudioService extends Service {
                 if (LEVELS[i] != 0) eq.setBandLevel(i, LEVELS[i]);
             }
             android.util.Log.i("UmayRadio", "eq baglandi oturum=" + session + " bant=" + n);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     private void releasePlayer() {
         try {
             if (player != null) { player.release(); player = null; }
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
     }
 
     @Override
@@ -893,12 +893,12 @@ public class AudioService extends Service {
         ui.removeCallbacks(usageTick);
         abandonFocus();
         try { if (noisyReceiver != null) { unregisterReceiver(noisyReceiver); noisyReceiver = null; } }
-        catch (Throwable ignored) { }
-        try { if (eq != null) { eq.release(); eq = null; } } catch (Throwable ignored) { }
+        catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
+        try { if (eq != null) { eq.release(); eq = null; } } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
         releasePlayer();
-        try { if (session != null) { session.setActive(false); session.release(); session = null; } } catch (Exception ignored) { }
-        try { if (wakeLock != null) { wakeLock.release(); wakeLock = null; } } catch (Exception ignored) { }
-        try { if (wifiLock != null) { wifiLock.release(); wifiLock = null; } } catch (Exception ignored) { }
+        try { if (session != null) { session.setActive(false); session.release(); session = null; } } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
+        try { if (wakeLock != null) { wakeLock.release(); wakeLock = null; } } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
+        try { if (wifiLock != null) { wifiLock.release(); wifiLock = null; } } catch (Exception ignored) { CrashLog.swallowed("AudioService", ignored); }
         super.onDestroy();
     }
 
