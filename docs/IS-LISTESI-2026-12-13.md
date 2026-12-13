@@ -9,7 +9,7 @@
 | Play'de üretim sürümü | **10.72 (181)** — incelemeye gönderildi, **henüz YAYINLANMADI** |
 | Yönetilen yayınlama | **Kapalı** → onay gelince otomatik yayınlanır |
 | Mağaza sayfası | 404 (uygulama yayında değil) |
-| Yerelde hazır sürüm | **10.75 (184)** — AAB + APK derlendi, denetimler temiz, telefonda kurulu |
+| Yerelde hazır sürüm | **10.76 (185)** — AAB + APK derlendi, denetimler temiz, telefonda kurulu |
 | Telefonda kurulu | **10.74 (183)** — kuruldu ve test edildi |
 | AdMob | Hesap askıda, 31 Aralık'a kadar; gerçek birimler NO_FILL |
 
@@ -75,7 +75,13 @@
 - [x] `dataExtractionRules` uyarısı: `res/xml/backup_rules.xml` + `fullBackupContent` eklendi.
 - [x] `local.properties` ve `gradle-build.sh`: `sdk.dir` kaçışı düzeltildi (PropertyEscape).
 - [x] `MultiActivity:1305` girinti hatası düzeltildi.
-- [ ] ~230 boş `catch`, 21 çıplak `new Thread` → merkezi `CrashLog.e` / tek Executor.
+- [x] **Boş `catch` (10.76)**: `CrashLog.swallowed(yer, t)` eklendi. Kritik 6 dosyada
+      **123 boş `catch`** kayda bağlandı: PlayerActivity 53, AudioService 30, AdManager 21,
+      MainActivity 9, StreamRecorder 7, HlsRecorder 3.
+      Hata logcat'e `UmayEvent` etiketiyle düşer; dosyaya yazma yalnız hata günlüğü
+      gönderimi açıksa ve aynı yer dakikada bir (dosya şişmesin).
+      Kalan boş `catch`: 99 (diğer dosyalar, kritik yol değil).
+- [ ] 21 çıplak `new Thread` → tek ortak havuz.
 
 ### F. Yapılmayacaklar (şimdilik)
 - Ödül sistemi → gerçek kullanıcı ve reklam geliri verisi gelmeden başlanmaz.
