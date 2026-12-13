@@ -68,3 +68,38 @@ MSYS_NO_PATHCONV=1 bash build.sh      # CanliTV.apk (debug anahtarı, üzerine k
 MSYS_NO_PATHCONV=1 bash make-aab.sh   # Play için CanliTV.aab
 MSYS_NO_PATHCONV=1 bash tools/claude-zip.sh
 ```
+
+## 6. Yedek ve Play sürümü klasörü — KESİN KURAL
+
+### 6a. Yedek
+
+Her oturumun başında ve büyük bir değişiklikten önce yedek alınır:
+
+```bash
+bash tools/yedek-al.sh
+```
+
+Çıktı: `YEDEK/UMAY-MULTI-TV-<sürüm>-<tarih>/` klasörü ve aynı adla `.tar.gz` arşivi.
+Yedek, çalışma klasörünün kopyasıdır: kaynak, XML, veri, belgeler, betikler.
+İçinde **keystore ve şifre dosyası olmaz**.
+
+### 6b. Play'e yüklenen sürüm ayrı klasörde durur
+
+Play Console'a yüklenen her sürüm, proje kökünde şu adla saklanır ve **silinmez**:
+
+```
+GOOGLE-A-YUKLENEN-<sürüm adı>-<sürüm kodu>-<tarih>-SILME/
+```
+
+Örnek (yayındaki sürüm): `GOOGLE-A-YUKLENEN-10.72-181-2026-12-13-SILME/`.
+
+- Bu klasör **yalnız okunur referanstır**. Yeni çalışma orada yapılmaz.
+- İçine `00-OKU-BENI-SILME.md` konur: sürüm, kod, tarih, commit.
+- Yeni bir sürüm Play'e çıkınca **yeni klasör** açılır; eskisi kalır.
+
+```bash
+# Play'deki sürümün kopyası (o günkü commit'ten)
+git archive <commit> | tar -x -C "GOOGLE-A-YUKLENEN-<ad>-<kod>-<tarih>-SILME"
+```
+
+## 5. Derleme

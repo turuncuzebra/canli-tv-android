@@ -46,3 +46,6 @@ TANITIM/assets/fonts/*.ttf
 # --- gecici calisma dosyalari ---
 _tmp/
 __pycache__/
+
+# --- Play surum kopyalari (yerelde kalir) ---
+GOOGLE-A-YUKLENEN-*/
