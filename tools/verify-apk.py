@@ -144,7 +144,8 @@ def main():
               (d_cls, d_ent, d_byt))
         # --allow-shrink=NEDEN : bilinçli küçülme (ör. kullanılmayan kütüphane kaldırıldı).
         # Neden yazılmadan geçilmez; sessizce gizlenemez.
-        shrink_ok = "--allow-shrink" in sys.argv
+        shrink_ok = any(a == "--allow-shrink" or a.startswith("--allow-shrink=")
+                        for a in sys.argv)
         if d_cls < 0:
             if shrink_ok:
                 print("BİLİNÇLİ KÜÇÜLME: sınıf %d azaldı (kütüphane kaldırıldı)" % d_cls)

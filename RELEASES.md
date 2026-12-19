@@ -15,6 +15,17 @@ Site production güncellendi: gizlilik/kullanım metinleri yeni abonelik bölüm
 Kaynak yedeği: `YEDEK/UMAY-MULTI-TV-9.88-2026-11-25/` ve aynı adlı `.tar.gz`
 (imza anahtarı `upload-keystore.jks` + `keystore.properties` dahil).
 
+## v10.77 (186) — Play reddi düzeltmesi: kopya/imza koruması kaldırıldı
+
+- Play incelemesi 10.72'yi "Broken Functionality / app does not open" ile reddetti.
+  Sebep: Guard.java, Play'in Google anahtarıyla yeniden imzaladığı kopyayı
+  "Resmi olmayan sürüm" diyerek engelliyordu.
+- Guard.java silindi; MainActivity açılış kontrolü, SettingsActivity kapısı,
+  Update.fromPlay ve "Resmi olmayan sürüm" metinleri kaldırıldı.
+- Açılışta hiçbir engelleyici pencere yok.
+- Sürüm 10.77 (186); AAB izinlerinde REQUEST_INSTALL_PACKAGES yok.
+
+
 ## v10.43 — radyo ekranı düzeni
 
 - Radyo üst çubuğu ana ekranla aynı ölçülerde: 56dp kart, 38dp logo, 18sp başlık, tek satır alt başlık.

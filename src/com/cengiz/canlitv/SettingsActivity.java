@@ -522,17 +522,14 @@ public class SettingsActivity extends Activity {
                 "Bildir ›", new View.OnClickListener() {
                     @Override public void onClick(View v) { copyrightDialog(); }
                 });
-        // v10.31: uygulama içi güncelleme — yeni sürüm varsa indirir, kurulum ekranını açar.
-        // v10.36: Play'den kurulduysa satır GİZLENIR (güncellemeyi Play yapar). Böylece
-        // REQUEST_INSTALL_PACKAGES izni Play sürümünde işlevsiz kalır ve incelemede
-        // "kendi kendine kurulum" sorusu doğmaz. Yalnız APK olarak kurulan sürümde görünür.
-        if (!Guard.fromPlay(this)) {
-            row("🔄", de("Güncelleme denetle"),
-                    de("Yeni sürüm varsa indirir ve kurar"),
-                    "Denetle ›", new View.OnClickListener() {
-                        @Override public void onClick(View v) { checkUpdate(); }
-                    });
-        }
+        // v10.31: uygulama içi güncelleme — yeni sürüm varsa Play sayfasını açar.
+        // v10.77: satır her zaman görünür. Play paketinde kurulum izni olmadığı için
+        // Update.downloadAndInstall doğrudan mağaza sayfasına gider.
+        row("🔄", de("Güncelleme denetle"),
+                de("Yeni sürüm varsa Play sayfasını açar"),
+                "Denetle ›", new View.OnClickListener() {
+                    @Override public void onClick(View v) { checkUpdate(); }
+                });
         TextView verRow = row("📱", de("Sürüm ") + version(), "UMAY Multi TV", "Ayrıntı ›",
                 new View.OnClickListener() {
             @Override public void onClick(View v) {

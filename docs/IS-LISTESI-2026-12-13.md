@@ -6,11 +6,13 @@
 
 | Konu | Durum |
 |---|---|
-| Play'de üretim sürümü | **10.72 (181)** — incelemeye gönderildi, **henüz YAYINLANMADI** |
-| Yönetilen yayınlama | **Kapalı** → onay gelince otomatik yayınlanır |
+| Play'de üretim sürümü | **10.72 (181)** — **REDDEDİLDİ** (19 Aralık, "Broken Functionality": uygulama açılmıyor) |
+| Red sebebi | `Guard.java` imza/kurulum kaynağı kontrolü: Play'in yeniden imzaladığı kopya "Resmi olmayan sürüm" penceresine takılıyordu |
+| Düzeltme | **10.77 (186)**: `Guard.java` ve tüm çağrıları, `fromPlay`, açılış engeli ve penceresi silindi |
 | Mağaza sayfası | 404 (uygulama yayında değil) |
-| Yerelde hazır sürüm | **10.76 (185)** — AAB + APK derlendi, denetimler temiz, telefonda kurulu |
-| Telefonda kurulu | **10.74 (183)** — kuruldu ve test edildi |
+| Yerelde hazır sürüm | **10.77 (186)** — temiz derleme AAB + APK, denetimler temiz |
+| Telefonda kurulu | **10.77 (186)** — kuruldu, açılış doğrulandı; UI testi telefon kilitli olduğu için bekliyor |
+| Play'e yükleme akışı | Önce **Dahili test** → Play'den indirip doğrula → sonra Üretim (kullanıcı yapar) |
 | AdMob | Hesap askıda, 31 Aralık'a kadar; gerçek birimler NO_FILL |
 
 ## 2. Kural (değişmez)

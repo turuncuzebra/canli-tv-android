@@ -90,20 +90,8 @@ public class MainActivity extends android.app.Activity
                 + " · ülke=" + Prefs.country(this)
                 + " · ekonomi=" + (Prefs.economy(this) ? "1" : "0")
                 + " · dil=" + Prefs.uiLang(this));
-        // 9.92: yeniden paketlenmiş (logo/adresi değiştirilmiş) kopya koruması.
-        // Play'den kurulan sürümler etkilenmez; yalnızca bizim sertifikamızla
-        // imzalanmamış APK'lar engellenir.
-        if (!Guard.official(this)) {
-            new android.app.AlertDialog.Builder(this)
-                    .setTitle(I18n.t(this, "Resmi olmayan sürüm"))
-                    .setMessage(I18n.t(this, "Bu kopya UMAY Multi TV'nin resmi sürümü değil.\n\nUygulama değiştirilmiş olabilir; güvenliğin için çalıştırılmıyor.\nResmi sürümü Google Play'den veya umay-multi-tv-gq3zer.freebuff.site adresinden yükle."))
-                    .setCancelable(false)
-                    .setPositiveButton(I18n.t(this, "Kapat"), new android.content.DialogInterface.OnClickListener() {
-                        @Override public void onClick(android.content.DialogInterface d, int w) { finish(); }
-                    })
-                    .show();
-            return;
-        }
+        // v10.77: kopya/imza kontrolü tamamen kaldırıldı (Play incelemesi reddi:
+        // "uygulama açılmıyor"). Açılışta hiçbir engelleyici pencere gösterilmez.
         Prefs.migrateNumbers(this);   // 9.75: eski numara/sıra kayıtları bir kez temizlenir
         Prefs.migrateOrderPerCountry(this);   // v10.11: ülke ayrımı olmayan eski liste sırası silinir
         setupFirstRun();              // v10.04: ilk açılışta cihaz dili + cihaz ülkesi
