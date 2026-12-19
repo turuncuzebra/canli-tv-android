@@ -948,11 +948,11 @@
  {
   "versionName": "10.77",
   "versionCode": "186",
-  "apkBytes": 4431754,
-  "sha256": "bda02e30beb87ea9620a95309790c51f0a6ffb9b475885a143f92fcee7cd5649",
+  "apkBytes": 4432234,
+  "sha256": "83c29ffc272dac9c2e96d95ecdaaa9fceab22f104756f2a25caf0ae13fc9c20a",
   "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
   "zipEntries": 437,
-  "unpackedBytes": 8674670,
+  "unpackedBytes": 8674753,
   "dexFiles": 1,
   "classes": 7371
  }

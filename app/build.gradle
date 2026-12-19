@@ -25,6 +25,9 @@ android {
         targetSdk 36
         versionCode 186
         versionName '10.77'
+        // v10.77: PLAY_ONLY=true -> guncelleme yalnizca Play magaza sayfasini acar;
+        // APK indirme/kurulum kodu (ApkUpdate) pakete girmez.
+        buildConfigField "boolean", "PLAY_ONLY", "false"
     }
 
     signingConfigs {
@@ -54,6 +57,8 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
+            // Play AAB: yalnız mağaza sayfası; APK indirme/kurulum akışı pakete girmez.
+            buildConfigField "boolean", "PLAY_ONLY", "true"
             // K-15: R8 + kaynak küçültme. Keep kuralları: app/proguard-rules.pro
             // (Billing, AdMob/UMP, Media3 yansıma kullanıyor).
             minifyEnabled true
@@ -67,6 +72,8 @@ android {
         // anahtarla imzalanır, eski kurulumların bir kez kaldırılıp yeniden kurulması gerekir.
         publicApk {
             initWith release
+            // GitHub/public APK: uygulama ici guncelleme indirmesi acik kalir.
+            buildConfigField "boolean", "PLAY_ONLY", "false"
             signingConfig hasUploadKey ? signingConfigs.release : signingConfigs.debug
             matchingFallbacks = ['release']
         }

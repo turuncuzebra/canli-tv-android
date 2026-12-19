@@ -24,6 +24,9 @@ Kaynak yedeği: `YEDEK/UMAY-MULTI-TV-9.88-2026-11-25/` ve aynı adlı `.tar.gz`
   Update.fromPlay ve "Resmi olmayan sürüm" metinleri kaldırıldı.
 - Açılışta hiçbir engelleyici pencere yok.
 - Sürüm 10.77 (186); AAB izinlerinde REQUEST_INSTALL_PACKAGES yok.
+- Play AAB (`release`): `BuildConfig.PLAY_ONLY=true`; güncelleme yalnız Play sayfasını açar.
+  APK indirme/kurulum akışı `ApkUpdate.java` sınıfında ve Play dex'ine girmiyor
+  (`package-archive`, `ApkUpdate` yok). GitHub/public APK'da indirme akışı açık.
 
 
 ## v10.43 — radyo ekranı düzeni

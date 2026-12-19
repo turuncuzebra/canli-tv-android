@@ -1,47 +1,35 @@
 package com.cengiz.canlitv;
 
 import android.app.Activity;
-import android.app.DownloadManager;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageInfo;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Environment;
-import android.provider.Settings;
 import android.widget.Toast;
 
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * v10.31: uygulama içi güncelleme.
+ * v10.31: uygulama içi güncelleme denetimi.
  *
  * <p>Sürüm bilgisi GitHub'daki {@code update.json} dosyasında durur:
  * <pre>{"versionCode":140,"versionName":"10.31","url":"...apk","notes":"..."}</pre>
- * Kullanıcı Ayarlar → "Güncelleme denetle" satırına basınca:
- * <ol>
- *   <li>sürüm dosyası indirilir (8 sn zaman aşımı, hata sessizce bildirilir),</li>
- *   <li>kurulu sürümden yeniyse APK DownloadManager ile indirilir,</li>
- *   <li>indirme bitince sistem kurulum ekranı açılır (FileProvider + ACTION_VIEW).</li>
- * </ol>
- * Play'den gelen sürümlerde de çalışır: kurulum izni (bilinmeyen kaynak) yoksa
- * kullanıcı doğrudan ilgili ayar ekranına gönderilir.
+ *
+ * <p>v10.77: Play AAB derlemesinde ({@code BuildConfig.PLAY_ONLY = true}) bu sınıf
+ * yalnızca mağaza sayfasını açar. APK indirme/kurulum akışı {@link ApkUpdate}
+ * sınıfındadır ve Play derlemesine derlenmez.
  */
 public final class Update {
 
     /** Sürüm bildirimi (depo herkese açık, kimlik doğrulama gerekmez). */
     static final String MANIFEST_URL =
             "https://raw.githubusercontent.com/gecekargosu/canli-tv-android/main/update.json";
-
-    private static final String FILE_NAME = "umay-multi-tv-update.apk";
 
     private Update() { }
 
@@ -121,98 +109,19 @@ public final class Update {
     }
 
     /**
-     * Yeni APK'yı indirir; indirme bitince sistem kurulum ekranını açar.
-     * Bilinmeyen kaynak izni yoksa önce izin ekranına gönderir.
+     * Güncelleme isteği.
+     *
+     * <p>Play AAB derlemesinde ({@code PLAY_ONLY}) yalnızca Google Play mağaza
+     * sayfası açılır; APK indirilmez ve kurulmaz. GitHub/public APK derlemesinde
+     * eski indirme + kurulum akışı ({@link ApkUpdate}) çalışır.
      */
-    // Android 33+ dalında RECEIVER_EXPORTED veriliyor; eski sürümlerde bayrak yok.
-    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     public static void downloadAndInstall(final Activity a, final JSONObject info) {
-        String url = info == null ? "" : info.optString("url", "").trim();
-        if (url.length() == 0) {
-            Toast.makeText(a, "Güncelleme adresi tanımlı değil", Toast.LENGTH_LONG).show();
-            return;
-        }
-        // v10.77: kurulum kaynağı/imza kontrolü kaldırıldı. Play paketinde
-        // REQUEST_INSTALL_PACKAGES izni bilinçli olarak YOK (Play politikası);
-        // bu yüzden Play sürümünde tek dokunuşla mağaza sayfası açılır.
-        if (!installDeclared(a)) {
+        if (BuildConfig.PLAY_ONLY) {
             Toast.makeText(a, "Yeni sürüm Play'de · mağaza sayfası açılıyor", Toast.LENGTH_LONG).show();
             openPlay(a);
             return;
         }
-        if (Build.VERSION.SDK_INT >= 26) {
-            boolean ok;
-            try {
-                ok = a.getPackageManager().canRequestPackageInstalls();
-            } catch (Exception e) {
-                ok = true;
-            }
-            if (!ok) {
-                Toast.makeText(a, "Kurulum için bu uygulamaya \"bilinmeyen uygulama kurma\" izni ver, sonra tekrar dene",
-                        Toast.LENGTH_LONG).show();
-                try {
-                    a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                            Uri.parse("package:" + a.getPackageName())));
-                } catch (Exception ignored) { }
-                return;
-            }
-        }
-        try {
-            File dir = a.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-            if (dir != null && !dir.exists()) dir.mkdirs();
-            File old = new File(dir, FILE_NAME);
-            if (old.exists()) old.delete();
-
-            DownloadManager dm = (DownloadManager) a.getSystemService(Context.DOWNLOAD_SERVICE);
-            if (dm == null) {
-                Toast.makeText(a, "İndirme servisi yok", Toast.LENGTH_LONG).show();
-                return;
-            }
-            DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
-            r.setTitle("UMAY Multi TV " + info.optString("versionName", ""));
-            r.setDescription("Yeni sürüm indiriliyor…");
-            r.setMimeType("application/vnd.android.package-archive");
-            r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            r.setDestinationInExternalFilesDir(a, Environment.DIRECTORY_DOWNLOADS, FILE_NAME);
-            final long id = dm.enqueue(r);
-
-            final Activity act = a;
-            BroadcastReceiver br = new BroadcastReceiver() {
-                @Override public void onReceive(Context c, Intent i) {
-                    if (i == null) return;
-                    if (id != i.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L)) return;
-                    try { c.unregisterReceiver(this); } catch (Exception ignored) { }
-                    File f = new File(c.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), FILE_NAME);
-                    if (f.exists() && f.length() > 1024 * 1024) {
-                        install(c, f);
-                    } else {
-                        Toast.makeText(c, "İndirilen dosya eksik · tekrar dene", Toast.LENGTH_LONG).show();
-                    }
-                }
-            };
-            IntentFilter f = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
-            if (Build.VERSION.SDK_INT >= 33) act.registerReceiver(br, f, Context.RECEIVER_EXPORTED);
-            else act.registerReceiver(br, f);
-
-            Toast.makeText(a, "İndirme başladı · bitince kurulum ekranı açılacak", Toast.LENGTH_LONG).show();
-        } catch (Exception e) {
-            Toast.makeText(a, "İndirilemedi: " + e.getClass().getSimpleName(), Toast.LENGTH_LONG).show();
-        }
-    }
-
-    /** Bu paket kendi APK'sını kurma iznini taşıyor mu? (Play paketinde yok.) */
-    static boolean installDeclared(Context c) {
-        try {
-            String[] req = c.getPackageManager()
-                    .getPackageInfo(c.getPackageName(), android.content.pm.PackageManager.GET_PERMISSIONS)
-                    .requestedPermissions;
-            if (req != null) {
-                for (String p : req) {
-                    if (android.Manifest.permission.REQUEST_INSTALL_PACKAGES.equals(p)) return true;
-                }
-            }
-        } catch (Exception ignored) { }
-        return false;
+        ApkUpdate.downloadAndInstall(a, info);
     }
 
     /** Play mağaza sayfasını açar (market:// yoksa web). */
@@ -228,21 +137,7 @@ public final class Update {
                         Uri.parse("https://play.google.com/store/apps/details?id=" + pkg));
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 c.startActivity(i);
-            } catch (Exception ignored) { }
-        }
-    }
-
-    /** APK'yı sistem kurulum ekranında açar. */
-    private static void install(Context c, File apk) {
-        try {
-            Uri u = androidx.core.content.FileProvider.getUriForFile(c,
-                    c.getPackageName() + ".files", apk);
-            Intent i = new Intent(Intent.ACTION_VIEW);
-            i.setDataAndType(u, "application/vnd.android.package-archive");
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            c.startActivity(i);
-        } catch (Exception e) {
-            Toast.makeText(c, "Kurulum açılamadı: " + e.getClass().getSimpleName(), Toast.LENGTH_LONG).show();
+            } catch (Exception ignored) { CrashLog.swallowed("Update", ignored); }
         }
     }
 }

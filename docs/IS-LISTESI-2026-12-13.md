@@ -10,8 +10,8 @@
 | Red sebebi | `Guard.java` imza/kurulum kaynağı kontrolü: Play'in yeniden imzaladığı kopya "Resmi olmayan sürüm" penceresine takılıyordu |
 | Düzeltme | **10.77 (186)**: `Guard.java` ve tüm çağrıları, `fromPlay`, açılış engeli ve penceresi silindi |
 | Mağaza sayfası | 404 (uygulama yayında değil) |
-| Yerelde hazır sürüm | **10.77 (186)** — temiz derleme AAB + APK, denetimler temiz |
-| Telefonda kurulu | **10.77 (186)** — kuruldu, açılış doğrulandı; UI testi telefon kilitli olduğu için bekliyor |
+| Yerelde hazır sürüm | **10.77 (186)** — temiz AAB: `PLAY_ONLY` ile APK indirme kodu pakete girmez (`package-archive` 0), denetimler temiz |
+| Telefonda kurulu | **10.77 (186) release imzalı** — açılış, 2 kanal (Star TV, ATV), Ayarlar ve güncelleme denetimi test edildi |
 | Play'e yükleme akışı | Önce **Dahili test** → Play'den indirip doğrula → sonra Üretim (kullanıcı yapar) |
 | AdMob | Hesap askıda, 31 Aralık'a kadar; gerçek birimler NO_FILL |
 

@@ -1331,14 +1331,19 @@ public class SettingsActivity extends Activity {
                 }
                 final String name = info.optString("versionName", "?");
                 String notes = info.optString("notes", "").trim();
+                // v10.77: Play paketinde APK indirilmez; düğme mağaza sayfasını açar.
+                final boolean playOnly = BuildConfig.PLAY_ONLY;
                 new AlertDialog.Builder(SettingsActivity.this)
                         .setTitle(de("Güncelleme hazır") + " · " + name)
                         .setMessage(de("Kurulu sürüm") + ": " + version()
                                 + "\n" + de("Yeni sürüm") + ": " + name
                                 + (notes.length() > 0 ? "\n\n" + notes : "")
-                                + "\n\n" + de("İndirilip kurulum ekranı açılacak; kurulumu sen onaylayacaksın."))
+                                + "\n\n" + de(playOnly
+                                        ? "Yeni sürüm Google Play'de. Mağaza sayfası açılacak."
+                                        : "İndirilip kurulum ekranı açılacak; kurulumu sen onaylayacaksın."))
                         .setNegativeButton(de("Vazgeç"), null)
-                        .setPositiveButton(de("İndir ve kur"), new DialogInterface.OnClickListener() {
+                        .setPositiveButton(de(playOnly ? "Play'de aç" : "İndir ve kur"),
+                                new DialogInterface.OnClickListener() {
                             @Override public void onClick(DialogInterface d, int w) {
                                 Update.downloadAndInstall(SettingsActivity.this, info);
                             }
