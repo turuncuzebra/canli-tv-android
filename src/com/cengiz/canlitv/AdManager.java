@@ -111,6 +111,25 @@ public final class AdManager {
     /** Tam ekran reklam (geçiş/zamanlayıcı) açık mı? Oynatıcı bu sırada beklemede kalır. */
     public static boolean isShowingFullScreen() { return showingAd; }
 
+    /** v10.78: önde olan ekran sayısı (Activity onStarted / onStopped). */
+    private static int startedCount = 0;
+
+    /**
+     * Tam ekran reklam açılabilir mi? v10.78: AdMob "Out-of-App Ads" kuralı.
+     * Reklam yalnız uygulama ön plandayken ve ekran açıkken gösterilir.
+     * Arka planda veya ekran kapalıyken geçiş reklamı açılmaz.
+     */
+    public static boolean canShowFullScreen(Activity a) {
+        if (a == null || a.isFinishing() || a.isDestroyed()) return false;
+        if (startedCount <= 0) return false;
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager)
+                    a.getSystemService(Context.POWER_SERVICE);
+            if (pm != null && !pm.isInteractive()) return false;
+        } catch (Throwable ignored) { CrashLog.swallowed("AdManager", ignored); }
+        return true;
+    }
+
     private AdManager() { }
 
     /**
@@ -750,10 +769,13 @@ public final class AdManager {
             app.registerActivityLifecycleCallbacks(
                     new android.app.Application.ActivityLifecycleCallbacks() {
                 @Override public void onActivityCreated(Activity a, android.os.Bundle b) { }
-                @Override public void onActivityStarted(Activity a) { }
+                @Override public void onActivityStarted(Activity a) { startedCount++; }
                 @Override public void onActivityResumed(Activity a) { resumeBanners(a); }
                 @Override public void onActivityPaused(Activity a) { pauseBanners(a); }
-                @Override public void onActivityStopped(Activity a) { pauseBanners(a); }
+                @Override public void onActivityStopped(Activity a) {
+                    if (startedCount > 0) startedCount--;
+                    pauseBanners(a);
+                }
                 @Override public void onActivitySaveInstanceState(Activity a, android.os.Bundle b) { }
                 @Override public void onActivityDestroyed(Activity a) { dropSlots(a); }
             });
@@ -906,6 +928,12 @@ public final class AdManager {
             then.run();
             return;
         }
+        // v10.78: arka planda / ekran kapalıyken tam ekran reklam AÇILMAZ (AdMob politikası).
+        // Reklam atlanır, istenen iş (kanal/radyo) hemen çalışır.
+        if (!canShowFullScreen(activity)) {
+            then.run();
+            return;
+        }
         long now = System.currentTimeMillis();
         // M-44: ilk kanal açılışında reklam gösterilmez; sonraki açılışlarda normal akış.
         int opens = Prefs.channelOpens(activity);
@@ -997,7 +1025,7 @@ public final class AdManager {
             return;
         }
         final RewardedAd ad = rewarded;
-        if (!Ads.SDK_READY || !adsAllowed || ad == null) {
+        if (!Ads.SDK_READY || !adsAllowed || ad == null || !canShowFullScreen(activity)) {
             loadRewarded(activity);
             onFail.run();
             return;

@@ -54,9 +54,13 @@ public class Ads {
      * sayilmaz. v10.33: kodda sabit — uygulama silinip yeniden kurulsa da gecerli.
      * Baska cihaz eklenecekse kimlikleri virgulle ayirip listeye ekle.
      */
-    public static final String[] OWNER_TEST_DEVICES = {
-            "4573C246C53ADC55412468761018A6FF"   // Cengiz'in telefonu (2506BPN68G)
-    };
+    public static final String[] OWNER_TEST_DEVICES = BuildConfig.DEBUG
+            ? new String[]{
+                    "4573C246C53ADC55412468761018A6FF"   // Cengiz'in telefonu (2506BPN68G)
+            }
+            : new String[0];   // v10.78: release/Play paketinde sabit test cihazi YOK.
+    // Sahibin telefonu Play surumunde AdMob Konsolu -> Test Cihazlari ile korunur;
+    // ya da Ayarlar -> Reklam tanilama -> "Test modu" acilip cihaz kimligi kaydedilir.
 
     /** Ilk sahip test cihazi kimligi (eski tek-deger kullanimlari icin). */
     public static final String TEST_DEVICE =
