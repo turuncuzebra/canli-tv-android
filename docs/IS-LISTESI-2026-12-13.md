@@ -115,8 +115,10 @@
 - **Avrupa/ABD taraması**: de 21/22, gb 21/22, se 9/9, ch 25/25, nl 21/23, us 25/25, ca 19/21,
   au 19/19. Norveç (`no`) hiç yoktu.
 - **10.81 (193)**:
-  - `site/public/good/no.json` eklendi: 25 kanal (8 yerel, 1 spor, 16 Norveç beslemesi; hepsi
-    HTTPS + canlı doğrulandı). `index.json`'a `no` eklendi. `Countries.LIST`'e Norveç eklendi (56 ülke).
+  - `site/public/good/no.json` eklendi: 10 kanal (Canal Motor, TV Østfold + 8 Samsung TV Plus
+    Norveç kanalı). Hepsi HTTPS + parça indirme testiyle oynatılabilir doğrulandı (Pluto/Viafree
+    `jmp2.uk` yayınları Türkiye'den coğrafi engelli olduğu için alınmadı). `index.json`'a `no`
+    eklendi. `Countries.LIST`'e Norveç eklendi (56 ülke).
   - Ölü kanallar silindi: de → BLK Regional TV; gb → Aaj Tak; nl → BR6 TV, Feel Good TV;
     ca → Amazing Discoveries TV, C Malayalam TV; in → Aaj Tak (gb ile aynı 404 adres).
   - Site: 55/54 ülke → 56; `/indir` sürüm 10.81, APK bağlantısı GitHub release v10.81.

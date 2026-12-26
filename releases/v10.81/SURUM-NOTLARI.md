@@ -1,8 +1,8 @@
 # UMAY Multi TV 10.81 (193) — 27.12.2026
 
 ## Kanal listeleri
-- Norvec (no) listesi eklendi: 25 kanal (8 yerel Norvec kanali, 1 spor kanali, 16 Norvec
-  beslemesi). Tum adresler HTTPS ve canli dogrulandi.
+- Norvec (no) listesi eklendi: 10 kanal (2 yerel Norvec kanali + 8 Samsung TV Plus
+  Norvec kanali). Her adres HTTPS ve parca indirme testiyle oynatilabilir dogrulandi.
 - Olu kanallar sunucu listelerinden cikarildi:
   - de: BLK Regional TV
   - gb: Aaj Tak
