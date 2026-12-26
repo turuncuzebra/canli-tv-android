@@ -71,7 +71,7 @@ public class GlowTicker extends TextView {
         pens();
         setSingleLine(true);
         setFocusable(false);
-        setTextColor(Color.parseColor("#FF7A18"));
+        setTextColor(Color.parseColor("#F8FAFC"));
     }
 
     private float dp(float v) { return v * density; }
@@ -89,7 +89,7 @@ public class GlowTicker extends TextView {
         normal.setTypeface(Typeface.DEFAULT_BOLD);
         glow.setTypeface(Typeface.DEFAULT_BOLD);
         note.setTypeface(Typeface.DEFAULT_BOLD);
-        normal.setColor(Color.parseColor("#FF7A18"));
+        normal.setColor(Color.parseColor("#F8FAFC"));
         try {
             // v10.67c: Uyarlanabilir (adaptive) simge PNG degil XML'dir;
             // BitmapFactory null dondurur. Bu yuzden Drawable'dan bitmap uretilir.
@@ -177,7 +177,7 @@ public class GlowTicker extends TextView {
         // v10.67b: BULANIK GÖLGE (shadowLayer) yazılım çiziminde çok yavaştı —
         // bu yüzden hale, yazının BÜYÜTÜLMÜŞ kopyasıyla yapılır (tek kez hesaplanır).
         glow.setColor(GLOW);
-        glow.setAlpha(255);
+        glow.setAlpha(150);
         glow.setShadowLayer(0, 0, 0, 0);
 
         int nc = 0;

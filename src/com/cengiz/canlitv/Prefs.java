@@ -191,6 +191,8 @@ public class Prefs {
      * reklam kapatma / test modu satırlarını göremez.
      */
     public static boolean ownerMode(Context c) {
+        // v10.80: Play (AAB) paketinde sahip/gelistirici ayarlari HIC yoktur.
+        if (BuildConfig.PLAY_ONLY) return false;
         String model = android.os.Build.MODEL == null ? "" : android.os.Build.MODEL.trim();
         if (!"2506BPN68G".equalsIgnoreCase(model)) return false;
         return sp(c).getBoolean("ownerMode", false);
@@ -202,6 +204,8 @@ public class Prefs {
 
     /** Sahip modunda "reklamları kapat": bu telefonda hiç reklam gösterilmez. */
     public static boolean adsOff(Context c) {
+        // v10.80: Play (AAB) paketinde "reklamlari kapat" ayari yok sayilir; reklamlar hep acik.
+        if (BuildConfig.PLAY_ONLY) return false;
         return sp(c).getBoolean("adsOff", false);
     }
 

@@ -34,11 +34,12 @@ import java.util.List;
  */
 public class RadioActivity extends Activity {
 
-    private static final int BG = Color.parseColor("#11151C");
-    private static final int CARD = Color.parseColor("#1B2230");
-    private static final int ACCENT = Color.parseColor("#FF7A18");
-    private static final int TEXT = Color.parseColor("#F5F7FA");
-    private static final int MUTED = Color.parseColor("#9AA4B2");
+    private static final int BG = MainUi.BG;
+    private static final int CARD = MainUi.CARD;
+    private static final int ACCENT = MainUi.ACCENT;
+    private static final int TEXT = MainUi.TEXT;
+    private static final int MUTED = MainUi.MUTED;
+    private static final int SOFT = MainUi.SOFT;
 
     private String onlineQuery = "";
     private boolean onlineBusy = false;
@@ -137,8 +138,7 @@ public class RadioActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         // Ülke seçimi: ana ekrandaki gibi. Seçilen ülkenin radyo listesi gelir.
-        TextView country = pill(Countries.flag(Prefs.country(this)));
-        country.setTextSize(22);
+        TextView country = pill(UmayIcons.only(this, R.drawable.ic_country, 22, Color.WHITE));
         country.setContentDescription(I18n.t(this, "Ülke seç"));
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -155,7 +155,7 @@ public class RadioActivity extends Activity {
 
         // Sıra sabit: [Durdur] [‹ Geri]. "Durdur" gizlenince "Geri" yerinden oynamaz
         // (önce Geri eklenirse çalan radyoda Geri sola kayıyordu, yanlış düğmeye basılıyordu).
-        stopBtn = pill(I18n.t(this, "⏹ Durdur"));
+        stopBtn = pill(UmayIcons.inline(this, R.drawable.ic_stop, I18n.t(this, "Durdur"), Color.WHITE, 16));
         stopBtn.setContentDescription(I18n.t(this, "Radyoyu durdur"));
         LinearLayout.LayoutParams slp0 = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -172,7 +172,7 @@ public class RadioActivity extends Activity {
         card.addView(stopBtn);
 
         // Geri: radyo çalmaya devam eder (arka planda). Durdurmak ayrı düğme.
-        TextView back = pill(I18n.t(this, "‹ Geri"));
+        TextView back = pill(UmayIcons.inline(this, R.drawable.ic_back, I18n.t(this, "Geri"), Color.WHITE, 16));
         back.setContentDescription(I18n.t(this, "Geri · radyo çalmaya devam eder"));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -331,18 +331,26 @@ public class RadioActivity extends Activity {
         chipsRow.removeAllViews();
         final String[] cats = new String[]{"Tümü", "★ Favoriler", "📰 Haber", "⚽ Spor",
                 "🎵 Müzik", "🕌 Dini", "🗑 Gizlenenler"};
-        final String[] icons = new String[]{"🗂", "★", "📰", "⚽", "🎵", "🕌", "🗑"};
+        final int[] icons = new int[]{R.drawable.ic_tab_all, R.drawable.ic_fav, R.drawable.ic_list,
+                R.drawable.ic_live_tv, R.drawable.ic_music, R.drawable.ic_bookmark,
+                R.drawable.ic_tab_hidden};
         final String[] labels = new String[]{I18n.t(this, "Tümü"), I18n.t(this, "Favori"),
                 I18n.t(this, "Haber"), I18n.t(this, "Spor"), I18n.t(this, "Müzik"),
                 I18n.t(this, "Dini"), I18n.t(this, "Gizli")};
         MainUi ui = new MainUi(this);
         for (int k = 0; k < cats.length; k++) {
             final String c = cats[k];
-            LinearLayout box = ui.tabBox(icons[k], labels[k], null);
+            final String lbl = labels[k];
+            LinearLayout box = ui.iconTab(icons[k], labels[k], null);
             boolean sel = c.equals(cat);
-            box.setBackground(rounded(sel ? ACCENT : CARD, 16));
+            box.setBackground(sel ? ui.accent(16) : ui.card(CARD, 16));
             for (int j = 0; j < box.getChildCount(); j++) {
-                ((TextView) box.getChildAt(j)).setTextColor(sel ? Color.WHITE : MUTED);
+                View ch = box.getChildAt(j);
+                if (ch instanceof ImageView) {
+                    UmayIcons.tint((ImageView) ch, sel ? Color.WHITE : MUTED);
+                } else if (ch instanceof TextView) {
+                    ((TextView) ch).setTextColor(sel ? Color.WHITE : MUTED);
+                }
             }
             // v10.45: bu telefon 394dp geniş (520dpi). 7 çip tek satıra sığsın:
             // 74dp → 48dp, aralık 4dp. Son çip "Gizli" tam görünür, sağda az boşluk kalır.
@@ -356,7 +364,7 @@ public class RadioActivity extends Activity {
                     buildChips();
                     refresh();
                     // v10.64: seçilen çip adı ekranda yazar.
-                    Toast.makeText(RadioActivity.this, c, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(RadioActivity.this, lbl, Toast.LENGTH_SHORT).show();
                 }
             });
             chipsRow.addView(box);
@@ -581,34 +589,56 @@ public class RadioActivity extends Activity {
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(12), dp(9), dp(10), dp(9));
-            GradientDrawable d = rounded(CARD, 14);
+            row.setMinimumHeight(dp(62));
+            GradientDrawable d = rounded(CARD, 16);
+            d.setStroke(Math.max(1, dp(1)), MainUi.BORDER);
             row.setBackground(d);
+
+            // Solda yuvarlak radyo ikonu.
+            FrameLayout ico = new FrameLayout(RadioActivity.this);
+            ico.setBackground(rounded(SOFT, 12));
+            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(40), dp(40));
+            ilp.setMargins(0, 0, dp(10), 0);
+            ico.setLayoutParams(ilp);
+            ImageView ri = UmayIcons.view(RadioActivity.this, R.drawable.ic_radio, 22, ACCENT);
+            ico.addView(ri, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
+            row.addView(ico);
 
             LinearLayout texts = new LinearLayout(RadioActivity.this);
             texts.setOrientation(LinearLayout.VERTICAL);
             texts.setLayoutParams(new LinearLayout.LayoutParams(0,
                     ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView n = new TextView(RadioActivity.this);
-            n.setText((Prefs.favs(RadioActivity.this).contains(URLS.get(i)) ? "★ " : "📻  ")
-                    + NAMES.get(i));
+            n.setText(NAMES.get(i));
             n.setTextColor(TEXT);
             n.setTextSize(15);
+            n.setSingleLine(true);
+            n.setEllipsize(android.text.TextUtils.TruncateAt.END);
             n.setTypeface(n.getTypeface(), android.graphics.Typeface.BOLD);
             TextView m = new TextView(RadioActivity.this);
             m.setText(META.get(i));
             m.setTextColor(MUTED);
             m.setTextSize(12);
+            m.setSingleLine(true);
+            m.setEllipsize(android.text.TextUtils.TruncateAt.END);
             texts.addView(n);
             texts.addView(m);
             row.addView(texts);
 
-            TextView play = new TextView(RadioActivity.this);
-            play.setText("▶");
-            play.setTextColor(Color.WHITE);
-            play.setTextSize(15);
-            play.setGravity(Gravity.CENTER);
-            play.setBackground(rounded(ACCENT, 22));
-            play.setLayoutParams(new LinearLayout.LayoutParams(dp(44), dp(44)));
+            if (Prefs.favs(RadioActivity.this).contains(URLS.get(i))) {
+                ImageView st = UmayIcons.view(RadioActivity.this, R.drawable.ic_fav, 18,
+                        Color.parseColor("#FACC15"));
+                LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(dp(22), dp(22));
+                slp.setMargins(0, 0, dp(6), 0);
+                row.addView(st, slp);
+            }
+
+            FrameLayout play = new FrameLayout(RadioActivity.this);
+            MainUi rui = new MainUi(RadioActivity.this);
+            play.setBackground(rui.accent(20));
+            play.setLayoutParams(new LinearLayout.LayoutParams(dp(40), dp(40)));
+            ImageView pi = UmayIcons.view(RadioActivity.this, R.drawable.ic_play, 20, Color.WHITE);
+            play.addView(pi, new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
             row.addView(play);
             return row;
         }
@@ -621,17 +651,17 @@ public class RadioActivity extends Activity {
         return d;
     }
 
-    /** Ana ekranla aynı düğme ölçüsü: 44dp yükseklik, tek karakter 28sp, yazı 13sp. */
-    private TextView pill(String s) {
+    /** Ana ekranla aynı düğme ölçüsü: 44dp yükseklik, yazı 13sp. */
+    private TextView pill(CharSequence s) {
         TextView t = new TextView(this);
         t.setText(s);
         t.setTextColor(Color.WHITE);
-        t.setTextSize(s.codePointCount(0, s.length()) <= 1 ? 28 : 13);
+        t.setTextSize(13);
         t.setGravity(Gravity.CENTER);
         t.setIncludeFontPadding(false);
         t.setPadding(dp(12), 0, dp(12), 0);
         t.setMinHeight(dp(44));
-        t.setBackground(rounded(Color.parseColor("#2A3444"), 16));
+        t.setBackground(rounded(SOFT, 16));
         return t;
     }
 

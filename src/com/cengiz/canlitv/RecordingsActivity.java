@@ -25,10 +25,10 @@ import java.util.List;
 /** Kaydedilen yayinlar: Movies/TV-Kayitlari klasorunu listeler, dokununca oynatir. */
 public class RecordingsActivity extends Activity {
 
-    private static final int BG = Color.parseColor("#11151C");
-    private static final int CARD = Color.parseColor("#1B2230");
-    private static final int TEXT = Color.parseColor("#F5F7FA");
-    private static final int MUTED = Color.parseColor("#9AA4B2");
+    private static final int BG = MainUi.BG;
+    private static final int CARD = MainUi.CARD;
+    private static final int TEXT = MainUi.TEXT;
+    private static final int MUTED = MainUi.MUTED;
 
     private final List<String> names = new ArrayList<String>();
     private final List<String> metas = new ArrayList<String>();
@@ -69,7 +69,7 @@ public class RecordingsActivity extends Activity {
         root.addView(head);
 
         empty = new TextView(this);
-        empty.setText(I18n.t(this, "Henüz kayıt yok.\nOynatıcıda ⏺ düğmesine bas; kayıt\nMovies / TV-Kayitlari klasörüne gider."));
+        empty.setText(I18n.t(this, "Henüz kayıt yok.\nOynatıcıda kayıt düğmesine bas; kayıt\nMovies / TV-Kayitlari klasörüne gider."));
         empty.setTextColor(MUTED);
         empty.setTextSize(13);
         empty.setPadding(0, dp(24), 0, 0);

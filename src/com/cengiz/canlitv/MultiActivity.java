@@ -34,8 +34,8 @@ import java.util.List;
 @androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public class MultiActivity extends android.app.Activity {
 
-    private static final int ACCENT = Color.parseColor("#FF7A18");
-    private static final int TEXT = Color.parseColor("#FFFFFF");
+    private static final int ACCENT = MainUi.ACCENT;
+    private static final int TEXT = MainUi.TEXT;
     private static final int PANEL = Color.parseColor("#CC101319");
 
     private List<Channel> list;
@@ -332,7 +332,7 @@ public class MultiActivity extends android.app.Activity {
         @Override public void run() {
             clock.setText(new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
                     .format(new java.util.Date()));
-            if (dataRef != null) dataRef.setText("📶 " + Net.mb(Prefs.todayBytes(MultiActivity.this)
+            if (dataRef != null) dataRef.setText(Net.mb(Prefs.todayBytes(MultiActivity.this)
                     + pendingBytes()));
             ui.postDelayed(this, 1000);
         }
@@ -725,7 +725,7 @@ public class MultiActivity extends android.app.Activity {
     private void toggleRecord(final TextView btn, int slotNo) {
         if (recorder.isRunning()) {
             recorder.stop();
-            btn.setText(I18n.t(this, "⏺ kayıt"));
+            btn.setText(UmayIcons.autoInline(this, I18n.t(this, "⏺ kayıt"), TEXT, 15));
             return;
         }
         int s = Math.max(0, Math.min(3, slotNo - 1));
@@ -739,13 +739,13 @@ public class MultiActivity extends android.app.Activity {
                     Toast.LENGTH_LONG).show();
             return;
         }
-        btn.setText(I18n.t(this, "⏹ durdur"));
+        btn.setText(UmayIcons.autoInline(this, I18n.t(this, "⏹ durdur"), TEXT, 15));
         recorder.start(this, c.url, "ekran" + (s + 1) + "_" + c.name, new HlsRecorder.Listener() {
             @Override public void onInfo(String msg) { }
             @Override public void onError(final String msg) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        btn.setText(I18n.t(MultiActivity.this, "⏺ kayıt"));
+                        btn.setText(UmayIcons.autoInline(MultiActivity.this, I18n.t(MultiActivity.this, "⏺ kayıt"), TEXT, 15));
                         Toast.makeText(MultiActivity.this, msg, Toast.LENGTH_LONG).show();
                     }
                 });
@@ -753,7 +753,7 @@ public class MultiActivity extends android.app.Activity {
             @Override public void onStopped(final String path, final long bytes, final boolean sesli) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        btn.setText(I18n.t(MultiActivity.this, "⏺ kayıt"));
+                        btn.setText(UmayIcons.autoInline(MultiActivity.this, I18n.t(MultiActivity.this, "⏺ kayıt"), TEXT, 15));
                         Toast.makeText(MultiActivity.this, String.format(java.util.Locale.ROOT,
                                 I18n.t(MultiActivity.this, "Kayıt bitti: %d MB%s\nGaleri → Movies/TV-Kayitlari"),
                                 bytes / 1048576, I18n.t(MultiActivity.this, " (ses dahil)")), Toast.LENGTH_LONG).show();
@@ -886,8 +886,7 @@ public class MultiActivity extends android.app.Activity {
             addView(label, lp);
 
             speaker = new TextView(MultiActivity.this);
-            speaker.setText("🔊");
-            speaker.setTextSize(15);
+            speaker.setText(UmayIcons.only(MultiActivity.this, R.drawable.ic_volume, 16, TEXT));
             speaker.setGravity(Gravity.CENTER);
             GradientDrawable sb = new GradientDrawable();
             sb.setColor(Color.parseColor("#99000000"));
@@ -1014,7 +1013,8 @@ public class MultiActivity extends android.app.Activity {
             try { if (ex != null) ex.setVolume(b ? 1f : 0f); } catch (Throwable ignored) { }
             // K-08: ses geri açılınca kalite tavanı kalkar.
             applyQualityCap(ex);
-            speaker.setText(b ? "🔊" : "🔇");
+            speaker.setText(UmayIcons.only(MultiActivity.this,
+                    b ? R.drawable.ic_volume : R.drawable.ic_volume_off, 16, TEXT));
         }
 
         /**
@@ -1398,7 +1398,8 @@ public class MultiActivity extends android.app.Activity {
 
     private TextView chip(String s) {
         TextView t = new TextView(this);
-        t.setText(I18n.t(this, s));   // v10.05: çoklu ekran düğme etiketleri 8 dilde
+        // v10.05: çoklu ekran düğme etiketleri 8 dilde; v10.79: vektör ikon.
+        t.setText(UmayIcons.autoInline(this, I18n.t(this, s), TEXT, 15));
         t.setTextColor(TEXT);
         t.setTextSize(12);
         t.setGravity(Gravity.CENTER);

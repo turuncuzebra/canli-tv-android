@@ -23,8 +23,8 @@ android {
         applicationId 'com.cengiz.canlitv'
         minSdk 26
         targetSdk 36
-        versionCode 187
-        versionName '10.78'
+        versionCode 193
+        versionName '10.81'
         // v10.77: PLAY_ONLY=true -> guncelleme yalnizca Play magaza sayfasini acar;
         // APK indirme/kurulum kodu (ApkUpdate) pakete girmez.
         buildConfigField "boolean", "PLAY_ONLY", "false"

@@ -13,6 +13,8 @@
 | Yerelde hazır sürüm | **10.78 (187)** — temiz AAB: `PLAY_ONLY` ile APK indirme kodu pakete girmez (`package-archive` 0), denetimler temiz |
 | Telefonda kurulu | **10.78 (187) release imzalı** — açılış, 2 kanal (Star TV, ATV), Ayarlar ve güncelleme denetimi test edildi |
 | Reklam (10.78) | Release'te sabit test cihazı yok; tam ekran reklam yalnız ön planda + ekran açıkken; gerçek birimler, `CLOSED_TEST=false` |
+| 10.79 not 1 | `AdManager` `ActivityLifecycleCallbacks` (`startedCount`) kaydını `Application.onCreate` içine al (süreç yeniden başlayınca sayaç şaşmasın) |
+| 10.79 not 2 | Onay sonrası ödüllü video / terlik sistemi ve TV-Radyo reklam akışını mağaza açıklamasıyla uyumlu güncelle |
 | Play'e yükleme akışı | Önce **Dahili test** → Play'den indirip doğrula → sonra Üretim (kullanıcı yapar) |
 | AdMob | Hesap askıda, 31 Aralık'a kadar; gerçek birimler NO_FILL |
 
@@ -101,3 +103,22 @@
 - [x] Play sürüm klasörü: `GOOGLE-A-YUKLENEN-10.72-181-2026-12-13-SILME/`.
 - [x] `AGENTS.md` §1b ve §6, `.gitignore`, commit `7d47bf1` push edildi.
 - [x] Liste denetimi çalıştırıldı: 971 kanal / 54 ülke, tek sorun KRT.
+
+## 5. Oturum raporu — 27 Aralık 2026 (10.80 / 10.81)
+
+- **10.79 (191)**: görsel yenileme (65 ikon, `UmayIcons.java`, yeni palet), `verify-apk.py` TEMİZ.
+- **10.80 (192)**: Play paketinde sahip/reklam kapatma ayarları yok (`PLAY_ONLY`), reklamlar açık;
+  PiP kapanınca ses arka plana alınır, dönüşte oynatıcı aynı kanalla açılır; güncelleme
+  denetimi Play paketinde mağaza sayfasını açar; ana ekran tek logolu. Telefonda PiP testi geçti.
+  AAB denetimi TEMİZ. Reklam doluluğu AdMob askısı (31 Aralık) ve mağaza sayfası yayında
+  olmadığı için doğrulanamadı (NO_FILL, "Publisher data not found").
+- **Avrupa/ABD taraması**: de 21/22, gb 21/22, se 9/9, ch 25/25, nl 21/23, us 25/25, ca 19/21,
+  au 19/19. Norveç (`no`) hiç yoktu.
+- **10.81 (193)**:
+  - `site/public/good/no.json` eklendi: 25 kanal (8 yerel, 1 spor, 16 Norveç beslemesi; hepsi
+    HTTPS + canlı doğrulandı). `index.json`'a `no` eklendi. `Countries.LIST`'e Norveç eklendi (56 ülke).
+  - Ölü kanallar silindi: de → BLK Regional TV; gb → Aaj Tak; nl → BR6 TV, Feel Good TV;
+    ca → Amazing Discoveries TV, C Malayalam TV; in → Aaj Tak (gb ile aynı 404 adres).
+  - Site: 55/54 ülke → 56; `/indir` sürüm 10.81, APK bağlantısı GitHub release v10.81.
+  - `check-lists.py` TEMİZ; `verify-apk.py` TEMİZ (488 dosya, 7370 sınıf); `verify-aab.py` TEMİZ.
+  - GitHub'a commit + push edildi, release v10.81 yüklendi; site güncellendi; telefona kuruldu.

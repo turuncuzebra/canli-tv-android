@@ -13,6 +13,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -29,12 +31,13 @@ public class SettingsActivity extends Activity {
     /** Ekranda gösterilen abonelik durumu (Play'den okununca değişirse yeniden çizilir). */
     private boolean subUiActive;
 
-    private static final int BG = Color.parseColor("#11151C");
-    private static final int CARD = Color.parseColor("#1B2230");
-    private static final int ACCENT = Color.parseColor("#FF7A18");
-    private static final int TEXT = Color.parseColor("#F5F7FA");
-    private static final int MUTED = Color.parseColor("#9AA4B2");
-    private static final int ICONBG = Color.parseColor("#2A3444");
+    private static final int BG = MainUi.BG;
+    private static final int CARD = MainUi.CARD;
+    private static final int ACCENT = MainUi.ACCENT;
+    private static final int TEXT = MainUi.TEXT;
+    private static final int MUTED = MainUi.MUTED;
+    private static final int ICONBG = MainUi.SOFT;
+    private static final int BORDER = MainUi.BORDER;
 
     /**
      * v10.04 (Paket C-2): Ayarlar ekranındaki Türkçe metinlerin Almanca karşılığı.
@@ -49,7 +52,6 @@ public class SettingsActivity extends Activity {
         DE.put("Reklamsız izleme", "Werbefreies Ansehen");
         DE.put("Yayın ve internet", "Streaming und Internet");
         DE.put("Kanal listesi", "Senderliste");
-        DE.put("Geliştirici", "Entwickler");
         DE.put("Kayıt", "Aufn.");
         DE.put("Kayıt ve Yayın", "Aufnahme & Sendung");
         DE.put("Radyo", "Radio");
@@ -69,14 +71,6 @@ public class SettingsActivity extends Activity {
         DE.put("Ölü kanalları gizle", "Defekte Sender ausblenden");
         DE.put("Ölü kanalları onar", "Defekte Sender reparieren");
         DE.put("Tüm kanalları test et", "Alle Sender testen");
-        DE.put("Reklam sayacım", "Mein Werbezähler");
-        DE.put("Reklamları kapat", "Werbung deaktivieren");
-        DE.put("Reklam teşhisi", "Werbe-Diagnose");
-        DE.put("Geliştirici modu", "Entwicklermodus");
-        DE.put("Reklam test modu", "Werbe-Testmodus");
-        DE.put("Kendi yayın adresimi ekle", "Eigene Stream-Adresse");
-        DE.put("M3U dosyasından ekle", "Aus M3U-Datei");
-        DE.put("Eklediğim yayınlar", "Meine Streams");
         DE.put("Kayıtlarım", "Meine Aufnahmen");
         DE.put("Kayıt yeri", "Speicherort");
         DE.put("Program tanıtımı ve özellikleri", "App-Info und Funktionen");
@@ -103,14 +97,6 @@ public class SettingsActivity extends Activity {
         DE.put("3 kez açılmayan kanallar listede görünmez", "Sender, die 3-mal nicht öffnen, werden ausgeblendet");
         DE.put("Açılmayanları yeniden dener, yayını döneni listeye geri ekler", "Prüft nicht öffnende Sender erneut und holt zurückkehrende zurück");
         DE.put("Her yayını dener, açılmayanları işaretler (yavaş sürer)", "Testet jeden Stream und markiert Fehler (dauert lange)");
-        DE.put("Kaç reklam gördün · tahmini kazanç (bu cihaz)", "Gesehene Werbung · geschätzter Umsatz (dieses Gerät)");
-        DE.put("Bu telefonda hiç reklam gösterilmez (yalnız geliştirici cihazı)", "Keine Werbung auf diesem Gerät (nur Entwicklergerät)");
-        DE.put("SDK, rıza, birim kimlikleri, son hata · para yazıyor mu?", "SDK, Einwilligung, Unit-IDs, letzter Fehler · verdient es Geld?");
-        DE.put("Kapatınca bu satırlar gizlenir (reklamlar açılır)", "Beim Ausschalten werden diese Zeilen ausgeblendet (Werbung an)");
-        DE.put("Kendi cihazında test reklamı · para yazmaz, hesap riski olmaz", "Testwerbung auf deinem Gerät · kein Umsatz, kein Kontorisiko");
-        DE.put("M3U adresi veya kanal linki · listenin en başına gelir", "M3U- oder Kanal-Link · erscheint oben in der Liste");
-        DE.put("Telefondaki .m3u listesini içe aktar", ".m3u-Liste vom Gerät importieren");
-        DE.put("Eklediğin kanalları gör, listeden kaldır", "Eigene Sender ansehen und entfernen");
         DE.put("Telefona kaydettiğin yayınlar", "Auf dem Gerät gespeicherte Aufnahmen");
         DE.put("Kayıtlar nereye gidiyor?", "Wohin werden Aufnahmen gespeichert?");
         DE.put("Seçili ülkenin radyoları · ekran kapalıyken de çalar", "Radios des gewählten Landes · spielt auch bei gesperrtem Bildschirm");
@@ -172,7 +158,7 @@ public class SettingsActivity extends Activity {
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView back = chip(de("‹ Geri"));
+        TextView back = chip(UmayIcons.inline(this, R.drawable.ic_back, de("Geri"), TEXT, 16));
         back.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }
         });
@@ -254,7 +240,7 @@ public class SettingsActivity extends Activity {
         long rdB = Prefs.todayRadioBytes(this);
         c1.setText(de("Bugün ") + Net.mb(used) + de(" internet harcandı")
                 + ((tvB + rdB) > 0
-                    ? "\n📺 " + Net.mb(tvB) + " + 📻 " + Net.mb(rdB)
+                    ? "\nTV " + Net.mb(tvB) + "  +  Radyo " + Net.mb(rdB)
                     : ""));
         c1.setTextColor(TEXT);
         c1.setTextSize(13);
@@ -287,7 +273,7 @@ public class SettingsActivity extends Activity {
         // --- genel: ulke + dil ---
         section(Lang.t(this, "general"));
         countryValue = row("🌍", Lang.t(this, "country"), Lang.t(this, "country_sub"),
-                Countries.flag(Prefs.country(this)) + " " + Countries.name(Prefs.country(this), false),
+                Countries.name(Prefs.country(this), false),
                 new View.OnClickListener() {
                     @Override public void onClick(View v) {
                         startActivity(new Intent(SettingsActivity.this, CountryActivity.class));
@@ -401,7 +387,7 @@ public class SettingsActivity extends Activity {
         // --- geliştirici (sahip) modu: kullanıcıya GÖSTERİLMEZ ---
         // Reklam sayacı, test modu ve "reklamları kapat" yalnız bu telefonda, gizli
         // mod açıkken görünür. Play'den indiren kullanıcı bu satırları görmez.
-        if (Prefs.ownerMode(this)) {
+        if (!BuildConfig.PLAY_ONLY && Prefs.ownerMode(this)) {
             section("Geliştirici");
             row("💰", "Reklam sayacım",
                     "Kaç reklam gördün · tahmini kazanç (bu cihaz)",
@@ -455,7 +441,7 @@ public class SettingsActivity extends Activity {
 
         // v10.51: kendi yayın adresi ekleme YALNIZ sahibin telefonunda görünür.
         // İndiren kullanıcı kendi listesini ekleyemez; ülke listeleri kullanılır.
-        if (Prefs.ownerMode(this)) {
+        if (!BuildConfig.PLAY_ONLY && Prefs.ownerMode(this)) {
         // #102: kullanıcının kendi kanalları (M3U adresi veya dosyadan)
         row("➕", "Kendi yayın adresimi ekle",
                 "M3U adresi veya kanal linki · listenin en başına gelir",
@@ -554,11 +540,14 @@ public class SettingsActivity extends Activity {
                     @Override public void onClick(View v) { adDialog(); }
                 });
         // v10.18: reklam tanılama — birim listeleri, rıza, hazır reklamlar ve son 50 olay.
-        row("🔧", de("Reklam tanılama"),
-                de("Hangi birim doldu/boş döndü · son 50 reklam olayı"),
-                "Aç ›", new View.OnClickListener() {
-                    @Override public void onClick(View v) { adDiagnosticsDialog(); }
-                });
+        // v10.80: Play (AAB) paketinde gelistirici teshisi gorunmez.
+        if (!BuildConfig.PLAY_ONLY) {
+            row("🔧", de("Reklam tanılama"),
+                    de("Hangi birim doldu/boş döndü · son 50 reklam olayı"),
+                    "Aç ›", new View.OnClickListener() {
+                        @Override public void onClick(View v) { adDiagnosticsDialog(); }
+                    });
+        }
         row("🐞", "Hata günlüğü",
                 "Ne zaman ne oldu: bağlantı kopması, açılmayan kanal, çökme",
                 "Aç ›", new View.OnClickListener() {
@@ -637,7 +626,7 @@ public class SettingsActivity extends Activity {
 
         LinearLayout btns = new LinearLayout(this);
         btns.setOrientation(LinearLayout.HORIZONTAL);
-        TextView bSend = chip("📧 Gönder");
+        TextView bSend = chip("Gönder");
         bSend.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 mailCrash(CrashLog.report(SettingsActivity.this));
@@ -1235,16 +1224,16 @@ public class SettingsActivity extends Activity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(10), dp(9), dp(10), dp(9));
-        row.setBackground(rounded(CARD, 14));
+        row.setBackground(card(CARD, 14));
         row.setClickable(true);
 
-        TextView ic = new TextView(this);
-        ic.setText(icon);
-        ic.setTextSize(16);
-        ic.setGravity(Gravity.CENTER);
-        ic.setBackground(rounded(ICONBG, 11));
-        ic.setLayoutParams(new LinearLayout.LayoutParams(dp(38), dp(38)));
-        row.addView(ic);
+        // v10.79: emoji yerine Material Symbols vektor ikon (turuncu, koyu kutu icinde).
+        FrameLayout iconBox = new FrameLayout(this);
+        iconBox.setBackground(rounded(ICONBG, 11));
+        iconBox.setLayoutParams(new LinearLayout.LayoutParams(dp(38), dp(38)));
+        ImageView ic = UmayIcons.view(this, UmayIcons.forEmoji(icon), 20, ACCENT);
+        iconBox.addView(ic, new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
+        row.addView(iconBox);
 
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -1303,7 +1292,7 @@ public class SettingsActivity extends Activity {
         // (değer yalnız onCreate'de yazılıyordu).
         if (countryValue != null) {
             String cc = Prefs.country(this);
-            countryValue.setText(Countries.flag(cc) + " " + Countries.name(cc, false));
+            countryValue.setText(Countries.name(cc, false));
         }
     }
 
@@ -1316,6 +1305,12 @@ public class SettingsActivity extends Activity {
 
     /** v10.31: sürüm denetle → yeni sürüm varsa indir/kur akışı. */
     private void checkUpdate() {
+        // v10.80: Play paketinde guncelleme Google Play'den gelir; denetle = magaza sayfasini ac.
+        if (BuildConfig.PLAY_ONLY) {
+            toast(de("Google Play açıldı · yeni sürüm varsa güncelleyebilirsin"));
+            Update.openPlay(this);
+            return;
+        }
         final ProgressDialog pd = ProgressDialog.show(this, "",
                 de("Sürüm denetleniyor…"), true, false);
         Update.check(this, new Update.Cb() {
@@ -1360,7 +1355,13 @@ public class SettingsActivity extends Activity {
         }
     }
 
-    private TextView chip(String s) {
+    private GradientDrawable card(int color, int radius) {
+        GradientDrawable d = rounded(color, radius);
+        d.setStroke(Math.max(1, dp(1)), BORDER);
+        return d;
+    }
+
+    private TextView chip(CharSequence s) {
         TextView t = new TextView(this);
         t.setText(s);
         t.setTextColor(TEXT);
@@ -1393,7 +1394,7 @@ public class SettingsActivity extends Activity {
 
     /** Test modu satırı: debug derlemede veya gizli geliştirici modunda görünür. */
     private boolean adTestUiVisible() {
-        return BuildConfig.DEBUG || Prefs.ownerMode(this);
+        return !BuildConfig.PLAY_ONLY && (BuildConfig.DEBUG || Prefs.ownerMode(this));
     }
 
     /** Uzun adresleri satır sonuyla böler: günlük penceresinde sağa taşmasın. */

@@ -11,8 +11,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * v10.08 (teknik borç): ana ekranın üst çubuğu (marka kutusu + 6 ikon kutusu)
- * MainActivity'den çıkarıldı. Tıklamalar Host üzerinden ana ekrana gider.
+ * v10.08: ana ekranın üst çubuğu (marka kutusu + 6 ikon kutusu).
+ * v10.79: emoji yerine Material Symbols vektör ikonları, yeni palet.
  */
 final class MainHeader {
 
@@ -31,31 +31,26 @@ final class MainHeader {
 
     static LinearLayout build(Activity a, final MainUi ui, String countryFlag,
                               int sidePad, final Host host) {
-        // --- baslik: 3 sabit satir, hepsi ayni 12dp kenardan baslar/biter ---
+        // --- baslik: 2 satir, ayni 12dp kenardan baslar/biter ---
         LinearLayout head = new LinearLayout(a);
         head.setOrientation(LinearLayout.VERTICAL);
         head.setPadding(ui.dp(12) + sidePad, ui.dp(8), ui.dp(12) + sidePad, 0);
 
-        // 1. satir: marka TEK kutunun icinde. Logo 40dp ve hep tam parlak; solmuyor.
-        // Arkasindaki turuncu isik nabiz gibi atiyor, parlayan logo gibi duruyor.
+        // 1. satir: marka karti (logo + kayan yazi + radyo dugmeleri).
         LinearLayout brandCard = new LinearLayout(a);
         brandCard.setOrientation(LinearLayout.HORIZONTAL);
         brandCard.setGravity(Gravity.CENTER_VERTICAL);
-        brandCard.setPadding(ui.dp(8), ui.dp(6), ui.dp(12), ui.dp(6));
-        brandCard.setBackground(ui.rounded(MainUi.CARD, 18));
+        brandCard.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), ui.dp(6));
+        brandCard.setBackground(ui.card(MainUi.CARD, 18));
         brandCard.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(56)));
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(58)));
         head.addView(brandCard);
 
-        // Logo kutusu 48dp: turuncu ışık logonun çevresinden 5dp taşar, böylece
-        // "parlıyor" net görünür (önce ışık logonun tam arkasında kalıp kayboluyordu).
         FrameLayout brandBox = new FrameLayout(a);
         LinearLayout.LayoutParams bbp = new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48));
         bbp.setMargins(0, 0, ui.dp(10), 0);
         brandBox.setLayoutParams(bbp);
 
-        // Halka: içi boş, 2dp parlak turuncu çerçeve. Dolu hâli logonun arkasında
-        // kahverengi leke gibi duruyordu; halka gerçek bir ışık gibi görünüyor.
         final View halo = new View(a);
         android.graphics.drawable.GradientDrawable ringBg =
                 new android.graphics.drawable.GradientDrawable();
@@ -75,8 +70,7 @@ final class MainHeader {
         brandBox.addView(brand);
         brandCard.addView(brandBox);
 
-        // Sadece isik nabiz atiyor: alfa 0,50 ↔ 0,14 ve hafif buyuyup kuculuyor.
-        // Logonun kendisi hep tam parlak (eskiden soluyordu, gri gorunuyordu).
+        // Isik nabiz atiyor (logo hep tam parlak).
         try {
             android.animation.ObjectAnimator glow = android.animation.ObjectAnimator
                     .ofFloat(halo, "alpha", 0.95f, 0.3f);
@@ -84,23 +78,9 @@ final class MainHeader {
             glow.setRepeatMode(android.animation.ValueAnimator.REVERSE);
             glow.setRepeatCount(android.animation.ValueAnimator.INFINITE);
             glow.start();
-            android.animation.ObjectAnimator gx = android.animation.ObjectAnimator
-                    .ofFloat(halo, "scaleX", 1.02f, 0.96f);
-            gx.setDuration(1400);
-            gx.setRepeatMode(android.animation.ValueAnimator.REVERSE);
-            gx.setRepeatCount(android.animation.ValueAnimator.INFINITE);
-            gx.start();
-            android.animation.ObjectAnimator gy = android.animation.ObjectAnimator
-                    .ofFloat(halo, "scaleY", 1.02f, 0.96f);
-            gy.setDuration(1400);
-            gy.setRepeatMode(android.animation.ValueAnimator.REVERSE);
-            gy.setRepeatCount(android.animation.ValueAnimator.INFINITE);
-            gy.start();
         } catch (Throwable ignored) { }
 
-        // v10.44: başlık artık KAYAN YAZI. Radyo çalarken aynı satırda istasyon adı
-        // ve "çalıyor" yazar; böylece ayrı bir "radyo çalıyor" şeridi gerekmez.
-        // v10.65: kayan yazı kendi çizim sınıfında (GlowTicker) — notalar sırayla parlar.
+        // Kayan yazi: radyo calarken istasyon adi + marka adi.
         TextView title = new GlowTicker(a);
         title.setText(I18n.t(a, "UMAY CANLI MULTI TV VE RADYO"));
         title.setTextColor(MainUi.TEXT);
@@ -114,13 +94,11 @@ final class MainHeader {
         brandCard.addView(title, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
-        // v10.45: radyo çalarken iki düğme: ⏯ (duraklat/devam) ve ⏹ (kapat).
-        TextView brandToggle = new TextView(a);
-        brandToggle.setText("⏯");
-        brandToggle.setTextColor(Color.WHITE);
-        brandToggle.setTextSize(16);
-        brandToggle.setGravity(Gravity.CENTER);
-        brandToggle.setIncludeFontPadding(false);
+        // Radyo calarken iki ikon dugmesi: duraklat/devam ve kapat.
+        ImageView brandToggle = new ImageView(a);
+        brandToggle.setImageDrawable(UmayIcons.drawable(a, R.drawable.ic_pause, MainUi.TEXT));
+        brandToggle.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        brandToggle.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
         brandToggle.setBackground(ui.rounded(MainUi.SOFT, 12));
         brandToggle.setContentDescription(I18n.t(a, "Radyoyu duraklat"));
         LinearLayout.LayoutParams btlp = new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36));
@@ -130,13 +108,10 @@ final class MainHeader {
         brandToggle.setVisibility(View.GONE);
         brandCard.addView(brandToggle);
 
-        // Radyo çalarken görünen kapat düğmesi (kartın içinde, ayrı satır açmaz).
-        TextView brandStop = new TextView(a);
-        brandStop.setText("⏹");
-        brandStop.setTextColor(Color.WHITE);
-        brandStop.setTextSize(16);
-        brandStop.setGravity(Gravity.CENTER);
-        brandStop.setIncludeFontPadding(false);
+        ImageView brandStop = new ImageView(a);
+        brandStop.setImageDrawable(UmayIcons.drawable(a, R.drawable.ic_stop, MainUi.TEXT));
+        brandStop.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        brandStop.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
         brandStop.setBackground(ui.rounded(MainUi.SOFT, 12));
         brandStop.setContentDescription(I18n.t(a, "Radyoyu durdur"));
         LinearLayout.LayoutParams bslp = new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36));
@@ -146,7 +121,7 @@ final class MainHeader {
         brandStop.setVisibility(View.GONE);
         brandCard.addView(brandStop);
 
-        // 2. satir: 6 ikon kutusu, 44dp. 3. satirla ayni kenarlardan baslar/biter.
+        // 2. satir: 6 ikon kutusu, 44dp.
         LinearLayout actionRow = new LinearLayout(a);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
         actionRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -156,15 +131,8 @@ final class MainHeader {
         actionRow.setLayoutParams(arlp);
         head.addView(actionRow);
 
-        // 9.80: yazı yerine ikon — kutular 44dp, ikon 28sp (istedigi gibi).
-        // 9.82: buton seçili değil — turuncu "seçili" gibi duruyordu, diğerleriyle aynı renk.
-        // v10.45: "▦" yerine telefon gövdesi + 3 pencere çizen ikon.
-        LinearLayout multi = new LinearLayout(a);
-        multi.setGravity(Gravity.CENTER);
-        multi.setBackground(ui.rounded(MainUi.SOFT, 16));
+        ImageView multi = ui.iconTile(R.drawable.ic_multi, 44, 22, MainUi.SOFT, 14, MainUi.TEXT);
         multi.setContentDescription(I18n.t(a, "3'lü izle"));
-        multi.addView(new MultiPaneIcon(a), new LinearLayout.LayoutParams(
-                ui.dp(26), ui.dp(26)));
         multi.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { host.headerMulti(); }
         });
@@ -174,54 +142,50 @@ final class MainHeader {
                 return true;
             }
         });
-        TvFocus.attach(ui, multi, MainUi.SOFT, 16);
+        TvFocus.attach(ui, multi, MainUi.SOFT, 14);
         actionRow.addView(multi, ui.slot(0));
 
-        TextView radio = ui.pill("📻", MainUi.SOFT);
-        // v10.11: etiket sabit "Radyo" idi; İngilizce arayüzde TalkBack Türkçe okuyordu.
+        ImageView radio = ui.iconTile(R.drawable.ic_radio, 44, 22, MainUi.SOFT, 14, MainUi.TEXT);
         radio.setContentDescription(I18n.t(a, "Radyo"));
         radio.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { host.headerRadio(); }
         });
-        TvFocus.attach(ui, radio, MainUi.SOFT, 16);
+        TvFocus.attach(ui, radio, MainUi.SOFT, 14);
         actionRow.addView(radio, ui.slot(1));
 
-        // --- ulke secimi: secilen ulkenin kanallari listeye gelir ---
-        TextView countryBtn = ui.pill(countryFlag, MainUi.SOFT);
-        // Bayrak emojisi aynı punto ile daha küçük çiziliyor; diğer ikonlarla eşitlensin.
-        countryBtn.setTextSize(40);
+        // ulke secimi
+        ImageView countryBtn = ui.iconTile(R.drawable.ic_country, 44, 22, MainUi.SOFT, 14, MainUi.TEXT);
         countryBtn.setContentDescription(I18n.t(a, "Ülke seç"));
         countryBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { host.headerCountry(); }
         });
-        TvFocus.attach(ui, countryBtn, MainUi.SOFT, 16);
+        TvFocus.attach(ui, countryBtn, MainUi.SOFT, 14);
         actionRow.addView(countryBtn, ui.slot(2));
 
-        // 9.78: kayıt düğmesi eksikti (alt başlıkta "kayıt" yazıyor ama giriş yoktu).
-        TextView recordings = ui.pill("⏺", MainUi.SOFT);
+        ImageView recordings = ui.iconTile(R.drawable.ic_record, 44, 20, MainUi.SOFT, 14,
+                Color.parseColor("#FF5252"));
         recordings.setContentDescription(I18n.t(a, "Kayıtlarım"));
         recordings.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { host.headerRecordings(); }
         });
-        TvFocus.attach(ui, recordings, MainUi.SOFT, 16);
+        TvFocus.attach(ui, recordings, MainUi.SOFT, 14);
         actionRow.addView(recordings, ui.slot(3));
 
-        TextView settings = ui.pill("⚙", MainUi.SOFT);
+        ImageView settings = ui.iconTile(R.drawable.ic_settings, 44, 22, MainUi.SOFT, 14, MainUi.TEXT);
         settings.setContentDescription(I18n.t(a, "Ayarlar"));
         settings.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { host.headerSettings(); }
         });
-        TvFocus.attach(ui, settings, MainUi.SOFT, 16);
+        TvFocus.attach(ui, settings, MainUi.SOFT, 14);
         actionRow.addView(settings, ui.slot(4));
 
-        // Ödüllü reklam her zaman görünür bir giriş: 15 dk reklamsız.
-        // Eskiden yalnız banner dolmadığında alt şeritte çıkıyordu; kullanıcı bulamıyordu.
-        TextView gift = ui.pill("🎁", MainUi.SOFT);
+        // Odullu reklam: 15 dk reklamsiz (turuncu ikon ilgi ceker).
+        ImageView gift = ui.iconTile(R.drawable.ic_gift, 44, 22, MainUi.SOFT, 14, MainUi.ACCENT);
         gift.setContentDescription(I18n.t(a, "Ödüllü reklam: 15 dakika reklamsız"));
         gift.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { host.headerGift(); }
         });
-        TvFocus.attach(ui, gift, MainUi.SOFT, 16);
+        TvFocus.attach(ui, gift, MainUi.SOFT, 14);
         actionRow.addView(gift, ui.slot(5));
 
         return head;

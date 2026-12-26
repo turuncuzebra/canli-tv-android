@@ -33,9 +33,9 @@ public class UsageBar extends LinearLayout {
 
     private static final int TV_COLOR = Color.parseColor("#FF7A18");   // turuncu (TV)
     private static final int RD_COLOR = Color.parseColor("#3FA9F5");   // mavi (radyo)
-    private static final int EMPTY = Color.parseColor("#223047");
-    private static final int MUTED = Color.parseColor("#8FA0B5");
-    private static final int TEXT = Color.parseColor("#E6EDF7");
+    private static final int EMPTY = Color.parseColor("#243047");
+    private static final int MUTED = Color.parseColor("#94A3B8");
+    private static final int TEXT = Color.parseColor("#F8FAFC");
 
     private final TextView line;
     private final BarView bar;
@@ -85,9 +85,9 @@ public class UsageBar extends LinearLayout {
 
             String s;
             if (split) {
-                s = "\uD83D\uDCFA " + tvS + "   \uD83D\uDCFB " + rdS + "   =   " + total;
+                s = "TV " + tvS + "  ·  Radyo " + rdS + "  =  " + total;
             } else {
-                s = "\uD83D\uDCF6 " + total;
+                s = "Veri " + total;
             }
             int col = MUTED;
             if (lim > 0) {

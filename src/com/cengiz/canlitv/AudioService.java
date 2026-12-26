@@ -150,7 +150,14 @@ public class AudioService extends Service {
         if (INSTANCE != null) INSTANCE.toggle();
     }
 
+    // v10.80: TV yayini yüzen pencereden (PiP) kapatilinca arka planda ses olarak sürer.
+    // Bu bayrak aciksa ana ekrana dönüldügünde oynatici kendiliginden geri acilir.
+    private static volatile boolean tvBackground = false;
+    private static volatile int tvIndex = -1;
+
     public static void start(Context ctx, String url, String channelName) {
+        tvBackground = false;
+        tvIndex = -1;
         Intent i = new Intent(ctx, AudioService.class);
         i.putExtra("url", url);
         i.putExtra("name", channelName);
@@ -158,7 +165,25 @@ public class AudioService extends Service {
         else ctx.startService(i);
     }
 
+    /** v10.80: TV sesini arka planda baslat (PiP kapatildi); kanal index'i saklanir. */
+    public static void startTvBackground(Context ctx, String url, String channelName, int index) {
+        start(ctx, url, channelName);
+        tvBackground = true;
+        tvIndex = index;
+    }
+
+    /** v10.80: Arka planda calan TV sesi var mi? */
+    public static boolean isTvBackground() {
+        try {
+            return tvBackground && INSTANCE != null && state != S_ERROR;
+        } catch (Throwable e) { return false; }
+    }
+
+    public static int tvBackgroundIndex() { return tvIndex; }
+
     public static void stop(Context ctx) {
+        tvBackground = false;
+        tvIndex = -1;
         ctx.stopService(new Intent(ctx, AudioService.class));
     }
 
@@ -888,6 +913,8 @@ public class AudioService extends Service {
     public void onDestroy() {
         INSTANCE = null;
         state = S_ERROR;
+        tvBackground = false;
+        tvIndex = -1;
         flushUsage();
         ui.removeCallbacks(monitor);
         ui.removeCallbacks(usageTick);

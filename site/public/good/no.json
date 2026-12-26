@@ -1,0 +1,183 @@
+{
+ "cc": "no",
+ "updated": "2026-12-26T23:10:46Z",
+ "checked": true,
+ "items": [
+  {
+   "name": "Boligjakten",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-61c1dc21b9587d0007e3fc15.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Boligkjop i blinde",
+   "group": "Cooking;Lifestyle",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-63c6a1c46d126a000760b91c.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Canal Motor (720p)",
+   "group": "Auto",
+   "logo": "",
+   "url": "https://digicom.hls.iptvdc.com/canalmotor/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Eventyrlig Oppussing",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-61c1de93244e500007581d69.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Luksusfellen",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-61c1e060197fe600073c1ffb.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Ridiculousness: Nye episoder",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-68dfa1a7fae18f8db6218222.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TV Ostfold (1080p)",
+   "group": "General",
+   "logo": "",
+   "url": "https://streamnorge.com:8088/hls/tvo.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "TVModum (720p)",
+   "group": "General",
+   "logo": "",
+   "url": "https://cdn010.panaccess.com/5677_streams/TVMODUM/index.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Pluto TV Sport (Sweden) NO",
+   "group": "Sports",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-6357f33cb51d2d00077927c6.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "7th Heaven NO",
+   "group": "Series",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-6728ca75529ac9000830ab14.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Are You The One? NO",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-61c1db8ed6d97900076ea15c.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Beavis and Butt-Head NO",
+   "group": "Comedy",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-6486e8328e3c0a0008e5686c.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Britain's Next Top Model NO",
+   "group": "Series",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-67a09e25c070cf00083c40fa.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Broad City NO",
+   "group": "Comedy",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-65cba778ec452d0008acbe86.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Bull NO",
+   "group": "Series",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-6964b9b97d2afdec4f9390f6.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Camp Kulinaris NO",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-61c1dce2fb9ae40007d0ac15.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Caroline in the City NO",
+   "group": "Comedy",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-66a7aac9d512590008ab2dcb.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Chappelle's Show NO",
+   "group": "Comedy",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-65e977a618036500082ec972.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Dallas Cowboys Cheerleaders NO",
+   "group": "Series",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-64e77016324d190008291c13.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Everybody Hates Chris NO",
+   "group": "Comedy",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-697b5a6c9567bf7b5f71a350.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "House of Lies NO",
+   "group": "Series",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-693ae65fab5959c036fa6c1e.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Jersey Shore Family Vacation NO",
+   "group": "Entertainment",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-6728c87cc7626f0008b28149.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Key & Peele NO",
+   "group": "Comedy",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-65cba7573ba51e00084d76e1.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Luksusfellen Sverige",
+   "group": "Series",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-61c1e0f1d6d97900076ea16f.m3u8",
+   "rights": "public"
+  },
+  {
+   "name": "Man with a Plan NO",
+   "group": "Comedy",
+   "logo": "",
+   "url": "https://jmp2.uk/plu-6825eeeeb19ce6d4a34ebb2a.m3u8",
+   "rights": "public"
+  }
+ ],
+ "filtered": true
+}

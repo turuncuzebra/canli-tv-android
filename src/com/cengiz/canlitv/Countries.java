@@ -46,6 +46,7 @@ public class Countries {
             {"eg", "Mısır", "Egypt"},
             {"mx", "Meksika", "Mexico"},
             {"ng", "Nijerya", "Nigeria"},
+            {"no", "Norveç", "Norway"},
             {"pk", "Pakistan", "Pakistan"},
             {"ro", "Romanya", "Romania"},
             {"ru", "Rusya", "Russia"},

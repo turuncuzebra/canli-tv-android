@@ -111,13 +111,13 @@ async function listLogs(env, url) {
 
 // ---------------------------------------------------------------- indirme sayfasi
 const APK_URL =
-  "https://github.com/turuncuzebra/canli-tv-android/releases/download/v10.51/CanliTV.apk";
+  "https://github.com/gecekargosu/canli-tv-android/releases/download/v10.81/CanliTV.apk";
 
 function downloadPage() {
   return html(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UMAY Multi TV — APK indir</title>
-<meta name="description" content="UMAY Multi TV APK indir: 120 canlı TV kanalı, 31 radyo, 55 ülke listesi, 1-4 ekran.">
+<meta name="description" content="UMAY Multi TV APK indir: 120 canlı TV kanalı, 31 radyo, 56 ülke listesi, 1-4 ekran.">
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#070b12;color:#eaf0f8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -144,10 +144,10 @@ function downloadPage() {
 </style></head><body><main>
 <a class="brand" href="/"><img src="/ekran/ikon-192.png" alt=""> UMAY Multi TV</a>
 <h1>Uygulamayı <span>indir</span></h1>
-<p class="lead">120 canlı Türk kanalı, 31 radyo, 55 ülke listesi ve aynı anda 1–4 ekran.
+<p class="lead">120 canlı Türk kanalı, 31 radyo, 56 ülke listesi ve aynı anda 1–4 ekran.
 Hesap yok, abonelik yok.</p>
 <a class="cta" href="${APK_URL}">⬇ APK indir (Android 8+)</a>
-<p class="meta">Sürüm 10.51 · yaklaşık 4,4 MB · imzalı APK</p>
+<p class="meta">Sürüm 10.81 · yaklaşık 4,4 MB · imzalı APK</p>
 
 <h2>Nasıl kurulur?</h2>
 <ol>
@@ -158,7 +158,7 @@ Hesap yok, abonelik yok.</p>
 
 <h2>İçinde ne var?</h2>
 <ul class="chk">
-<li>120 Türk kanalı (gömülü, internet gerekmez) + 55 ülke listesi</li>
+<li>120 Türk kanalı (gömülü, internet gerekmez) + 56 ülke listesi</li>
 <li>31 radyo, ekran kilitliyken de çalar</li>
 <li>1–4 pencere, her pencerenin sesi ayrı, kayıtlı setler</li>
 <li>Numaralı kanal, favori, gizleme, kalite ve günlük veri limiti</li>

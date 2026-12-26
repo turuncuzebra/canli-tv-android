@@ -1,6 +1,6 @@
 {
  "cc": "de",
- "updated": "2026-12-12T21:17:58Z",
+ "updated": "2026-12-26T23:05:27Z",
  "checked": true,
  "items": [
   {
@@ -148,13 +148,6 @@
    "group": "Religious",
    "logo": "",
    "url": "https://cdn3.wowza.com/1/ZUkxSDBrZHlMbjVn/ZkhNRFNZ/hls/live/playlist.m3u8",
-   "rights": "public"
-  },
-  {
-   "name": "BLK Regional TV",
-   "group": "Undefined",
-   "logo": "",
-   "url": "https://58bd5b7a98e04.streamlock.net/medienasa-live/_definst_/mp4:BLKonline_high/playlist.m3u8",
    "rights": "public"
   }
  ],

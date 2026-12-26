@@ -55,8 +55,8 @@ public class MainActivity extends android.app.Activity
     private TextView brandTitle;
     /** v10.59: kayan yazıda son kurulan metin — aynı metin yeniden yazılmaz. */
     private String marka = "";
-    private TextView brandStop;
-    private TextView brandToggle;
+    private View brandStop;
+    private View brandToggle;
     private TextView emptyView;
     private RecyclerView listView;
     private boolean onlyHidden = false;
@@ -106,7 +106,8 @@ public class MainActivity extends android.app.Activity
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(BG);
+        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{ MainUi.BG, MainUi.BG2 }));
         // 9.75: durum çubuğu payı iki kez uygulanıyordu (başlığın üstünde ~55 dp
         // boşluk kalıyordu). Pencere zaten güvenli alanın altında başladığı için
         // fitSystemWindows ek payı ikinci kez ekliyordu; tek pay yeter.
@@ -129,8 +130,8 @@ public class MainActivity extends android.app.Activity
         LinearLayout header = MainHeader.build(this, ui, Countries.flag(shownCountry), sidePad, this);
         root.addView(header);
         brandTitle = (TextView) header.findViewWithTag("brandTitle");
-        brandStop = (TextView) header.findViewWithTag("brandStop");
-        brandToggle = (TextView) header.findViewWithTag("brandToggle");
+        brandStop = header.findViewWithTag("brandStop");
+        brandToggle = header.findViewWithTag("brandToggle");
         if (brandToggle != null) {
             brandToggle.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -145,9 +146,6 @@ public class MainActivity extends android.app.Activity
         // sabit dugme turuncusu (#FF7A18), arkasinda nefes alan neon hale.
         // Eski animator her karede setTextColor + setShadowLayer cagiriyordu;
         // bu, bitmap onbellegini bosa cikariyordu.
-        if (brandTitle != null) {
-            brandTitle.setTextColor(Color.parseColor("#FF7A18"));
-        }
         if (brandStop != null) {
             brandStop.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -177,16 +175,25 @@ public class MainActivity extends android.app.Activity
         srlp.setMargins(dp(12), dp(6), dp(12), dp(4));
         searchRow.setLayoutParams(srlp);
 
+        // Arama kutusu: kart zemin + sol vektor arama ikonu + yazi.
+        LinearLayout searchBox = new LinearLayout(this);
+        searchBox.setOrientation(LinearLayout.HORIZONTAL);
+        searchBox.setGravity(Gravity.CENTER_VERTICAL);
+        searchBox.setBackground(ui.card(CARD, 14));
+        searchBox.setPadding(dp(10), 0, dp(8), 0);
+        ImageView sIcon = UmayIcons.view(this, R.drawable.ic_search, 19, MUTED);
+        searchBox.addView(sIcon);
         EditText search = new EditText(this);
         search.setHint(Lang.t(this, "search"));
         search.setHintTextColor(MUTED);
         search.setTextColor(TEXT);
         search.setTextSize(14);
         search.setSingleLine(true);
-        GradientDrawable sbg = rounded(CARD, 14);
-        search.setBackground(sbg);
-        search.setPadding(dp(10), 0, dp(10), 0);
-        searchRow.addView(search, new LinearLayout.LayoutParams(0, dp(44), 1f));
+        search.setBackground(null);
+        search.setPadding(dp(8), 0, dp(4), 0);
+        LinearLayout.LayoutParams sblp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        searchBox.addView(search, sblp);
+        searchRow.addView(searchBox, new LinearLayout.LayoutParams(0, dp(44), 1f));
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
             public void onTextChanged(CharSequence s, int a, int b, int c) {
@@ -205,16 +212,21 @@ public class MainActivity extends android.app.Activity
         noInput.setInputType(InputType.TYPE_CLASS_NUMBER);
         noInput.setGravity(Gravity.CENTER);
         noInput.setPadding(0, 0, 0, 0);
-        noInput.setBackground(rounded(CARD, 14));
+        noInput.setBackground(ui.card(CARD, 14));
         // 9.79: No ve Git kutuları arama kutusuyla aynı 44dp yükseklikte, daha dar.
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(dp(52), dp(44));
-        nlp.setMargins(dp(5), 0, dp(5), 0);
+        nlp.setMargins(dp(6), 0, dp(6), 0);
         noInput.setLayoutParams(nlp);
         searchRow.addView(noInput);
 
-        TextView go = pill(I18n.t(this, "Git"), ACCENT);
+        TextView go = new TextView(this);
+        go.setText(I18n.t(this, "Git"));
+        go.setTextColor(Color.WHITE);
         go.setTextSize(14);
-        go.setPadding(dp(14), 0, dp(14), 0);
+        go.setTypeface(go.getTypeface(), android.graphics.Typeface.BOLD);
+        go.setGravity(Gravity.CENTER);
+        go.setBackground(ui.accent(14));
+        go.setPadding(dp(18), 0, dp(18), 0);
         go.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)));
         go.setOnClickListener(new View.OnClickListener() {
@@ -256,8 +268,9 @@ public class MainActivity extends android.app.Activity
         editBar.setPadding(dp(14), dp(2), dp(14), dp(6));
         editBar.setVisibility(View.GONE);
 
-        TextView doneBtn = mini("✓ Bitti");
-        doneBtn.setBackground(rounded(ACCENT, 14));
+        TextView doneBtn = mini(Lang.t(this, "ui_done"));
+        doneBtn.setTextColor(Color.WHITE);
+        doneBtn.setBackground(ui.accent(14));
         doneBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { edit.setMode(false); }
         });
@@ -271,31 +284,31 @@ public class MainActivity extends android.app.Activity
         sclp.setMargins(dp(8), 0, dp(4), 0);
         editBar.addView(selCount, sclp);
 
-        TextView upBtn = mini("▲");
+        ImageView upBtn = editIconButton(R.drawable.ic_up, MainUi.TEXT);
         upBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { edit.moveSelected(-1); }
         });
         editBar.addView(upBtn);
 
-        TextView downBtn = mini("▼");
+        ImageView downBtn = editIconButton(R.drawable.ic_down, MainUi.TEXT);
         downBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { edit.moveSelected(1); }
         });
         editBar.addView(downBtn);
 
-        TextView topBtn = mini("⤒");
+        ImageView topBtn = editIconButton(R.drawable.ic_prev, MainUi.ACCENT);
         topBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { edit.toEdge(true); }
         });
         editBar.addView(topBtn);
 
-        TextView bottomBtn = mini("⤓");
+        ImageView bottomBtn = editIconButton(R.drawable.ic_next, MainUi.ACCENT);
         bottomBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { edit.toEdge(false); }
         });
         editBar.addView(bottomBtn);
 
-        TextView delBtn = mini("🗑");
+        ImageView delBtn = editIconButton(R.drawable.ic_delete, Color.parseColor("#FF5252"));
         delBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { edit.deleteSelected(); }
         });
@@ -433,7 +446,8 @@ public class MainActivity extends android.app.Activity
         cats.add("🕘 Son");
         cats.add("🗑 Gizlenenler");
         // 9.82: her sekme ikon + altında küçük yazı (kutu yüksekliği 44dp kalıyor).
-        String[] tabIcons = { "🗂", "★", "🕘", "🗑" };
+        int[] tabIcons = { R.drawable.ic_tab_all, R.drawable.ic_fav, R.drawable.ic_tab_recent,
+                R.drawable.ic_tab_hidden };
         // v10.04 (Paket C): sekme adları arayüz diline bağlı (mantık anahtarı Türkçe kalır)
         String[] tabLabels = {
                 Lang.tabShort(this, "Tümü"),
@@ -444,7 +458,7 @@ public class MainActivity extends android.app.Activity
         for (int i = 0; i < cats.size(); i++) {
             final String c = cats.get(i);
             final String sekme = tabLabels[i];
-            LinearLayout box = tabBox(tabIcons[i], tabLabels[i], null);
+            LinearLayout box = ui.iconTab(tabIcons[i], tabLabels[i], null);
             box.setTag(c);
             box.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -462,7 +476,7 @@ public class MainActivity extends android.app.Activity
         }
         // Kalite seçimi: ikon + altında kısa etiket.
         TextView[] qLab = new TextView[1];
-        qualityBox = tabBox("🎚", shortQuality(), qLab);
+        qualityBox = ui.iconTab(R.drawable.ic_quality, shortQuality(), qLab);
         qualityBtn = qLab[0];
         qualityBox.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -478,19 +492,18 @@ public class MainActivity extends android.app.Activity
                 });
             }
         });
-        qualityBox.setBackground(rounded(CARD, 16));
+        qualityBox.setBackground(ui.card(CARD, 16));
         qualityBox.setLayoutParams(slot(4));
         chipsRow.addView(qualityBox);
 
         // Düzenleme düğmesi: kalem + "Düzen" yazısı.
         TextView[] eLab = new TextView[1];
-        editBox = tabBox("✏️", Lang.t(this, edit.mode() ? "ui_done" : "ui_edit"), eLab);
+        editBox = ui.iconTab(R.drawable.ic_edit, Lang.t(this, edit.mode() ? "ui_done" : "ui_edit"), eLab);
         editBtn = eLab[0];
-        editIcon = (TextView) editBox.getChildAt(0);
         editBox.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { edit.setMode(!edit.mode()); }
         });
-        editBox.setBackground(rounded(edit.mode() ? ACCENT : CARD, 16));
+        editBox.setBackground(edit.mode() ? ui.accent(16) : ui.card(CARD, 16));
         editBox.setLayoutParams(slot(5));
         chipsRow.addView(editBox);
         styleChips();
@@ -506,11 +519,16 @@ public class MainActivity extends android.app.Activity
             View chip = chipsRow.getChildAt(i);
             if (chip.getTag() == null) continue;   // kalite / düzenleme düğmesi
             boolean sel = chip.getTag().toString().equals(group);
-            chip.setBackground(rounded(sel ? ACCENT : CARD, 16));
+            chip.setBackground(sel ? ui.accent(16) : ui.card(CARD, 16));
             if (chip instanceof LinearLayout) {
                 LinearLayout box = (LinearLayout) chip;
                 for (int k = 0; k < box.getChildCount(); k++) {
-                    ((TextView) box.getChildAt(k)).setTextColor(sel ? Color.WHITE : MUTED);
+                    View child = box.getChildAt(k);
+                    if (child instanceof ImageView) {
+                        UmayIcons.tint((ImageView) child, sel ? Color.WHITE : MUTED);
+                    } else if (child instanceof TextView) {
+                        ((TextView) child).setTextColor(sel ? Color.WHITE : MUTED);
+                    }
                 }
             }
         }
@@ -609,15 +627,16 @@ public class MainActivity extends android.app.Activity
     @Override public void editUi(boolean on, int count) {
         if (editBar != null) editBar.setVisibility(on ? View.VISIBLE : View.GONE);
         if (editBox != null) {
-            if (editIcon != null) {
-                editIcon.setText(on ? "\u2713" : "\u270f\ufe0f");
-                editIcon.setTextColor(on ? Color.WHITE : MUTED);
+            if (editBox.getChildCount() > 0 && editBox.getChildAt(0) instanceof ImageView) {
+                ImageView ic = (ImageView) editBox.getChildAt(0);
+                ic.setImageDrawable(UmayIcons.drawable(this,
+                        on ? R.drawable.ic_check : R.drawable.ic_edit, on ? Color.WHITE : MUTED));
             }
             if (editBtn != null) {
                 editBtn.setText(Lang.t(this, on ? "ui_done" : "ui_edit"));
                 editBtn.setTextColor(on ? Color.WHITE : MUTED);
             }
-            editBox.setBackground(rounded(on ? ACCENT : CARD, 16));
+            editBox.setBackground(on ? ui.accent(16) : ui.card(CARD, 16));
         }
         if (selCount != null) {
             selCount.setText(count == 0
@@ -685,11 +704,11 @@ public class MainActivity extends android.app.Activity
     private void sortDialog() {
         if (!edit.canReorder()) return;
         final String[] items = {
-                I18n.t(this, "🕘 Çok izlediklerim en üstte"),
-                I18n.t(this, "🆕 Hiç izlemediklerim en üstte"),
-                I18n.t(this, "🔤 Ada göre A → Z"),
-                I18n.t(this, "🔢 Kanal numarasına göre"),
-                I18n.t(this, "↩️ Varsayılan sıraya dön")
+                I18n.t(this, "Çok izlediklerim en üstte"),
+                I18n.t(this, "Hiç izlemediklerim en üstte"),
+                I18n.t(this, "Ada göre A → Z"),
+                I18n.t(this, "Kanal numarasına göre"),
+                I18n.t(this, "Varsayılan sıraya dön")
         };
         new AlertDialog.Builder(this)
                 .setTitle(I18n.t(this, "Bu sekme nasıl sıralansın?"))
@@ -748,12 +767,12 @@ public class MainActivity extends android.app.Activity
         final boolean hidden = Prefs.hiddenChannels(this).contains(c.url);
         final boolean fav = Prefs.favs(this).contains(c.url);
         final List<String> items = new ArrayList<String>();
-        items.add("▶  Aç");
-        items.add(fav ? "★  Favoriden çıkar" : "★  Favorilere ekle");
-        items.add("🔢  Numarayı değiştir (№" + c.no + ")");
-        items.add("☑  Seçim / sıralama modu");
-        items.add(hidden ? "➕  Listeye geri ekle" : "🗑  Listeden sil");
-        items.add(I18n.t(this, "📣  Çalışmıyor mu? Bildir"));
+        items.add(I18n.t(this, "Aç"));
+        items.add(fav ? I18n.t(this, "Favoriden çıkar") : I18n.t(this, "Favorilere ekle"));
+        items.add(I18n.t(this, "Numarayı değiştir") + " (№" + c.no + ")");
+        items.add(I18n.t(this, "Seçim / sıralama modu"));
+        items.add(hidden ? I18n.t(this, "Listeye geri ekle") : I18n.t(this, "Listeden sil"));
+        items.add(I18n.t(this, "Çalışmıyor mu? Bildir"));
         new AlertDialog.Builder(this)
                 .setTitle("№" + c.no + "  " + c.name)
                 .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() {
@@ -776,7 +795,7 @@ public class MainActivity extends android.app.Activity
                             refresh();
                             Toast.makeText(MainActivity.this,
                                     c.name + " " + I18n.t(MainActivity.this,
-                                            "listeden silindi.\nGeri eklemek: 🗑 Gizlenenler"),
+                                            "listeden silindi. Geri eklemek: Gizlenenler sekmesi"),
                                     Toast.LENGTH_LONG).show();
                         }
                     }
@@ -945,8 +964,7 @@ public class MainActivity extends android.app.Activity
                 brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 // v10.68: radyo kapalıyken yazı KISA ve ortadadır (taşmaz),
                 // yalnız uygulama logosu + slogan görünür.
-                String sabit = GlowTicker.LOGO + " "
-                        + I18n.t(this, "Umay Canlı Multi TV ve Radyo");
+                String sabit = I18n.t(this, "Umay Canlı Multi TV ve Radyo");
                 if (!sabit.equals(marka)) {
                     marka = sabit;
                     brandTitle.setText(notes(marka));
@@ -965,7 +983,7 @@ public class MainActivity extends android.app.Activity
                 radyo = nm + " " + I18n.t(this, "Radyo");
             }
             String txt = "\u266A " + radyo + " \u266B  "
-                    + GlowTicker.LOGO + " " + I18n.t(this, "Umay Canlı Multi TV ve Radyo");
+                    + I18n.t(this, "Umay Canlı Multi TV ve Radyo");
             // Aynı yazı yeniden yazılırsa kayan yazı baştan başlıyordu ("bir anda geliyor").
             if (!txt.equals(marka)) {
                 marka = txt;
@@ -983,6 +1001,16 @@ public class MainActivity extends android.app.Activity
         // ulke veya arayuz dili degistiyse ekrani bastan kur
         if (!shownCountry.equals(Prefs.country(this)) || !shownLang.equals(Prefs.uiLang(this))) {
             recreate();
+            return;
+        }
+        // v10.80: TV yüzen pencereden kapatildiysa ses arka planda sürüyor olabilir;
+        // uygulamaya donunce ana liste yerine oynatici ayni kanalla geri acilir.
+        if (AudioService.isTvBackground()) {
+            int idx = AudioService.tvBackgroundIndex();
+            AudioService.stop(this);
+            Intent pi = new Intent(this, PlayerActivity.class);
+            if (idx >= 0) pi.putExtra("index", idx);
+            startActivity(pi);
             return;
         }
         ChannelRepo.applyNumbers(this);
@@ -1016,6 +1044,13 @@ public class MainActivity extends android.app.Activity
 
     /** Satır içinde eşit genişlikte kutu: ilk kutu kenara yapışık, aralarında 4dp boşluk. */
     private LinearLayout.LayoutParams slot(int index) { return ui.slot(index); }
+
+    private ImageView editIconButton(int resId, int tint) {
+        ImageView iv = ui.iconTile(resId, 34, 18, SOFT, 10, tint);
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) iv.getLayoutParams();
+        lp.setMargins(dp(4), 0, 0, 0);
+        return iv;
+    }
 
     private TextView pill(String s, int color) { return ui.pill(s, color); }
 

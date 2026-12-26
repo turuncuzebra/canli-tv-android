@@ -23,12 +23,12 @@ import java.util.List;
 /** Radyo calmа ekrani: analog radyo goruntusu, istasyon adi, animasyonlu ekolayzir ve bant ayarlari. */
 public class RadioPlayerActivity extends Activity {
 
-    private static final int BG = Color.parseColor("#11151C");
-    private static final int CARD = Color.parseColor("#1B2230");
-    private static final int ORANGE = Color.parseColor("#FF7A18");
+    private static final int BG = MainUi.BG;
+    private static final int CARD = MainUi.CARD;
+    private static final int ORANGE = MainUi.ACCENT;
     private static final int NAVY = Color.parseColor("#1F3A93");
-    private static final int TEXT = Color.parseColor("#F5F7FA");
-    private static final int MUTED = Color.parseColor("#9AA4B2");
+    private static final int TEXT = MainUi.TEXT;
+    private static final int MUTED = MainUi.MUTED;
 
     private static List<String> names, metas, urls;
     private static boolean loaded = false;
@@ -389,7 +389,8 @@ public class RadioPlayerActivity extends Activity {
             @Override public void onClick(View v) {
                 AudioService.toggleStatic();
                 playing = !playing;
-                ((TextView) v).setText(playing ? "⏸" : "▶");
+                ((TextView) v).setText(UmayIcons.only(RadioPlayerActivity.this,
+                        playing ? R.drawable.ic_pause : R.drawable.ic_play, 22, Color.WHITE));
                 Toast.makeText(RadioPlayerActivity.this,
                         I18n.t(RadioPlayerActivity.this, playing ? "Devam ediyor" : "Duraklatıldı"),
                         Toast.LENGTH_SHORT).show();
@@ -581,8 +582,8 @@ public class RadioPlayerActivity extends Activity {
             long tv = Prefs.todayTvBytes(this), rd = Prefs.todayRadioBytes(this);
             long used = Prefs.todayBytes(this);
             int lim = Prefs.limitMb(this);
-            String s = "📺" + Net.mb(tv).replace(" MB", "")
-                    + "   📻" + Net.mb(rd).replace(" MB", "")
+            String s = "TV " + Net.mb(tv).replace(" MB", "")
+                    + "   Radyo " + Net.mb(rd).replace(" MB", "")
                     + "   = " + Net.mb(used).replace(" MB", "");
             if (lim <= 0) {
                 dataView.setTextColor(Color.parseColor("#8FA0B5"));
@@ -654,7 +655,8 @@ public class RadioPlayerActivity extends Activity {
         stationRetries = 0;
         customStatus = false;
         if (sleepLabel != null)
-            sleepLabel.setText(AudioService.sleepLeft() > 0 ? I18n.t(this, "⏰ Uyku ✓") : I18n.t(this, "⏰ Uyku"));
+            sleepLabel.setText(UmayIcons.autoInline(this,
+                    AudioService.sleepLeft() > 0 ? I18n.t(this, "⏰ Uyku ✓") : I18n.t(this, "⏰ Uyku"), TEXT, 14));
         paintFav();
         // ilk denemede ses gelince durum yazisi "bağlanıyor…" da kalıyordu (9.83)
         ui.removeCallbacks(statusSync);
@@ -690,7 +692,7 @@ public class RadioPlayerActivity extends Activity {
                 radioSkips = 0;
                 if (stationRetries > 0) {
                     customStatus = true;
-                    statusView.setText(I18n.t(RadioPlayerActivity.this, "✅ Bağlantı iyi · çalıyor"));
+                    statusView.setText(I18n.t(RadioPlayerActivity.this, "Bağlantı iyi · çalıyor"));
                     ui.postDelayed(new Runnable() {
                         @Override public void run() { customStatus = false; stationRetries = 0; }
                     }, 4000);
@@ -704,7 +706,7 @@ public class RadioPlayerActivity extends Activity {
             // yeniden bağlanır, ekran yalnız durumu yazar.
             stationRetries++;
             customStatus = true;
-            statusView.setText(I18n.t(RadioPlayerActivity.this, "⏳ Yayın bekleniyor · otomatik yeniden bağlanıyor"));
+            statusView.setText(I18n.t(RadioPlayerActivity.this, "Yayın bekleniyor · otomatik yeniden bağlanıyor"));
             if (stationRetries == 1 || stationRetries % 10 == 0) {
                 CrashLog.event(RadioPlayerActivity.this, "radio",
                         "bekleme " + stationRetries + ": " + urls.get(index));
@@ -719,11 +721,11 @@ public class RadioPlayerActivity extends Activity {
             if (ringGauge != null) ringGauge.setLive(playing);
             if (statusView != null && !customStatus) {
                 if (AudioService.stateStatic() == AudioService.S_PAUSED) {
-                    statusView.setText(I18n.t(RadioPlayerActivity.this, "⏸ Başka uygulama ses çalıyor · kapanınca devam eder"));
+                    statusView.setText(I18n.t(RadioPlayerActivity.this, "Başka uygulama ses çalıyor · kapanınca devam eder"));
                 } else if (playing && AudioService.isPlayingStatic()) {
-                    statusView.setText(I18n.t(RadioPlayerActivity.this, "✅ Bağlantı iyi · çalıyor"));
+                    statusView.setText(I18n.t(RadioPlayerActivity.this, "Bağlantı iyi · çalıyor"));
                 } else if (playing) {
-                    statusView.setText(I18n.t(RadioPlayerActivity.this, "⏳ Bağlanıyor…"));
+                    statusView.setText(I18n.t(RadioPlayerActivity.this, "Bağlanıyor…"));
                 }
             }
             if (++tickCount % 20 == 0) updateDataLine();   // ~3 sn'de bir
@@ -733,11 +735,11 @@ public class RadioPlayerActivity extends Activity {
 
     private TextView chip(String s) {
         TextView t = new TextView(this);
-        t.setText(s);
+        t.setText(UmayIcons.autoInline(this, s, TEXT, 14));
         t.setTextColor(TEXT);
         t.setTextSize(12);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(12), dp(8), dp(12), dp(8));
+        t.setPadding(dp(8), dp(8), dp(8), dp(8));
         GradientDrawable d = new GradientDrawable();
         d.setColor(Color.parseColor("#2A3444"));
         d.setCornerRadius(dp(16));
@@ -751,12 +753,11 @@ public class RadioPlayerActivity extends Activity {
 
     private TextView bigButton(String s) {
         TextView t = new TextView(this);
-        t.setText(s);
+        t.setText(UmayIcons.autoInline(this, s, Color.WHITE, 24));
         t.setTextColor(Color.WHITE);
-        t.setTextSize(18);
         t.setGravity(Gravity.CENTER);
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(ORANGE);
+        GradientDrawable d = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR, new int[]{ MainUi.ACCENT, MainUi.ACCENT_END });
         d.setCornerRadius(dp(26));
         t.setBackground(d);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(70), dp(52));

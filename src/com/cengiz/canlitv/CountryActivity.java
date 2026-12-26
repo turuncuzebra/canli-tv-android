@@ -31,11 +31,11 @@ import java.util.Map;
 public class CountryActivity extends Activity {
     private ListView list;
 
-    private static final int BG = Color.parseColor("#11151C");
-    private static final int CARD = Color.parseColor("#1B2230");
-    private static final int TEXT = Color.parseColor("#F5F7FA");
-    private static final int MUTED = Color.parseColor("#9AA4B2");
-    private static final int ACCENT = Color.parseColor("#FF7A18");
+    private static final int BG = MainUi.BG;
+    private static final int CARD = MainUi.CARD;
+    private static final int TEXT = MainUi.TEXT;
+    private static final int MUTED = MainUi.MUTED;
+    private static final int ACCENT = MainUi.ACCENT;
 
     private BaseAdapter adapter;
     private String selected;
@@ -334,7 +334,7 @@ public class CountryActivity extends Activity {
 
     private TextView chip(String s) {
         TextView t = new TextView(this);
-        t.setText(s);
+        t.setText(UmayIcons.autoInline(this, s, TEXT, 15));
         t.setTextColor(TEXT);
         t.setTextSize(12);
         t.setGravity(Gravity.CENTER);

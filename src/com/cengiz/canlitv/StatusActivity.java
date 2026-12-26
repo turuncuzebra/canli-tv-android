@@ -16,10 +16,10 @@ import android.widget.TextView;
 /** İstenen özelliklerin durumu: oldu / olmadı / neden / çözüm. */
 public class StatusActivity extends Activity {
 
-    private static final int BG = Color.parseColor("#11151C");
-    private static final int CARD = Color.parseColor("#1B2230");
-    private static final int TEXT = Color.parseColor("#F5F7FA");
-    private static final int MUTED = Color.parseColor("#9AA4B2");
+    private static final int BG = MainUi.BG;
+    private static final int CARD = MainUi.CARD;
+    private static final int TEXT = MainUi.TEXT;
+    private static final int MUTED = MainUi.MUTED;
     private static final int OK = Color.parseColor("#4CAF50");
     private static final int NO = Color.parseColor("#FF5252");
     private static final int PART = Color.parseColor("#FFC107");

@@ -26,6 +26,8 @@ public class PipReceiver extends BroadcastReceiver {
             } else if (A_NEXT.equals(a)) {
                 p.pipStep(1);
             } else if (A_CLOSE.equals(a)) {
+                // v10.80: PiP kapat = sesi de durdur (hayalet ses kalmasin)
+                AudioService.stop(c);
                 p.finish();
             }
         } catch (Throwable ignored) { }

@@ -1,0 +1,16 @@
+CANLI-TV-APP — SÜRÜM DURUMU
+===========================
+Bu klasördeki program EN YENİ sürümdür.
+  versionName : 10.81
+  versionCode : 193
+  APK         : CanliTV.apk
+  AAB         : CanliTV.aab
+  Kaynak      : src/ , assets/ , res/ , AndroidManifest.xml , app/build.gradle
+  Yedek       : YEDEK-KAYNAK-10.76-*.tar.gz (bu klasörde)
+
+ESKİ SÜRÜMLER (bu klasörde değil, üst klasörde .zip olarak duruyor):
+  ../UMAY-MULTI-TV-Claude-9.70.zip ... 9.74.zip  (9.74 en son eskisi)
+  ../UMAY-MULTI-TV-9.28 ... 9.34-TABLET.apk
+  ../UMAY-MULTI-TV-9.70_extracted/
+
+Silinecek eski klasör/zip için önce kullanıcı onayı gerekir.

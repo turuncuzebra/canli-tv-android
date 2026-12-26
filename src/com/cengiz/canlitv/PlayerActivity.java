@@ -114,6 +114,10 @@ public class PlayerActivity extends android.app.Activity {
     private int videoW = 0;
     /** v10.60: widget'tan "PiP'te aç" istendi mi. */
     private boolean pipOnStart = false;
+    /** v10.80: bu oturumda yüzen pencereye (PiP) girildi mi — kapatma algisi için. */
+    private boolean wasInPip = false;
+    /** v10.80: ekran önde mi (PiP kapatma algisinda kullanilir). */
+    private boolean resumed = false;
     /** v10.60: PiP düğmeleri (önceki/sonraki/kapat) için açık oynatıcı. */
     // onDestroy içinde null yapılıyor (sızıntı yok). Lint statik alanı görüp uyarıyor;
     // bu yüzden uyarı bilerek kapatıldı.
@@ -212,8 +216,7 @@ public class PlayerActivity extends android.app.Activity {
 
         // yari saydam ses dugmesi: barlar gizlense de ekranda kalir
         muteBtn = new TextView(this);
-        muteBtn.setText("🔊");
-        muteBtn.setTextSize(17);
+        muteBtn.setText(UmayIcons.only(this, R.drawable.ic_volume, 20, Color.WHITE));
         muteBtn.setGravity(Gravity.CENTER);
         GradientDrawable mbg = new GradientDrawable();
         mbg.setColor(Color.parseColor("#66000000"));
@@ -374,8 +377,8 @@ public class PlayerActivity extends android.app.Activity {
         playButton = smallButton("⏸");
         playButton.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                if (player.isPlaying()) { player.pause(); playButton.setText("▶"); }
-                else { player.play(); playButton.setText("⏸"); }
+                if (player.isPlaying()) { player.pause(); playButton.setText(UmayIcons.only(PlayerActivity.this, R.drawable.ic_play, 20, Color.WHITE)); }
+                else { player.play(); playButton.setText(UmayIcons.only(PlayerActivity.this, R.drawable.ic_pause, 20, Color.WHITE)); }
             }
         });
         bottom.addView(playButton);
@@ -433,7 +436,7 @@ public class PlayerActivity extends android.app.Activity {
         // v10.09: hata ekranının ÜSTÜNDE duran bildirim düğmesi. Yalnız kanal kaynaklı
         // hatalarda görünür (internet/DNS kanalın suçu değil) ve aynı kanal için bir kez iş yapar.
         reportBtn = new TextView(this);
-        reportBtn.setText(I18n.t(this, "📣 Bu kanal çalışmıyor · bildir"));
+        reportBtn.setText(I18n.t(this, "Bu kanal çalışmıyor · bildir"));
         reportBtn.setTextColor(Color.parseColor("#111111"));
         reportBtn.setTextSize(13);
         reportBtn.setGravity(Gravity.CENTER);
@@ -457,8 +460,7 @@ public class PlayerActivity extends android.app.Activity {
         // önce ekrana dokunmak zorunda kalıyordu. Artık sağ üstte ayrı, hep görünen
         // küçük bir ✕ var; üst bar açıkken bu düğme gizlenir (çift ✕ olmasın).
         closeFloat = new TextView(this);
-        closeFloat.setText("✕");
-        closeFloat.setTextSize(18);
+        closeFloat.setText(UmayIcons.only(this, R.drawable.ic_close, 18, TEXT));
         closeFloat.setTextColor(TEXT);
         closeFloat.setGravity(Gravity.CENTER);
         closeFloat.setContentDescription(I18n.t(this, "Kapat"));
@@ -618,6 +620,7 @@ public class PlayerActivity extends android.app.Activity {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             maybeEnterPipFromWidget();
+            checkPipClosed();
             String saat = new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
                     .format(new java.util.Date());
             String s = saat;
@@ -637,9 +640,9 @@ public class PlayerActivity extends android.app.Activity {
             // v10.52: oynatıcıda da TV + radyo ayrımı ve kota yüzdesi.
             long usedNow = Prefs.todayBytes(PlayerActivity.this) + sessionBytes.get();
             int limNow = Prefs.limitMb(PlayerActivity.this);
-            String dataLine = "\n📺" + Net.mb(Prefs.todayTvBytes(PlayerActivity.this) + sessionBytes.get())
+            String dataLine = "\nTV " + Net.mb(Prefs.todayTvBytes(PlayerActivity.this) + sessionBytes.get())
                     .replace(" MB", "")
-                    + "  📻" + Net.mb(Prefs.todayRadioBytes(PlayerActivity.this)).replace(" MB", "")
+                    + "   Radyo " + Net.mb(Prefs.todayRadioBytes(PlayerActivity.this)).replace(" MB", "")
                     + " = " + Net.mb(usedNow).replace(" MB", "");
             if (limNow > 0) {
                 int pctNow = (int) Math.min(999, Math.round(usedNow * 100.0 / (limNow * 1048576L)));
@@ -709,11 +712,11 @@ public class PlayerActivity extends android.app.Activity {
         hideError();
         player.setVolume(muted ? 0f : 1f);
         player.play();
-        playButton.setText("⏸");
+        playButton.setText(UmayIcons.only(this, R.drawable.ic_pause, 20, Color.WHITE));
         Prefs.clearFails(this, list.get(index).url);
         autoSkips = 0;
         fbTried = 0;
-        if (sameRetries > 0) showNotice("✅ Bağlantı iyi · yayın açıldı");
+        if (sameRetries > 0) showNotice("Bağlantı iyi · yayın açıldı");
         sameRetries = 0;
         netReconnects = 0;
         stallCount = 0;
@@ -783,7 +786,7 @@ public class PlayerActivity extends android.app.Activity {
                                 }
                                 errorView.setVisibility(View.GONE);
                                 progress.setVisibility(View.VISIBLE);
-                                showNotice("📶 İnternet geri geldi · yeniden bağlanıyorum");
+                                showNotice("İnternet geri geldi · yeniden bağlanıyorum");
                                 final String cur = list.get(index).url;
                                 ready = false;   // onReady() tekrar çalışsın (spinner/uyarı temizlenir)
                                 player.stop();
@@ -1122,7 +1125,7 @@ public class PlayerActivity extends android.app.Activity {
     /** Kalite düğmesinde yayının gerçek yüksekliğini göster (tercih değil). */
     private void showRealQuality(int height) {
         if (qualityBtn == null || height <= 0) return;
-        qualityBtn.setText(height + "p");
+        qualityBtn.setText(UmayIcons.stacked(this, R.drawable.ic_quality, height + "p", TEXT, 22));
     }
 
     /**
@@ -1250,7 +1253,7 @@ public class PlayerActivity extends android.app.Activity {
         // ayni anda iki ses olmasin: TV goruntusunu sessize al
         try { player.setVolume(0f); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         muted = true;
-        muteBtn.setText("🔇");
+        muteBtn.setText(UmayIcons.only(this, R.drawable.ic_volume_off, 20, Color.WHITE));
         Toast.makeText(this, String.format(java.util.Locale.ROOT,
                 I18n.t(this, "%s arka planda çalıyor. Ekranı kapatabilirsin."), c.name), Toast.LENGTH_LONG).show();
     }
@@ -1433,7 +1436,7 @@ public class PlayerActivity extends android.app.Activity {
         try {
             boolean gorunur = StreamDiag.reportable(kind) && !reported;
             reportBtn.setVisibility(gorunur ? View.VISIBLE : View.GONE);
-            reportBtn.setText(I18n.t(this, "📣 Bu kanal çalışmıyor · bildir"));
+            reportBtn.setText(I18n.t(this, "Bu kanal çalışmıyor · bildir"));
             reportBtn.bringToFront();
         } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         CrashLog.eventThrottled(this, "diag", StreamDiag.code(kind) + "#" + index,
@@ -1529,7 +1532,7 @@ public class PlayerActivity extends android.app.Activity {
         muted = !muted;
         try { player.setVolume(muted ? 0f : 1f); }
         catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
-        muteBtn.setText(muted ? "🔇" : "🔊");
+        muteBtn.setText(UmayIcons.only(this, muted ? R.drawable.ic_volume_off : R.drawable.ic_volume, 20, Color.WHITE));
         Toast.makeText(this, muted ? I18n.t(this, "TV sesi kapalı (radyo/müzik dinleyebilirsin)")
                 : I18n.t(this, "TV sesi açık"), Toast.LENGTH_SHORT).show();
     }
@@ -1554,7 +1557,7 @@ public class PlayerActivity extends android.app.Activity {
                     if (sameRetries < 2) {
                         sameRetries++;
                         final String cur = list.get(index).url;
-                        showNotice("📶 Bağlantı sorunu · ağ " + Tune.mbps(PlayerActivity.this)
+                        showNotice("Bağlantı sorunu · ağ " + Tune.mbps(PlayerActivity.this)
                                 + " · yeniden bağlanıyorum (" + sameRetries + "/3)");
                         CrashLog.event(PlayerActivity.this, "tv",
                                 "15 sn ses yok, ağ " + Tune.mbps(PlayerActivity.this)
@@ -1654,9 +1657,7 @@ public class PlayerActivity extends android.app.Activity {
 
     private android.widget.TextView pipBtn(String text, final int step) {
         android.widget.TextView b = new android.widget.TextView(this);
-        b.setText(text);
-        b.setTextSize(15);
-        b.setTextColor(0xFF111111);
+        b.setText(UmayIcons.only(this, UmayIcons.forEmoji(text), 17, 0xFF111111));
         b.setGravity(Gravity.CENTER);
         b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         int w = dp(34), h = dp(30);
@@ -1672,7 +1673,11 @@ public class PlayerActivity extends android.app.Activity {
             @Override public void onClick(View v) {
                 try {
                     showPipBar();
-                    if (step == 0) finish(); else pipStep(step);
+                    if (step == 0) {
+                        // v10.80: yüzen penceredeki X = sesi de tamamen durdur (hayalet ses kalmasin)
+                        AudioService.stop(PlayerActivity.this);
+                        finish();
+                    } else pipStep(step);
                 } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
             }
         });
@@ -1842,6 +1847,7 @@ public class PlayerActivity extends android.app.Activity {
     public void onPictureInPictureModeChanged(boolean inPip, Configuration cfg) {
         super.onPictureInPictureModeChanged(inPip, cfg);
         pipMode = inPip;
+        if (inPip) wasInPip = true;
         // v10.57: turuncu düğme şeridi yalnız yüzen pencerede görünür.
         // v10.58: 4 saniye sonra gizlenir; videoya dokununca geri gelir.
         try {
@@ -1983,12 +1989,8 @@ public class PlayerActivity extends android.app.Activity {
     }
 
     private void setBarText(TextView t, String icon, String label) {
-        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(
-                icon + "\n" + label);
-        // 9.76: üst bar ikonları çok küçüktü (9sp yazı / 1.6× ikon).
-        sb.setSpan(new android.text.style.RelativeSizeSpan(2.05f), 0, icon.length(),
-                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        t.setText(sb);
+        // v10.79: emoji yerine Material Symbols vektor ikon (ustte ikon, altta yazi).
+        t.setText(UmayIcons.stacked(this, UmayIcons.forEmoji(icon), label, TEXT, 22));
     }
 
     /** Ust bardaki buyuk dugme: ikon ustte, ad altta. */
@@ -2024,12 +2026,10 @@ public class PlayerActivity extends android.app.Activity {
 
     private TextView smallButton(String s) {
         TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextColor(Color.WHITE);
-        t.setTextSize(15);
+        t.setText(UmayIcons.only(this, UmayIcons.forEmoji(s), 20, Color.WHITE));
         t.setGravity(Gravity.CENTER);
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(ACCENT);
+        GradientDrawable d = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR, new int[]{ MainUi.ACCENT, MainUi.ACCENT_END });
         d.setCornerRadius(dp(22));
         t.setBackground(d);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(46), dp(38));
@@ -2043,6 +2043,7 @@ public class PlayerActivity extends android.app.Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        resumed = false;
         flushUsage();
         if (isFinishing()) return;   // ✕ Kapat / geri: arkada ses devam etmesin
         if (suppressBgAudio) {
@@ -2057,18 +2058,65 @@ public class PlayerActivity extends android.app.Activity {
             // eski kanalın sesi arka planda başlıyor, reklamın altından duyuluyordu.
             if (!AdManager.isShowingFullScreen()
                     && player.isPlaying() && index >= 0 && index < list.size()) {
-                Channel c = list.get(index);
-                String q = Prefs.quality(this, c.url);
-                AudioService.start(this, q != null ? q : c.url, c.name);
-                screenOffAudio = true;
+                // v10.80: TV sesi arka planda "TV" olarak isaretlenir; ana ekrana
+                // donunce oynatici ayni kanalla kendiliginden geri acilir.
+                startTvBackground();
             }
         } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
         try { player.pause(); } catch (Exception ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
     }
 
+    /**
+     * v10.80: Yüzen pencere (PiP) kapatildiysa (sistem X / kapatma) burada yakalanir.
+     * Bazi cihazlarda onPause/onStop PiP modu hala acik gorunur; bu yüzden 1 sn'lik
+     * sayac PiP'nin bittigini ve ekranin öne gelmedigini görünce sesi arka plana alir.
+     * Uygulamaya donunce oynatici ayni kanalla geri acilir (hayalet ses kalmasin).
+     */
+    private void checkPipClosed() {
+        if (!wasInPip) return;
+        try {
+            if (Build.VERSION.SDK_INT >= 26 && isInPictureInPictureMode()) return;
+            if (resumed) { wasInPip = false; return; }   // tam ekrana geri dönüldü
+            if (isFinishing() || player == null) return;
+            if (player.isPlaying()) {
+                startTvBackground();
+                player.pause();
+            }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
+    }
+
+    /** v10.80: TV sesini arka planda baslat; donunce ayni kanal geri acilir. */
+    private void startTvBackground() {
+        try {
+            if (player == null || !player.isPlaying() || index < 0 || index >= list.size()) return;
+            if (AudioService.isTvBackground()) return;   // zaten arka planda
+            Channel c = list.get(index);
+            String q = Prefs.quality(this, c.url);
+            AudioService.startTvBackground(this, q != null ? q : c.url, c.name, index);
+            screenOffAudio = true;
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // v10.80: yüzen pencere (PiP) kapatildiysa TV sesi arka planda sürsün;
+        // uygulamaya donunce oynatici ayni kanalla geri acilir (hayalet ses kalmasin).
+        try {
+            if (Build.VERSION.SDK_INT >= 26 && wasInPip
+                    && !isInPictureInPictureMode() && !isFinishing()
+                    && player != null && player.isPlaying()) {
+                startTvBackground();
+                try { player.pause(); } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
+            }
+        } catch (Throwable ignored) { CrashLog.swallowed("PlayerActivity", ignored); }
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
+        resumed = true;
+        if (wasInPip && !isInPictureInPictureMode()) wasInPip = false;
         if (screenOffAudio) {
             screenOffAudio = false;
             AudioService.stop(this);

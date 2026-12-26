@@ -29,11 +29,11 @@ public class AboutActivity extends Activity {
      */
     public static final String WHATSAPP = "";
 
-    private static final int BG = Color.parseColor("#0B1220");
-    private static final int CARD = Color.parseColor("#121C2E");
-    private static final int TEXT = Color.parseColor("#E8EEF7");
-    private static final int MUTED = Color.parseColor("#93A4BD");
-    private static final int ACCENT = Color.parseColor("#FF9F1C");
+    private static final int BG = MainUi.BG;
+    private static final int CARD = MainUi.CARD;
+    private static final int TEXT = MainUi.TEXT;
+    private static final int MUTED = MainUi.MUTED;
+    private static final int ACCENT = MainUi.ACCENT;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -137,7 +137,7 @@ public class AboutActivity extends Activity {
         h(body, "Sorun olursa ne yapmalı?");
         p(body, "Kanal açılmıyor / siyah ekran:", ACCENT, 13);
         p(body, "1) İnternetini kontrol et (Wi-Fi veya mobil veri). 2) Kanala tekrar dokun; uygulama "
-                + "zaten 3 saniyede bir kendini toparlamayı dener. 3) Alt bardaki ⏭ ile bir sonraki kanala "
+                + "zaten 3 saniyede bir kendini toparlamayı dener. 3) Alt bardaki sonraki kanal düğmesiyle bir sonraki kanala "
                 + "geç. 4) Ayarlar → \"Ölü kanalları onar\" çalıştır; yayın geri gelmişse kanal listeye döner. "
                 + "5) Kanal gerçekten kapanmışsa (yayıncı yayını bitirmişse) uygulama yeni kaynak uyduramaz; "
                 + "bir sonraki güncellemede listeden çıkarılır.", TEXT, 13);
@@ -146,7 +146,7 @@ public class AboutActivity extends Activity {
         p(body, "Bu, yayıncının kendi reklam aralığıdır ve yayının içine gömülüdür; "
                 + "uygulama bu kareyi atlayamaz. Ekranda \"Yayıncı reklam aralığında olabilir · yayın dönünce "
                 + "kendiliğinden gelecek\" bilgisi çıkar. Genellikle 1–5 dakika içinde yayın döner; dönmezse "
-                + "⏭ ile başka kanala geçip sonra geri gel. Bu bir arıza değildir.", TEXT, 13);
+                + "sonraki kanal düğmesiyle başka kanala geçip sonra geri gel. Bu bir arıza değildir.", TEXT, 13);
 
         p(body, "Yayın donuyor / ses var görüntü yok:", ACCENT, 13);
         p(body, "Kaliteyi düşür (Ayarlar → Yayın kalitesi → 360p veya Ekonomi modu). Yavaş bağlantıda "

@@ -1205,6 +1205,7 @@ public final class AdManager {
 
     /** Sahip modu: reklamları bu cihazda tamamen kapat/aç. */
     public static void setAdsOff(Activity a, boolean off) {
+        if (BuildConfig.PLAY_ONLY) return;   // v10.80: Play paketinde reklam kapatma yok
         adsOffFlag = off;
         if (a != null) Prefs.setAdsOff(a, off);
         inited = false;          // yeniden açılınca init baştan çalışsın
