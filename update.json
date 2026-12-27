@@ -1,6 +1,6 @@
 {
-  "versionCode": 195,
-  "versionName": "10.83",
-  "url": "https://github.com/gecekargosu/canli-tv-android/releases/download/v10.83/CanliTV.apk",
-  "notes": "Veri sayaci duzeltmesi: TV arka planda ses olarak calisirken (yuzen pencere kapandi veya ekran kapandi) harcanan veri artik TV hanesine yazilir. Surum 10.83."
+  "versionCode": 196,
+  "versionName": "10.84",
+  "url": "https://github.com/gecekargosu/canli-tv-android/releases/download/v10.84/CanliTV.apk",
+  "notes": "Kutuphane guncellemesi (androidx activity ve fragment) ve veri sayaci duzeltmesi: TV arka planda ses olarak calisirken harcanan veri artik TV hanesine yazilir. Surum 10.84."
 }

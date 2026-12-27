@@ -1021,5 +1021,16 @@
   "unpackedBytes": 8740026,
   "dexFiles": 1,
   "classes": 7370
+ },
+ {
+  "versionName": "10.84",
+  "versionCode": "196",
+  "apkBytes": 4499420,
+  "sha256": "49bce4b1d8cbe79d0fee535c36c34034043d483eb96a303c59ff9262b08d2bfb",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 492,
+  "unpackedBytes": 8798285,
+  "dexFiles": 1,
+  "classes": 7349
  }
 ]

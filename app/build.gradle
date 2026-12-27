@@ -23,8 +23,8 @@ android {
         applicationId 'com.cengiz.canlitv'
         minSdk 26
         targetSdk 36
-        versionCode 195
-        versionName '10.83'
+        versionCode 196
+        versionName '10.84'
         // v10.77: PLAY_ONLY=true -> guncelleme yalnizca Play magaza sayfasini acar;
         // APK indirme/kurulum kodu (ApkUpdate) pakete girmez.
         buildConfigField "boolean", "PLAY_ONLY", "false"
@@ -115,4 +115,7 @@ dependencies {
     // 9.94: Play zorunluluğu — Play Faturalandırma Kitaplığı en az 8.0.0 olmalı
     // 9.91 (K-16): kanal listesi RecyclerView'e taşındı
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    // v10.84: Play onerisi — eski activity 1.0.0 / fragment 1.1.0 yerine guncel surumler
+    implementation 'androidx.activity:activity:1.13.1'
+    implementation 'androidx.fragment:fragment:1.9.2'
 }

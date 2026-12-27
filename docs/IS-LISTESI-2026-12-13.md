@@ -188,3 +188,20 @@
     SDK sürümleri, uçtan uca ekran (2 madde), R8 optimizasyonu.
   - Ekran görüntüleri eski (26 Kas, 9.93/9.95); API'de mağaza görseli yükleme yöntemi yok → elle değiştirilmeli.
 - **Reklamlar:** cihazda istekler gidiyor, AdMob "Publisher data not found" / NO_FILL (hesap askıda).
+
+## 9. Oturum raporu — 28 Aralık 2026 (10.84 · 196, incelemeye gönderildi)
+
+- **Kod:** `androidx.activity 1.0.0 → 1.13.1`, `androidx.fragment 1.1.0 → 1.9.2` (Play 10.83 SDK önerileri).
+  `versionCode 196 / 10.84`. Edge-to-edge ve R8 bilinçli olarak yapılmadı.
+- **Kontroller:** verify-apk **TEMİZ** (bilinçli küçülme: kütüphane iç sınıfları; uygulama kodu değişmedi);
+  verify-aab **TEMİZ**. APK 4.499.420 bayt, AAB 7.623.120 bayt.
+- **Telefon hata analizi (10.84, Z5R87DU8V4LBSOVG):** açılış, ATV oynatma, TRT FM radyo, Ayarlar "Sürüm 10.84";
+  logcat'te FATAL EXCEPTION / ANR yok.
+- **Mağaza görselleri:** 8 eski ekran görüntüsü (26 Kas) kaldırıldı; 5 yeni görsel (1280×2276, 9:16) yüklendi:
+  01 ana ekran, 02 TV oynatıcı, 03 radyo listesi, 04 radyo çalar, 05 ayarlar (kaynak: `_tmp/play_ekran/`).
+  Görseller API'de listelenemediği için değişim konsoldan yapıldı ve "Taslak olarak kaydet" ile kaydedildi.
+- **İnceleme:** 10.83 incelemesi iptal edildi (değişiklikler geri alındı, kayıp yok); 10.84 AAB üretim
+  kanalına yüklendi (`completed:196:10.84`), otomatik incelemeye gönderildi (hızlı kontroller, ~13 dk).
+  Not: `changesNotSentForReview=true` artık kabul edilmiyor (otomatik gönderim açık); API commit'i tüm bekleyen
+  değişiklikleri (mağaza metinleri + görseller) birlikte gönderir.
+- **Servis hesabı:** `umay-play-verify@…` bizim Google Cloud projemizdeki otomatik hesap (tools/play-upload.py).
