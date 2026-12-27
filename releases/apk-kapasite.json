@@ -1010,5 +1010,16 @@
   "unpackedBytes": 8740017,
   "dexFiles": 1,
   "classes": 7370
+ },
+ {
+  "versionName": "10.83",
+  "versionCode": "195",
+  "apkBytes": 4472631,
+  "sha256": "2fdc4705c3c85d9909b362d6d1fc9428330e15145e93601762e5aade3575bb52",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 488,
+  "unpackedBytes": 8740026,
+  "dexFiles": 1,
+  "classes": 7370
  }
 ]

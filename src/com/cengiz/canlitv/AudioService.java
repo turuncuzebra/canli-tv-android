@@ -566,8 +566,11 @@ public class AudioService extends Service {
             usageStartedAt = System.currentTimeMillis();
         }
         try {
+            // v10.83 DUZELTME: TV sesi arka planda (PiP kapandi / ekran kapandi) bu servisten
+            // calisiyor; o baytlar yanlislikla "Radyo" hanesine yaziliyordu. Artik tvBackground
+            // acikken TV sayilir. Radyoda davranis ayni.
             if ((bytes > 0 || sec > 2) && usageUrl != null)
-                Prefs.addUsage(this, usageUrl, bytes, sec, true);   // v10.45: radyo payı ayrı sayılır
+                Prefs.addUsage(this, usageUrl, bytes, sec, !tvBackground);
         } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }
         // v10.47: widget'taki "çalıyor" yazısı güncel kalsın.
         try { UmayWidget.refreshAll(this); } catch (Throwable ignored) { CrashLog.swallowed("AudioService", ignored); }

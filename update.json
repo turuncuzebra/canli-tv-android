@@ -1,6 +1,6 @@
 {
-  "versionCode": 194,
-  "versionName": "10.82",
-  "url": "https://github.com/gecekargosu/canli-tv-android/releases/download/v10.82/CanliTV.apk",
-  "notes": "Radyo gunluk veri limiti duzeltmesi: limit dolunca radyo sessizce durmuyor, ekran soruyor (Devam et / Durdur). Surum 10.82."
+  "versionCode": 195,
+  "versionName": "10.83",
+  "url": "https://github.com/gecekargosu/canli-tv-android/releases/download/v10.83/CanliTV.apk",
+  "notes": "Veri sayaci duzeltmesi: TV arka planda ses olarak calisirken (yuzen pencere kapandi veya ekran kapandi) harcanan veri artik TV hanesine yazilir. Surum 10.83."
 }

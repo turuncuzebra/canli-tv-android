@@ -147,3 +147,22 @@
     55 ülke / "diller kısmen" / "aylık reklamsız abonelik" ifadeleri düzeltildi (abonelik yok).
   - Kalan: diğer 6 dilin (de, ar, az, nl, fr, ru, en) açıklamalarındaki eski sayılar ve
     abonelik cümlesi; 26 Kas 2026 tarihli ekran görüntüleri (9.95; kaldırılan abonelik ekranı var).
+
+## 7. Oturum raporu — 28 Aralık 2026 (10.83)
+
+- **Veri sayacı canlı test (telefon, 10.82):** TV oynatıcıda 30 sn'de TV 6,68 → 6,69 GB;
+  TRT FM radyoda Radyo 146,7 → 147,0 → 147,5 MB; ana ekran radyo arka planda çalarken
+  148,1 → 148,5 MB (5 sn'de bir tazeleniyor). Yani sayaç TV ve radyoda akıyor.
+- **Bulunan hata (v10.83):** TV sesi arka planda (PiP kapandı / ekran kapandı) AudioService'ten
+  çalarken baytlar `Prefs.addUsage(..., true)` ile "Radyo" hanesine yazılıyordu.
+  Düzeltme: `AudioService.flushUsage` → `!tvBackground`.
+- **Reklamlar:** Uygulama kodunda reklamlar açık (CLOSED_TEST=false, gerçek birimler, adsOff
+  varsayılan false). Logcat: "banner dolmadi ... Publisher data not found" / "Ad failed to load : 3"
+  (NO_FILL). Sebep: AdMob konsolu "AdMob hesabınız geçersiz trafik nedeniyle geçici olarak
+  askıya alındı" (admob.google.com/signup/info/account-suspended). app-ads.txt canlı sitede var
+  (umay-multi-tv-gq3zer.freebuff.site/app-ads.txt → google.com, pub-7629051535337276, DIRECT).
+- **Play mağaza metinleri:** 9 dil için yeni metinler hazır (tr dışındaki 7 dil + es-ES + pt-PT):
+  `docs/play/bekleyen-diller/`. API ile yazma denendi; servis hesabının mağaza girişi düzenleme
+  yetkisi yok (commit 403 "The caller does not have permission") → konsoldan elle girilmeli.
+  es-ES ve pt-PT listing'leri konsolda yok (önceki oturumdaki ekleme kaydolmamış).
+- **10.83:** verify-apk TEMİZ, verify-aab TEMİZ; kurulum/test telefon ayrıldığı için yapılamadı.
