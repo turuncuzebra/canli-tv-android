@@ -992,11 +992,22 @@
  {
   "versionName": "10.81",
   "versionCode": "193",
-  "apkBytes": 4472139,
-  "sha256": "2f9b2fbb13e9c86f612f30eee50b1e472f97016c98ce63c92829d100d01a8bf7",
+  "apkBytes": 4465887,
+  "sha256": "4448f44a285aad72c52804fe8f50dd43f5c63696a101178278aa336468ac4c71",
   "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
   "zipEntries": 488,
-  "unpackedBytes": 8739317,
+  "unpackedBytes": 8724894,
+  "dexFiles": 1,
+  "classes": 7366
+ },
+ {
+  "versionName": "10.82",
+  "versionCode": "194",
+  "apkBytes": 4472491,
+  "sha256": "69faad232b0229cafd3e17bb47b05d8961b8c6744212db134e18b6e08537d30a",
+  "signSha256": "f3996c67ef0e0e0420f442fe3fcf6303a17caa88dcba8a2b19a10cd95c92b8d5",
+  "zipEntries": 488,
+  "unpackedBytes": 8740017,
   "dexFiles": 1,
   "classes": 7370
  }

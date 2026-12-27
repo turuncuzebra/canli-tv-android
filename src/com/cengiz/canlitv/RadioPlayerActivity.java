@@ -650,14 +650,52 @@ public class RadioPlayerActivity extends Activity {
         nameView.setText(names.get(index));
         metaView.setText(metas.get(index));
         statusView.setText(I18n.t(this, "bağlanıyor…"));
-        AudioService.start(this, urls.get(index), names.get(index));
-        playing = true;
-        stationRetries = 0;
-        customStatus = false;
         if (sleepLabel != null)
             sleepLabel.setText(UmayIcons.autoInline(this,
                     AudioService.sleepLeft() > 0 ? I18n.t(this, "⏰ Uyku ✓") : I18n.t(this, "⏰ Uyku"), TEXT, 14));
         paintFav();
+        // v10.82 DUZELTME: gunluk veri limiti dolunca AudioService radyoyu sessizce
+        // durduruyordu; ekran "Yayın bekleniyor" yazip 30 sn'de bir yeniden deniyordu.
+        // Artik TV gibi kullaniciya sorar; "Devam et" derse bu oturumda calar.
+        if (AudioService.limitExceeded(this) && !AudioService.overLimitAllowed()) {
+            askLimit();
+            return;
+        }
+        startStation();
+    }
+
+    /** Gunluk veri limiti doldu: TV'deki gibi sor. */
+    private void askLimit() {
+        playing = false;
+        final int lim = Prefs.limitMb(this);
+        long used = Prefs.todayBytes(this);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(I18n.t(this, "Günlük veri limiti doldu"))
+                .setMessage(I18n.t(this, "Limit: ") + lim + " MB\n"
+                        + I18n.t(this, "Kullanılan: ") + Net.mb(used)
+                        + "\n\n" + I18n.t(this, "Devam edilsin mi?"))
+                .setCancelable(false)
+                .setPositiveButton(I18n.t(this, "Devam et"), new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int w) {
+                        AudioService.allowOverLimit();
+                        startStation();
+                    }
+                })
+                .setNegativeButton(I18n.t(this, "Durdur"), new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int w) {
+                        AudioService.stop(RadioPlayerActivity.this);
+                        finish();
+                    }
+                })
+                .show();
+    }
+
+    /** İstasyonu başlat: servis + ekran sayaçları. */
+    private void startStation() {
+        playing = true;
+        stationRetries = 0;
+        customStatus = false;
+        AudioService.start(this, urls.get(index), names.get(index));
         // ilk denemede ses gelince durum yazisi "bağlanıyor…" da kalıyordu (9.83)
         ui.removeCallbacks(statusSync);
         ui.post(statusSync);
@@ -700,6 +738,12 @@ public class RadioPlayerActivity extends Activity {
                 return;
             }
             // 9.90: istasyonu kullanıcı istemeden DEĞİŞTİRME.
+            // v10.82: gunluk veri limiti dolduysa "bekleniyor" deme; nedenini yaz.
+            if (AudioService.limitExceeded(RadioPlayerActivity.this) && !AudioService.overLimitAllowed()) {
+                customStatus = true;
+                statusView.setText(I18n.t(RadioPlayerActivity.this, "Günlük veri limiti doldu · radyo durduruldu"));
+                return;
+            }
             // TRT gibi Icecast/AdBreak yayınları reklam kuşağında akışı kesiyor;
             // eski kod 3 denemeden sonra otomatik sıradaki istasyona geçiyordu
             // ("kendiliğinden değişti" şikayeti). Artık AudioService sessizce

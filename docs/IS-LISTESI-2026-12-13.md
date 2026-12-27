@@ -124,3 +124,26 @@
   - Site: 55/54 ülke → 56; `/indir` sürüm 10.81, APK bağlantısı GitHub release v10.81.
   - `check-lists.py` TEMİZ; `verify-apk.py` TEMİZ (488 dosya, 7370 sınıf); `verify-aab.py` TEMİZ.
   - GitHub'a commit + push edildi, release v10.81 yüklendi; site güncellendi; telefona kuruldu.
+
+## 6. Oturum raporu — 28 Aralık 2026 (10.82)
+
+- **10.82 (194)**: radyo günlük veri limiti düzeltmesi (bildirilen v10.82 commit'i):
+  - `AudioService`: `limitExceeded`, `allowOverLimit`, `overLimitAllowed` eklendi.
+  - `RadioPlayerActivity`: limit dolunca "Günlük veri limiti doldu" penceresi (Devam et / Durdur).
+  - `update.json`, `site/worker.js`, `site/public/index.html`: sürüm 10.82, release v10.82.
+  - `verify-apk.py` TEMİZ (488 dosya, 7370 sınıf; sınıf +0, dosya +0, +352 bayt).
+  - Telefon (Z5R87DU8V4LBSOVG): 10.82 kuruldu; açılış, ATV oynatma, Ayarlar "Sürüm 10.82",
+    dil penceresi 8 dil, İngilizce'ye geçiş/geri dönüş, radyo limit penceresi + "Devam et"
+    ile TRT FM "Bağlantı iyi · çalıyor" doğrulandı.
+  - Tablet emülatörü (Umay_Tablet_API_37): kurulum denendi, emülatör system_server
+    kararsızlığı nedeniyle tablet testi tamamlanamadı (açık).
+- **Play Console (salt okuma + taslak)**:
+  - Politikalar: 19 Ara 2026 reddi = 10.72 (181) "Bozuk İşlevsellik" (eski Guard/imza ekranı);
+    düzeltme 10.77'de. 12 beyan tamam. Mağaza ayarları tamam (Eğlence, 5 etiket, e-posta, site).
+  - Üretim kanalı: 10.72 (181) reddedildi, 178 ülke/bölge; yayın özetinde 177 ülke + dünyanın
+    geri kalanı ve alpha 10.72 değişiklikleri bekliyor. Son yayınlanan değişiklik 12 Ara 2026.
+  - Mağaza girişi dilleri: 8 (tr, de, ar, az, nl, fr, ru, en) idi; **es-ES ve pt-PT eklendi**
+    ve dolduruldu (taslak kaydedildi). tr varsayılan giriş düzeltildi: 127 kanal / 31 radyo /
+    55 ülke / "diller kısmen" / "aylık reklamsız abonelik" ifadeleri düzeltildi (abonelik yok).
+  - Kalan: diğer 6 dilin (de, ar, az, nl, fr, ru, en) açıklamalarındaki eski sayılar ve
+    abonelik cümlesi; 26 Kas 2026 tarihli ekran görüntüleri (9.95; kaldırılan abonelik ekranı var).

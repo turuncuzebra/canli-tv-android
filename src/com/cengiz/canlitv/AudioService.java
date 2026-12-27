@@ -574,11 +574,24 @@ public class AudioService extends Service {
         checkLimit();
     }
 
+    /** Kullanıcı "Devam et" dediyse bu oturumda limit radyoyu durdurmaz (v10.82). */
+    private static volatile boolean limitOk = false;
+
+    public static void allowOverLimit() { limitOk = true; }
+
+    public static boolean overLimitAllowed() { return limitOk; }
+
+    /** Günlük veri limiti aşıldı mı? */
+    public static boolean limitExceeded(Context c) {
+        int lim = Prefs.limitMb(c);
+        return lim > 0 && Prefs.todayBytes(c) >= lim * 1048576L;
+    }
+
     /** Günlük limit dolduysa radyoyu durdur ve kullanıcıya söyle. */
     private void checkLimit() {
         try {
             final int lim = Prefs.limitMb(this);
-            if (lim <= 0 || limitWarned) return;
+            if (lim <= 0 || limitWarned || limitOk) return;
             if (Prefs.todayBytes(this) < lim * 1048576L) return;
             limitWarned = true;
             CrashLog.event(this, "limit", "radyo: günlük veri limiti doldu (" + lim + " MB)");

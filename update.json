@@ -1,6 +1,6 @@
 {
-  "versionCode": 193,
-  "versionName": "10.81",
-  "url": "https://github.com/gecekargosu/canli-tv-android/releases/download/v10.81/CanliTV.apk",
-  "notes": "Norvec kanal listesi eklendi (56 ulke). Almanya, Ingiltere, Hollanda, Kanada ve Hindistan listelerindeki olu kanallar temizlendi. Reklamlar acik; yuzen ekran (PiP) ve guncelleme duzeltmeleri 10.80'den geliyor."
+  "versionCode": 194,
+  "versionName": "10.82",
+  "url": "https://github.com/gecekargosu/canli-tv-android/releases/download/v10.82/CanliTV.apk",
+  "notes": "Radyo gunluk veri limiti duzeltmesi: limit dolunca radyo sessizce durmuyor, ekran soruyor (Devam et / Durdur). Surum 10.82."
 }
