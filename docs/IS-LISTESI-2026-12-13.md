@@ -166,3 +166,25 @@
   yetkisi yok (commit 403 "The caller does not have permission") → konsoldan elle girilmeli.
   es-ES ve pt-PT listing'leri konsolda yok (önceki oturumdaki ekleme kaydolmamış).
 - **10.83:** verify-apk TEMİZ, verify-aab TEMİZ; kurulum/test telefon ayrıldığı için yapılamadı.
+
+## 8. Oturum raporu — 28 Aralık 2026 (10.83 teslim)
+
+- **10.83 telefonda (Z5R87DU8V4LBSOVG):** `adb install -r -d` → 10.83 kuruldu, açılış sorunsuz.
+  "Resmi olmayan sürüm" ekranı YOK (10.72'deki guard kodu kaynakta da yok).
+- **TV arka plan veri düzeltmesi doğrulandı:** TV 6,71 GB, Radyo 151,2 MB başlangıç; HOME ile TV sesi
+  arka plana alınıp ~25 sn sonra uygulamaya dönüldü → oynatıcı aynı kanalla açıldı; satır:
+  "TV 6,74 GB   Radyo 151,2" → TV +0,03 GB, Radyo sabit. Düzeltme çalışıyor.
+- **Play Console:**
+  - "Yayın özeti" (…/app/…/publishing) bulundu; "Yönetilen yayınlama devre dışı".
+  - Servis hesabına (umay-play-verify@…) uygulama yöneticisi izni verildi (Kullanıcılar ve izinler → Uygulama izinleri → Yönetici).
+  - 10 dilin mağaza metni API ile yazıldı ve "taslak" (changesNotSentForReview) olarak kaydedildi;
+    es-ES ve pt-PT ilk kez oluştu. tr-TR'deki video korundu.
+  - 10.83 AAB (195) API ile üretim kanalına yüklendi (tracks: production completed 195).
+    API "otomatik incelemeye gönderilemez" dedi → Yayın özeti → "22 değişikliği incelemeye gönder"
+    onaylandı. Sayfa artık "İncelenmekte olan değişiklikler — hızlı kontroller yapılıyor" gösteriyor.
+  - Protect with Play sayfası: Otomatik koruma 1/1 etkin; Play Integrity API 0/7 (entegre değil);
+    Play Store koruması 6/7; Faturalandırma koruması 0/4 (satın alma yok). İsteğe bağlı, işlem gerekmez.
+  - 10.83 için 5 iyileştirme önerisi (engel değil): androidx.fragment ve androidx.activity güncel olmayan
+    SDK sürümleri, uçtan uca ekran (2 madde), R8 optimizasyonu.
+  - Ekran görüntüleri eski (26 Kas, 9.93/9.95); API'de mağaza görseli yükleme yöntemi yok → elle değiştirilmeli.
+- **Reklamlar:** cihazda istekler gidiyor, AdMob "Publisher data not found" / NO_FILL (hesap askıda).
